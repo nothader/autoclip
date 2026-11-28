@@ -49,7 +49,7 @@ a funny or warm ending, a comment-bait question. No real tragedies with real vic
 - [ ] What if you had to give a *wedding speech* with no prep? · it's your ex's wedding · fear of public speaking (glossophobia ~ % of people) · restaurant, people, mic
 
 ## Long-form (5 min, weekly) — real life
-- [ ] What if you *swapped lives with your parents* for a week? · you pay bills, they do homework · real: cost of raising a kid (USDA) · apartment, office, classroom_real, kitchen_home
+- [x] What if you *swapped lives with your parents* for a week? · you pay bills, they do homework · real: cost of raising a kid (USDA) · apartment, office, classroom_real, kitchen_home (made 2026-11-28, https://youtu.be/_oNCzkBN3a0)
 - [ ] What if you *worked every job* in a mall for one day? · 12 jobs, 12 disasters · real: retail turnover rates · grocery, cafe, gym, restaurant, office, street
 - [ ] What if you *lived without money* for 30 days? · bartering your way through the city · real: share of Americans living paycheck to paycheck · street, cafe, grocery, apartment
 - [ ] What if you *moved to a new country* alone? · airport → wrong train → new best friends · real: ~280 million international migrants (UN) · airport_gate, street, cafe, apartment

@@ -1626,4 +1626,49 @@ def bus_inside(seed=1, rows=6, seat="#2f6b4f", view="#bfe3ff", extra=()):
           O("box", (0, 2.05, -7.85), [0.6, 0.12, 0.05], "#111111", material="plastic"),
           O("box", (0, 2.05, -7.82), [0.56, 0.09, 0.01], "#cfe3f0", material="chrome"),
           text((0, 1.95, -7.6), "NO PHONES ON THE BUS", 1.2, 0.14, bg="#ffd43b", fg="#111111", weight=900)]
+# ── family-swap props/places (added with the swapped-lives long-form) ──
+def bill_stack(at, n=7, seed=1, past_due=True):
+    """[~n+4] Messy pile of paper bills/envelopes on a table top (at = table-top point), a red "PAST DUE" envelope on top,
+    a chunky desk calculator beside it. Reads clearly from 1–2 m in a POV over the table."""
+    x, y, z = at
+    r = random.Random(seed * 53 + 11)
+    o = []
+    for i in range(n):
+        col = ["#f8f9fa", "#fff9db", "#e7f5ff", "#f1f3f5"][i % 4]
+        o.append(O("box", (x + (r.random() - 0.5) * 0.18, y + 0.006 + i * 0.008, z + (r.random() - 0.5) * 0.12), [0.32, 0.006, 0.2], col,
+                   material="paint", rotate=[0, (r.random() - 0.5) * 40, 0]))
+    top = y + 0.012 + n * 0.008
+    if past_due:
+        o += [O("box", (x, top, z), [0.34, 0.008, 0.21], "#ffe3e3", material="paint", rotate=[0, 8, 0]),
+              text((x, top + 0.006, z), "PAST DUE", 0.26, 0.08, bg="#ffe3e3", fg="#e03131", rot=(-90, 8, 0))]
+    o += [O("box", (x + 0.38, y + 0.025, z + 0.02), [0.16, 0.04, 0.22], "#343a40", material="plastic", rotate=[-6, -12, 0]),
+          O("box", (x + 0.38, y + 0.05, z - 0.04), [0.12, 0.005, 0.05], "#a9e34b", material="emit", rotate=[-6, -12, 0])]
+    return o
+
+
+def chore_chart(at, title="THE SWAP", lines=(), w=0.75, h=1.0):
+    """[2] Paper chore chart / rules list taped to a fridge door or wall (at = centre, facing +z), with a red magnet."""
+    x, y, z = at
+    return [text((x, y, z), title + "\n" + "\n".join(lines), w, h, bg="#ffe066", fg="#1b1b1b", weight=900),
+            O("sphere", (x, y + h / 2 - 0.03, z + 0.02), 0.035, "#e03131", material="glossy")]
+
+
+def lunchroom(seed=1, menu="TACO TUESDAY", extra=()):
+    """[~40] US school cafeteria: long tables with benches running left–right, lunch line + steel counter on the back wall,
+    lit menu sign, tray stack, trash cans. Seat students at a table with act="sit_eat"/"sit_talk" (bench seat ≈0.45 m).
+    Tables at z=-1.6 and z=-3.6 (x span ±2); POV: cam((0, 1.5, 1.0), (0, 1.0, -2.6))."""
+    o = room(11, 11, 3.2, -6.5, "#a9bccb", "#9aa3ab", "tiles", "paint", panels=2)
+    for z in (-1.6, -3.6):
+        o += [O("box", (0, 0.74, z), [4.2, 0.05, 0.85], "#c5ccd3", material="plastic"),
+              *_pair("box", (0, 0.37, z), 1.8, [0.06, 0.72, 0.6], "#adb5bd", material="metal"),
+              O("box", (0, 0.45, z - 0.7), [4.0, 0.05, 0.3], "#4c6ef5", material="plastic"),
+              O("box", (0, 0.45, z + 0.7), [4.0, 0.05, 0.3], "#4c6ef5", material="plastic"),
+              *_pair("box", (0, 0.22, z - 0.7), 1.7, [0.05, 0.44, 0.25], "#868e96", material="metal"),
+              *_pair("box", (0, 0.22, z + 0.7), 1.7, [0.05, 0.44, 0.25], "#868e96", material="metal")]
+    o += [O("box", (1.2, 0.5, -6.0), [4.5, 1.0, 0.7], "#ced4da", material="metal"), O("box", (1.2, 1.02, -6.0), [4.5, 0.04, 0.75], "#e9ecef", material="chrome"),
+          O("box", (1.2, 1.35, -6.15), [4.4, 0.05, 0.4], "#dee2e6", material="glass", opacity=0.4, cast=False),
+          text((1.2, 2.45, -6.42), menu, 2.8, 0.5, bg="#fab005", fg="#212529", lit=1.1),
+          O("box", (-2.6, 0.9, -5.9), [0.45, 0.25, 0.35], "#fa5252", material="plastic"),
+          O("cylinder", (-4.2, 0.45, -3.0), [0.5, 0.9, 0.5], "#495057", material="plastic"),
+          text((-4.2, 0.6, -2.74), "TRAYS", 0.4, 0.12, bg="#495057", fg="#ffffff")]
     return o + list(extra)
