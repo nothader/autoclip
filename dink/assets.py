@@ -1672,3 +1672,49 @@ def lunchroom(seed=1, menu="TACO TUESDAY", extra=()):
           O("cylinder", (-4.2, 0.45, -3.0), [0.5, 0.9, 0.5], "#495057", material="plastic"),
           text((-4.2, 0.6, -2.74), "TRAYS", 0.4, 0.12, bg="#495057", fg="#ffffff")]
     return o + list(extra)
+
+
+# ── no-phone week props (added with the parents-took-your-phone Short) ──
+def phone_jail(at, label="PHONE JAIL", phones=1):
+    """[~7] Clear glass jar with a lid and a taped label, your phone(s) locked inside. at = bottom centre on a counter/table top."""
+    x, y, z = at
+    o = [O("cylinder", (x, y + 0.17, z), [0.24, 0.34, 0.24], "#e7f5ff", material="glass", opacity=0.35, cast=False),
+         O("cylinder", (x, y + 0.355, z), [0.26, 0.04, 0.26], "#c92a2a", material="plastic"),
+         O("cylinder", (x, y + 0.006, z), [0.245, 0.012, 0.245], "#dee2e6", material="glass", opacity=0.5),
+         text((x, y + 0.2, z + 0.125), label, 0.22, 0.07, bg="#fff9db", fg="#c92a2a", weight=900)]
+    for i in range(phones):
+        o += [O("box", (x - 0.03 + i * 0.06, y + 0.12, z - 0.02 - i * 0.03), [0.075, 0.15, 0.012], "#212529", material="glossy", rotate=[-8, 10 - i * 25, 4]),
+              O("box", (x - 0.03 + i * 0.06, y + 0.12, z - 0.012 - i * 0.03), [0.065, 0.13, 0.002], "#4dabf7", material="emit", rotate=[-8, 10 - i * 25, 4])]
+    return o
+
+
+def landline(at, color="#f1e3c8"):
+    """[~10] Retro corded wall phone (at = centre of the base on a wall, facing +z): base, keypad, handset hung on the side,
+    curly cord hanging down. Reads from 1–2 m; put an elder or parent next to it to 'explain' it."""
+    x, y, z = at
+    o = [O("box", (x, y, z), [0.2, 0.3, 0.07], color, material="plastic"),
+         O("box", (x - 0.03, y - 0.03, z + 0.037), [0.1, 0.13, 0.005], "#fffaf0", material="paint"),
+         text((x - 0.03, y - 0.03, z + 0.042), "1 2 3\n4 5 6\n7 8 9\n* 0 #", 0.09, 0.12, bg="#fffaf0", fg="#495057", weight=800),
+         O("box", (x + 0.075, y, z + 0.06), [0.06, 0.3, 0.05], color, material="plastic"),
+         O("sphere", (x + 0.075, y + 0.15, z + 0.07), [0.05, 0.035, 0.04], color, material="plastic"),
+         O("sphere", (x + 0.075, y - 0.15, z + 0.07), [0.05, 0.035, 0.04], color, material="plastic")]
+    for i in range(5):
+        o.append(O("torus", (x + 0.075, y - 0.2 - i * 0.045, z + 0.06), [0.035, 0.035, 0.012], color, material="plastic", rotate=[90, 0, 0]))
+    return o
+
+
+def board_game(at, title="FAMILY NIGHT", seed=1):
+    """[~14] Board game laid out on a table top (at = table-top centre): square board with coloured edge spaces, title in the
+    middle, 4 tokens, 2 dice and a stack of play money. Reads in an over-the-table POV from ~1.2 m."""
+    x, y, z = at
+    r = random.Random(seed * 31 + 5)
+    o = [O("box", (x, y + 0.008, z), [0.62, 0.016, 0.62], "#e6f4ea", material="paint"),
+         text((x, y + 0.018, z), title, 0.34, 0.12, bg="#e6f4ea", fg="#c92a2a", rot=(-90, 0, 0), weight=900)]
+    for col, (dx, dz, w, d) in zip(["#e03131", "#1c7ed6", "#f08c00", "#2f9e44"],
+                                    [(0, -0.27, 0.62, 0.08), (0, 0.27, 0.62, 0.08), (-0.27, 0, 0.08, 0.46), (0.27, 0, 0.08, 0.46)]):
+        o.append(O("box", (x + dx, y + 0.018, z + dz), [w, 0.006, d], col, material="paint"))
+    for i, col in enumerate(["#f8f9fa", "#212529", "#fab005", "#be4bdb"]):
+        o.append(O("cylinder", (x - 0.25 + i * 0.05, y + 0.045, z + 0.26), [0.03, 0.05, 0.03], col, material="glossy"))
+    o += [O("box", (x + 0.12 + 0.07 * i, y + 0.035, z + 0.06), 0.04, "#ffffff", material="plastic", rotate=[0, r.random() * 60, 0]) for i in range(2)]
+    o += [O("box", (x + 0.42, y + 0.006 + i * 0.006, z + 0.1), [0.16, 0.005, 0.08], c, material="paint") for i, c in enumerate(["#ffc9c9", "#d3f9d8", "#fff3bf", "#d0ebff"])]
+    return o

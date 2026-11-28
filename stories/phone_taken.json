@@ -1,0 +1,6182 @@
+{
+ "slug": "phone_taken",
+ "title": "What if your parents took your phone for a week?",
+ "accent": "#e599f7",
+ "hook": {
+  "lines": [
+   "WHAT IF YOUR",
+   "PHONE",
+   "GOT TAKEN FOR A WEEK?"
+  ],
+  "accent": 1
+ },
+ "hookDur": 2.6,
+ "you": {
+  "skin": "#5e3b26",
+  "sleeve": "#f59f00",
+  "watch": false
+ },
+ "width": 1080,
+ "height": 1920,
+ "duration": 30.2,
+ "beats": [
+  {
+   "dur": 3.6,
+   "caption": "Mom took your *phone*",
+   "set": {
+    "objects": [
+     {
+      "kind": "box",
+      "at": [
+       0,
+       -0.05,
+       -0.40000000000000036
+      ],
+      "scale": [
+       8,
+       0.1,
+       8
+      ],
+      "color": "#d9d4cc",
+      "tex": "tiles",
+      "texRep": [
+       8,
+       8
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       1.4,
+       -4.4
+      ],
+      "scale": [
+       8,
+       2.8,
+       0.12
+      ],
+      "color": "#f1ece3",
+      "tex": "paint",
+      "texRep": [
+       8,
+       2.8
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2.8499999999999996,
+       -0.40000000000000036
+      ],
+      "scale": [
+       8,
+       0.1,
+       8
+      ],
+      "color": "#f8f6f2",
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.06,
+       -4.33
+      ],
+      "scale": [
+       8,
+       0.12,
+       0.03
+      ],
+      "color": "#ffffff",
+      "material": "paint",
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       -4.0,
+       1.4,
+       -0.40000000000000036
+      ],
+      "scale": [
+       0.12,
+       2.8,
+       8
+      ],
+      "color": "#f1ece3",
+      "tex": "paint",
+      "texRep": [
+       8,
+       2.8
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       4.0,
+       1.4,
+       -0.40000000000000036
+      ],
+      "scale": [
+       0.12,
+       2.8,
+       8
+      ],
+      "color": "#f1ece3",
+      "tex": "paint",
+      "texRep": [
+       8,
+       2.8
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2.79,
+       -2.4000000000000004
+      ],
+      "scale": [
+       1.2,
+       0.03,
+       0.6
+      ],
+      "color": "#fff8ec",
+      "material": "emit"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2.79,
+       0.9333333333333336
+      ],
+      "scale": [
+       1.2,
+       0.03,
+       0.6
+      ],
+      "color": "#fff8ec",
+      "material": "emit"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.8,
+       0.45,
+       -4.0
+      ],
+      "scale": [
+       4.2,
+       0.9,
+       0.65
+      ],
+      "color": "#5f7a8a",
+      "material": "paint"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.8,
+       0.92,
+       -4.0
+      ],
+      "scale": [
+       4.24,
+       0.05,
+       0.6900000000000001
+      ],
+      "color": "#f8f9fa",
+      "tex": "marble",
+      "texRep": [
+       4.2,
+       0.65
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.8,
+       0.04,
+       -3.715
+      ],
+      "scale": [
+       4.2,
+       0.08,
+       0.02
+      ],
+      "color": "#343a40"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.8,
+       2.05,
+       -4.15
+      ],
+      "scale": [
+       4.2,
+       0.8,
+       0.4
+      ],
+      "color": "#5f7a8a",
+      "material": "paint"
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.4,
+       0.95,
+       -3.95
+      ],
+      "scale": [
+       0.8,
+       1.9,
+       0.75
+      ],
+      "color": "#e9ecef",
+      "material": "glossy",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.6999999999999997,
+       1.3,
+       -3.56
+      ],
+      "scale": [
+       0.03,
+       0.4,
+       0.03
+      ],
+      "color": "#adb5bd",
+      "material": "chrome"
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.4,
+       1.18,
+       -3.5700000000000003
+      ],
+      "scale": [
+       0.8,
+       0.01,
+       0.01
+      ],
+      "color": "#adb5bd"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.8,
+       1.55,
+       -4.32
+      ],
+      "scale": [
+       1.42,
+       0.92,
+       0.08
+      ],
+      "color": "#f8f9fa",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "plane",
+      "at": [
+       -0.8,
+       1.55,
+       -4.2700000000000005
+      ],
+      "scale": [
+       1.3,
+       0.8,
+       1
+      ],
+      "color": "#a5d8ff",
+      "material": "emit",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.8,
+       1.55,
+       -4.260000000000001
+      ],
+      "scale": [
+       0.04,
+       0.8,
+       0.03
+      ],
+      "color": "#f8f9fa",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2.1,
+       0.96,
+       -3.95
+      ],
+      "scale": [
+       0.6,
+       0.03,
+       0.45
+      ],
+      "color": "#212529",
+      "material": "glossy"
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       0.2,
+       1.05,
+       -4.05
+      ],
+      "scale": [
+       0.18,
+       0.22,
+       0.18
+      ],
+      "color": "#adb5bd",
+      "material": "chrome"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.88,
+       -1.8
+      ],
+      "scale": [
+       1.6,
+       0.04,
+       0.9
+      ],
+      "color": "#c9a77c",
+      "tex": "planks",
+      "texRep": [
+       1.6,
+       0.9
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.74,
+       0.43,
+       -2.19
+      ],
+      "scale": [
+       0.05,
+       0.86,
+       0.05
+      ],
+      "color": "#3b3b3b",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.74,
+       0.43,
+       -1.4100000000000001
+      ],
+      "scale": [
+       0.05,
+       0.86,
+       0.05
+      ],
+      "color": "#3b3b3b",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.74,
+       0.43,
+       -2.19
+      ],
+      "scale": [
+       0.05,
+       0.86,
+       0.05
+      ],
+      "color": "#3b3b3b",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.74,
+       0.43,
+       -1.4100000000000001
+      ],
+      "scale": [
+       0.05,
+       0.86,
+       0.05
+      ],
+      "color": "#3b3b3b",
+      "material": "metal"
+     },
+     {
+      "kind": "person",
+      "at": [
+       0.3,
+       0,
+       -2.6
+      ],
+      "scale": 1,
+      "color": "#5e3b26",
+      "skin": "#5e3b26",
+      "top": "#1098ad",
+      "bottom": "#343a40",
+      "hair": "curly",
+      "hair_color": "#141110",
+      "outfit": "blazer",
+      "age": "adult",
+      "expr": "smirk",
+      "act": "talk",
+      "rotate": [
+       0,
+       0,
+       0
+      ],
+      "talk": [
+       [
+        0.4,
+        1.9
+       ]
+      ],
+      "seed": 41,
+      "look": "you",
+      "shoes": "#2b2b2b",
+      "feminine": true,
+      "build": 1.0,
+      "height": 1.0,
+      "size": 1.0,
+      "animate": [],
+      "hold": "phone",
+      "earrings": true
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       -0.3,
+       1.07,
+       -1.75
+      ],
+      "scale": [
+       0.24,
+       0.34,
+       0.24
+      ],
+      "color": "#e7f5ff",
+      "material": "glass",
+      "opacity": 0.35,
+      "cast": false
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       -0.3,
+       1.255,
+       -1.75
+      ],
+      "scale": [
+       0.26,
+       0.04,
+       0.26
+      ],
+      "color": "#c92a2a",
+      "material": "plastic"
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       -0.3,
+       0.906,
+       -1.75
+      ],
+      "scale": [
+       0.245,
+       0.012,
+       0.245
+      ],
+      "color": "#dee2e6",
+      "material": "glass",
+      "opacity": 0.5
+     },
+     {
+      "kind": "text",
+      "at": [
+       -0.3,
+       1.1,
+       -1.625
+      ],
+      "scale": [
+       0.22,
+       0.07,
+       1
+      ],
+      "color": "#fff9db",
+      "text": "PHONE JAIL",
+      "bg": "#fff9db",
+      "fg": "#c92a2a",
+      "rotate": [
+       0,
+       0,
+       0
+      ],
+      "weight": 900
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.32999999999999996,
+       1.02,
+       -1.77
+      ],
+      "scale": [
+       0.075,
+       0.15,
+       0.012
+      ],
+      "color": "#212529",
+      "material": "glossy",
+      "rotate": [
+       -8,
+       10,
+       4
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.32999999999999996,
+       1.02,
+       -1.762
+      ],
+      "scale": [
+       0.065,
+       0.13,
+       0.002
+      ],
+      "color": "#4dabf7",
+      "material": "emit",
+      "rotate": [
+       -8,
+       10,
+       4
+      ]
+     }
+    ],
+    "sky": [
+     "#5aa9ff",
+     "#d8efff"
+    ],
+    "ambient": 1.5,
+    "light": 1.6,
+    "bounce": "#8a7a6a",
+    "sunDir": [
+     2,
+     8,
+     6
+    ],
+    "sunColor": "#fff3df",
+    "skyLight": "#ffffff"
+   },
+   "cam": {
+    "pos": [
+     -0.1,
+     1.5,
+     0.5
+    ],
+    "look": [
+     0.05,
+     1.25,
+     -2.2
+    ],
+    "head": "breathe"
+   },
+   "hands": "reach",
+   "bubbles": [
+    {
+     "text": "Seven days. No phone. Starting... NOW.",
+     "at": 0.4,
+     "dur": 2.83,
+     "voice": "af_nicole",
+     "speed": 1.0,
+     "who": [
+      0.3,
+      2.0,
+      -2.6
+     ],
+     "name": "MOM"
+    }
+   ],
+   "stickers": [
+    {
+     "kind": "stamp",
+     "text": "CONFISCATED",
+     "at": 2.4,
+     "color": "#e599f7",
+     "x": 0.5,
+     "y": 0.55,
+     "rot": -10,
+     "size": 140,
+     "dur": 1.4
+    }
+   ],
+   "sfx": [
+    {
+     "type": "boing",
+     "at": 2.4
+    }
+   ],
+   "fx": [
+    "punch"
+   ],
+   "t0": 0.0
+  },
+  {
+   "dur": 3.3,
+   "caption": "day 1: just *the charger*",
+   "set": {
+    "objects": [
+     {
+      "kind": "box",
+      "at": [
+       0,
+       -0.05,
+       -0.5999999999999996
+      ],
+      "scale": [
+       7,
+       0.1,
+       8
+      ],
+      "color": "#b08a66",
+      "tex": "planks",
+      "texRep": [
+       7,
+       8
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       1.35,
+       -4.6
+      ],
+      "scale": [
+       7,
+       2.7,
+       0.12
+      ],
+      "color": "#3b4250",
+      "tex": "paint",
+      "texRep": [
+       7,
+       2.7
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2.75,
+       -0.5999999999999996
+      ],
+      "scale": [
+       7,
+       0.1,
+       8
+      ],
+      "color": "#f8f6f2",
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.06,
+       -4.529999999999999
+      ],
+      "scale": [
+       7,
+       0.12,
+       0.03
+      ],
+      "color": "#ffffff",
+      "material": "paint",
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       -3.5,
+       1.35,
+       -0.5999999999999996
+      ],
+      "scale": [
+       0.12,
+       2.7,
+       8
+      ],
+      "color": "#3b4250",
+      "tex": "paint",
+      "texRep": [
+       8,
+       2.7
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       3.5,
+       1.35,
+       -0.5999999999999996
+      ],
+      "scale": [
+       0.12,
+       2.7,
+       8
+      ],
+      "color": "#3b4250",
+      "tex": "paint",
+      "texRep": [
+       8,
+       2.7
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.2,
+       -3.3
+      ],
+      "scale": [
+       1.7000000000000002,
+       0.4,
+       2.2
+      ],
+      "color": "#6b4f36",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.48,
+       -3.3
+      ],
+      "scale": [
+       1.6,
+       0.18,
+       2.1
+      ],
+      "color": "#e7f5ff",
+      "material": "fabric",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.59,
+       -3.05
+      ],
+      "scale": [
+       1.62,
+       0.06,
+       1.3650000000000002
+      ],
+      "color": "#f59f00",
+      "material": "fabric",
+      "tex": "fabric",
+      "texRep": [
+       1.6,
+       2.1
+      ],
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.62,
+       -4.05
+      ],
+      "scale": [
+       1.2800000000000002,
+       0.15,
+       0.4
+      ],
+      "color": "#ffffff",
+      "material": "fabric",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.75,
+       -4.3999999999999995
+      ],
+      "scale": [
+       1.7000000000000002,
+       1.1,
+       0.08
+      ],
+      "color": "#6b4f36",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.3,
+       0.28,
+       -4.1
+      ],
+      "scale": [
+       0.5,
+       0.56,
+       0.45
+      ],
+      "color": "#6b4f36",
+      "tex": "planks"
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.3,
+       0.6200000000000001,
+       -4.0
+      ],
+      "scale": [
+       0.18,
+       0.12,
+       0.08
+      ],
+      "color": "#212529",
+      "material": "plastic"
+     },
+     {
+      "kind": "text",
+      "at": [
+       1.3,
+       0.6200000000000001,
+       -3.958
+      ],
+      "scale": [
+       0.15,
+       0.08,
+       1
+      ],
+      "color": "#111111",
+      "text": "6:00",
+      "bg": "#111111",
+      "fg": "#e03131",
+      "rotate": [
+       0,
+       0,
+       0
+      ],
+      "weight": 900,
+      "lit": 1.6
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2.2,
+       1.6,
+       -4.52
+      ],
+      "scale": [
+       1.52,
+       1.42,
+       0.08
+      ],
+      "color": "#f8f9fa",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "plane",
+      "at": [
+       -2.2,
+       1.6,
+       -4.47
+      ],
+      "scale": [
+       1.4,
+       1.3,
+       1
+      ],
+      "color": "#1b2a4a",
+      "material": "glow",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2.2,
+       1.6,
+       -4.46
+      ],
+      "scale": [
+       0.04,
+       1.3,
+       0.03
+      ],
+      "color": "#f8f9fa",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       3.0,
+       1.0,
+       -2.4
+      ],
+      "scale": [
+       0.6,
+       2.0,
+       1.6
+      ],
+      "color": "#e9ecef",
+      "material": "paint"
+     },
+     {
+      "kind": "lamp",
+      "at": [
+       1.3,
+       0.85,
+       -4.0
+      ],
+      "scale": 1,
+      "color": "#ffb86b",
+      "intensity": 2.5,
+      "range": 4,
+      "hidden": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.16,
+       0.565,
+       -3.98
+      ],
+      "scale": [
+       0.26,
+       0.008,
+       0.012
+      ],
+      "color": "#f8f9fa",
+      "material": "plastic"
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.02,
+       0.57,
+       -3.98
+      ],
+      "scale": [
+       0.03,
+       0.012,
+       0.02
+      ],
+      "color": "#ced4da",
+      "material": "plastic"
+     }
+    ],
+    "sky": [
+     "#0b1230",
+     "#2b3b6b"
+    ],
+    "ambient": 1.4,
+    "light": 0.9,
+    "bounce": "#8a7a6a",
+    "sunDir": [
+     4,
+     9,
+     5
+    ],
+    "sunColor": "#fff3df",
+    "skyLight": "#ffffff"
+   },
+   "cam": {
+    "pos": [
+     0.35,
+     1.0,
+     -2.9
+    ],
+    "look": [
+     1.2,
+     0.6,
+     -4.0
+    ],
+    "head": "breathe"
+   },
+   "hands": "reach",
+   "bubbles": [
+    {
+     "text": "The teenager reaches for a phone... that is not there.",
+     "at": 0.3,
+     "dur": 3.87,
+     "voice": "bm_george",
+     "speed": 0.92,
+     "name": "NARRATOR 🎙️",
+     "x": 0.5,
+     "y": 0.3
+    }
+   ],
+   "stickers": [
+    {
+     "kind": "label",
+     "text": "DAY 1 · phantom thumb",
+     "at": 0.05,
+     "side": "right",
+     "color": "#e599f7",
+     "x": 0.5,
+     "y": 0.12,
+     "dur": 3.0
+    },
+    {
+     "kind": "emoji",
+     "text": "😐",
+     "at": 2.2,
+     "x": 0.8,
+     "y": 0.32,
+     "size": 150,
+     "dur": 1.6
+    }
+   ],
+   "sfx": [],
+   "fx": [
+    "slowmo"
+   ],
+   "t0": 3.6
+  },
+  {
+   "dur": 3.4,
+   "caption": "day 2: you find a *landline*",
+   "set": {
+    "objects": [
+     {
+      "kind": "box",
+      "at": [
+       0,
+       -0.05,
+       -0.7000000000000002
+      ],
+      "scale": [
+       4,
+       0.1,
+       5
+      ],
+      "color": "#a77b52",
+      "tex": "planks",
+      "texRep": [
+       4,
+       5
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.35,
+       1.4,
+       -2.2
+      ],
+      "scale": [
+       1.8,
+       2.8,
+       0.15
+      ],
+      "color": "#e9e2d6",
+      "tex": "paint",
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.35,
+       1.4,
+       -2.2
+      ],
+      "scale": [
+       1.8,
+       2.8,
+       0.15
+      ],
+      "color": "#e9e2d6",
+      "tex": "paint",
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2.6,
+       -2.2
+      ],
+      "scale": [
+       0.9,
+       0.4,
+       0.15
+      ],
+      "color": "#e9e2d6",
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.75,
+       1.05,
+       -1.8000000000000003
+      ],
+      "scale": [
+       0.06,
+       2.1,
+       0.9
+      ],
+      "color": "#7b2d26",
+      "material": "paint",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       -0.03,
+       -4.2
+      ],
+      "scale": [
+       12,
+       0.06,
+       4
+      ],
+      "color": "#8d99ae",
+      "tex": "concrete"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       3,
+       -11.2
+      ],
+      "scale": [
+       30,
+       6,
+       1
+      ],
+      "color": "#9ac0e0",
+      "material": "emit"
+     },
+     {
+      "kind": "blob_tree",
+      "at": [
+       -3,
+       0,
+       -8.2
+      ],
+      "scale": 1.6,
+      "color": "#5c940d"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.95,
+       1.45,
+       -2.1
+      ],
+      "scale": [
+       0.2,
+       0.3,
+       0.07
+      ],
+      "color": "#f1e3c8",
+      "material": "plastic"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.98,
+       1.42,
+       -2.063
+      ],
+      "scale": [
+       0.1,
+       0.13,
+       0.005
+      ],
+      "color": "#fffaf0",
+      "material": "paint"
+     },
+     {
+      "kind": "text",
+      "at": [
+       -0.98,
+       1.42,
+       -2.0580000000000003
+      ],
+      "scale": [
+       0.09,
+       0.12,
+       1
+      ],
+      "color": "#fffaf0",
+      "text": "1 2 3\n4 5 6\n7 8 9\n* 0 #",
+      "bg": "#fffaf0",
+      "fg": "#495057",
+      "rotate": [
+       0,
+       0,
+       0
+      ],
+      "weight": 800
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.875,
+       1.45,
+       -2.04
+      ],
+      "scale": [
+       0.06,
+       0.3,
+       0.05
+      ],
+      "color": "#f1e3c8",
+      "material": "plastic"
+     },
+     {
+      "kind": "sphere",
+      "at": [
+       -0.875,
+       1.5999999999999999,
+       -2.0300000000000002
+      ],
+      "scale": [
+       0.05,
+       0.035,
+       0.04
+      ],
+      "color": "#f1e3c8",
+      "material": "plastic"
+     },
+     {
+      "kind": "sphere",
+      "at": [
+       -0.875,
+       1.3,
+       -2.0300000000000002
+      ],
+      "scale": [
+       0.05,
+       0.035,
+       0.04
+      ],
+      "color": "#f1e3c8",
+      "material": "plastic"
+     },
+     {
+      "kind": "torus",
+      "at": [
+       -0.875,
+       1.25,
+       -2.04
+      ],
+      "scale": [
+       0.035,
+       0.035,
+       0.012
+      ],
+      "color": "#f1e3c8",
+      "material": "plastic",
+      "rotate": [
+       90,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "torus",
+      "at": [
+       -0.875,
+       1.205,
+       -2.04
+      ],
+      "scale": [
+       0.035,
+       0.035,
+       0.012
+      ],
+      "color": "#f1e3c8",
+      "material": "plastic",
+      "rotate": [
+       90,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "torus",
+      "at": [
+       -0.875,
+       1.16,
+       -2.04
+      ],
+      "scale": [
+       0.035,
+       0.035,
+       0.012
+      ],
+      "color": "#f1e3c8",
+      "material": "plastic",
+      "rotate": [
+       90,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "torus",
+      "at": [
+       -0.875,
+       1.115,
+       -2.04
+      ],
+      "scale": [
+       0.035,
+       0.035,
+       0.012
+      ],
+      "color": "#f1e3c8",
+      "material": "plastic",
+      "rotate": [
+       90,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "torus",
+      "at": [
+       -0.875,
+       1.07,
+       -2.04
+      ],
+      "scale": [
+       0.035,
+       0.035,
+       0.012
+      ],
+      "color": "#f1e3c8",
+      "material": "plastic",
+      "rotate": [
+       90,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "person",
+      "at": [
+       -0.25,
+       0,
+       -1.6
+      ],
+      "scale": 1,
+      "color": "dark",
+      "skin": "dark",
+      "top": "#868e96",
+      "bottom": "#3b4a5a",
+      "hair": "bald",
+      "hair_color": "gray",
+      "outfit": "sweater",
+      "age": "elder",
+      "expr": "proud",
+      "act": "point",
+      "rotate": [
+       0,
+       25,
+       0
+      ],
+      "talk": [
+       [
+        0.35,
+        2.1
+       ]
+      ],
+      "seed": 43,
+      "look": "you",
+      "shoes": "#2b2b2b",
+      "feminine": false,
+      "build": 1.0,
+      "height": 1.0,
+      "size": 1.0,
+      "animate": [],
+      "glasses": true,
+      "beard": "mustache"
+     }
+    ],
+    "sky": [
+     "#5aa9ff",
+     "#d8efff"
+    ],
+    "ambient": 1.5,
+    "light": 1.6,
+    "bounce": "#8a7a6a",
+    "sunDir": [
+     2,
+     8,
+     -4
+    ],
+    "sunColor": "#fff3df",
+    "skyLight": "#ffffff"
+   },
+   "cam": {
+    "pos": [
+     0.15,
+     1.5,
+     0.5
+    ],
+    "look": [
+     -0.5,
+     1.4,
+     -1.9
+    ],
+    "head": "breathe"
+   },
+   "hands": "none",
+   "bubbles": [
+    {
+     "text": "It's called a LANDLINE. It lives on the wall.",
+     "at": 0.35,
+     "dur": 3.285,
+     "voice": "bm_george",
+     "speed": 0.95,
+     "who": [
+      -0.25,
+      1.95,
+      -1.6
+     ],
+     "name": "GRANDPA"
+    }
+   ],
+   "stickers": [
+    {
+     "kind": "label",
+     "text": "DAY 2 · ancient tech",
+     "at": 0.05,
+     "side": "right",
+     "color": "#e599f7",
+     "x": 0.5,
+     "y": 0.12,
+     "dur": 3.0
+    },
+    {
+     "kind": "label",
+     "text": "📞 1987",
+     "at": 1.2,
+     "side": "left",
+     "color": "#ffffff",
+     "x": 0.5,
+     "y": 0.5,
+     "dur": 1.8,
+     "who": [
+      -0.95,
+      1.65,
+      -2.1
+     ]
+    }
+   ],
+   "sfx": [],
+   "fx": [],
+   "t0": 6.9
+  },
+  {
+   "dur": 3.2,
+   "caption": "day 3: you missed *every* joke",
+   "set": {
+    "objects": [
+     {
+      "kind": "box",
+      "at": [
+       0,
+       -0.05,
+       -5.0
+      ],
+      "scale": [
+       5,
+       0.1,
+       18
+      ],
+      "color": "#c8c3b5",
+      "tex": "tiles",
+      "texRep": [
+       5,
+       18
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       1.5,
+       -14
+      ],
+      "scale": [
+       5,
+       3.0,
+       0.12
+      ],
+      "color": "#e6e1d3",
+      "tex": "paint",
+      "texRep": [
+       5,
+       3.0
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       3.05,
+       -5.0
+      ],
+      "scale": [
+       5,
+       0.1,
+       18
+      ],
+      "color": "#f8f6f2",
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.06,
+       -13.93
+      ],
+      "scale": [
+       5,
+       0.12,
+       0.03
+      ],
+      "color": "#ffffff",
+      "material": "paint",
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2.5,
+       1.5,
+       -5.0
+      ],
+      "scale": [
+       0.12,
+       3.0,
+       18
+      ],
+      "color": "#e6e1d3",
+      "tex": "paint",
+      "texRep": [
+       18,
+       3.0
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.5,
+       1.5,
+       -5.0
+      ],
+      "scale": [
+       0.12,
+       3.0,
+       18
+      ],
+      "color": "#e6e1d3",
+      "tex": "paint",
+      "texRep": [
+       18,
+       3.0
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2.99,
+       -11.545454545454547
+      ],
+      "scale": [
+       1.2,
+       0.03,
+       0.6
+      ],
+      "color": "#fff8ec",
+      "material": "emit"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2.99,
+       -7.454545454545455
+      ],
+      "scale": [
+       1.2,
+       0.03,
+       0.6
+      ],
+      "color": "#fff8ec",
+      "material": "emit"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2.99,
+       -3.3636363636363633
+      ],
+      "scale": [
+       1.2,
+       0.03,
+       0.6
+      ],
+      "color": "#fff8ec",
+      "material": "emit"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2.99,
+       0.7272727272727249
+      ],
+      "scale": [
+       1.2,
+       0.03,
+       0.6
+      ],
+      "color": "#fff8ec",
+      "material": "emit"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -4.14,
+       0.95,
+       -6
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#4263eb",
+      "material": "metal",
+      "rotate": [
+       0,
+       90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -3.7199999999999998,
+       0.95,
+       -6
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#4263eb",
+      "material": "metal",
+      "rotate": [
+       0,
+       90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -3.3,
+       0.95,
+       -6
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#4263eb",
+      "material": "metal",
+      "rotate": [
+       0,
+       90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2.88,
+       0.95,
+       -6
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#4263eb",
+      "material": "metal",
+      "rotate": [
+       0,
+       90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2.46,
+       0.95,
+       -6
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#4263eb",
+      "material": "metal",
+      "rotate": [
+       0,
+       90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2.04,
+       0.95,
+       -6
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#4263eb",
+      "material": "metal",
+      "rotate": [
+       0,
+       90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.62,
+       0.95,
+       -6
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#4263eb",
+      "material": "metal",
+      "rotate": [
+       0,
+       90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.2,
+       0.95,
+       -6
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#4263eb",
+      "material": "metal",
+      "rotate": [
+       0,
+       90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.78,
+       0.95,
+       -6
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#4263eb",
+      "material": "metal",
+      "rotate": [
+       0,
+       90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.3600000000000001,
+       0.95,
+       -6
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#4263eb",
+      "material": "metal",
+      "rotate": [
+       0,
+       90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -4.02,
+       1.05,
+       -5.74
+      ],
+      "scale": [
+       0.03,
+       0.12,
+       0.02
+      ],
+      "color": "#dee2e6",
+      "material": "chrome"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -3.1799999999999997,
+       1.05,
+       -5.74
+      ],
+      "scale": [
+       0.03,
+       0.12,
+       0.02
+      ],
+      "color": "#dee2e6",
+      "material": "chrome"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2.34,
+       1.05,
+       -5.74
+      ],
+      "scale": [
+       0.03,
+       0.12,
+       0.02
+      ],
+      "color": "#dee2e6",
+      "material": "chrome"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.5,
+       1.05,
+       -5.74
+      ],
+      "scale": [
+       0.03,
+       0.12,
+       0.02
+      ],
+      "color": "#dee2e6",
+      "material": "chrome"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.66,
+       1.05,
+       -5.74
+      ],
+      "scale": [
+       0.03,
+       0.12,
+       0.02
+      ],
+      "color": "#dee2e6",
+      "material": "chrome"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.3600000000000001,
+       0.95,
+       -8
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#e8590c",
+      "material": "metal",
+      "rotate": [
+       0,
+       -90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.78,
+       0.95,
+       -8
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#e8590c",
+      "material": "metal",
+      "rotate": [
+       0,
+       -90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.2,
+       0.95,
+       -8
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#e8590c",
+      "material": "metal",
+      "rotate": [
+       0,
+       -90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.62,
+       0.95,
+       -8
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#e8590c",
+      "material": "metal",
+      "rotate": [
+       0,
+       -90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.04,
+       0.95,
+       -8
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#e8590c",
+      "material": "metal",
+      "rotate": [
+       0,
+       -90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.46,
+       0.95,
+       -8
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#e8590c",
+      "material": "metal",
+      "rotate": [
+       0,
+       -90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.88,
+       0.95,
+       -8
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#e8590c",
+      "material": "metal",
+      "rotate": [
+       0,
+       -90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       3.3,
+       0.95,
+       -8
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#e8590c",
+      "material": "metal",
+      "rotate": [
+       0,
+       -90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       3.7199999999999998,
+       0.95,
+       -8
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#e8590c",
+      "material": "metal",
+      "rotate": [
+       0,
+       -90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       4.14,
+       0.95,
+       -8
+      ],
+      "scale": [
+       0.4,
+       1.9,
+       0.5
+      ],
+      "color": "#e8590c",
+      "material": "metal",
+      "rotate": [
+       0,
+       -90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.4800000000000001,
+       1.05,
+       -7.74
+      ],
+      "scale": [
+       0.03,
+       0.12,
+       0.02
+      ],
+      "color": "#dee2e6",
+      "material": "chrome"
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.3199999999999998,
+       1.05,
+       -7.74
+      ],
+      "scale": [
+       0.03,
+       0.12,
+       0.02
+      ],
+      "color": "#dee2e6",
+      "material": "chrome"
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.16,
+       1.05,
+       -7.74
+      ],
+      "scale": [
+       0.03,
+       0.12,
+       0.02
+      ],
+      "color": "#dee2e6",
+      "material": "chrome"
+     },
+     {
+      "kind": "box",
+      "at": [
+       3.0,
+       1.05,
+       -7.74
+      ],
+      "scale": [
+       0.03,
+       0.12,
+       0.02
+      ],
+      "color": "#dee2e6",
+      "material": "chrome"
+     },
+     {
+      "kind": "box",
+      "at": [
+       3.84,
+       1.05,
+       -7.74
+      ],
+      "scale": [
+       0.03,
+       0.12,
+       0.02
+      ],
+      "color": "#dee2e6",
+      "material": "chrome"
+     },
+     {
+      "kind": "text",
+      "at": [
+       0,
+       2.35,
+       -13.9
+      ],
+      "scale": [
+       1.6,
+       0.4,
+       1
+      ],
+      "color": "#ffd43b",
+      "text": "BE KIND",
+      "bg": "#ffd43b",
+      "fg": "#212529",
+      "rotate": [
+       0,
+       0,
+       0
+      ],
+      "weight": 900
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       0,
+       2.6,
+       -13.92
+      ],
+      "scale": [
+       0.4,
+       0.03,
+       0.4
+      ],
+      "color": "#ffffff",
+      "rotate": [
+       90,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "person",
+      "at": [
+       -0.55,
+       0,
+       -2.2
+      ],
+      "scale": 1,
+      "color": "#a8704a",
+      "skin": "#a8704a",
+      "top": "#f1f3f5",
+      "bottom": "#2b3a55",
+      "hair": "bob",
+      "hair_color": "#2b1d14",
+      "outfit": "jacket",
+      "age": "teen",
+      "expr": "laugh",
+      "act": "laugh",
+      "rotate": [
+       0,
+       0.0,
+       0
+      ],
+      "talk": [],
+      "seed": 6100,
+      "look": "you",
+      "shoes": "#2b2b2b",
+      "feminine": true,
+      "build": 1.050360678293044,
+      "height": 1.0,
+      "size": 1.0,
+      "animate": [],
+      "ry": 0,
+      "hold": "phone"
+     },
+     {
+      "kind": "person",
+      "at": [
+       0.35,
+       0,
+       -2.5
+      ],
+      "scale": 1,
+      "color": "#8a5a3b",
+      "skin": "#8a5a3b",
+      "top": "#4c6ef5",
+      "bottom": "#2b3a55",
+      "hair": "side",
+      "hair_color": "#d9b26a",
+      "outfit": "tshirt",
+      "age": "teen",
+      "expr": "grin",
+      "act": "phone",
+      "rotate": [
+       0,
+       0.0,
+       0
+      ],
+      "talk": [],
+      "seed": 6101,
+      "look": "you",
+      "shoes": "#2b2b2b",
+      "feminine": false,
+      "build": 0.9725399508644608,
+      "height": 1.0,
+      "size": 1.0,
+      "animate": [],
+      "ry": 0
+     },
+     {
+      "kind": "person",
+      "at": [
+       0.95,
+       0,
+       -3.3
+      ],
+      "scale": 1,
+      "color": "#d29c74",
+      "skin": "#d29c74",
+      "top": "#d9480f",
+      "bottom": "#212529",
+      "hair": "afro",
+      "hair_color": "#141110",
+      "outfit": "tshirt",
+      "age": "teen",
+      "expr": "laugh",
+      "act": "laugh",
+      "rotate": [
+       0,
+       0.0,
+       0
+      ],
+      "talk": [],
+      "seed": 6102,
+      "look": "you",
+      "shoes": "#2b2b2b",
+      "feminine": false,
+      "build": 0.9483642288423888,
+      "height": 1.0,
+      "size": 1.0,
+      "animate": [],
+      "ry": 0
+     }
+    ],
+    "sky": [
+     "#2a2433",
+     "#4a3f55"
+    ],
+    "ambient": 1.5,
+    "light": 1.4,
+    "bounce": "#8a7a6a",
+    "sunDir": [
+     1,
+     8,
+     6
+    ],
+    "sunColor": "#fff3df",
+    "skyLight": "#ffffff"
+   },
+   "cam": {
+    "pos": [
+     0.1,
+     1.5,
+     0.4
+    ],
+    "look": [
+     0.15,
+     1.35,
+     -2.4
+    ],
+    "head": "breathe"
+   },
+   "hands": "shrug",
+   "bubbles": [
+    {
+     "text": "You had to be there, bro.",
+     "at": 0.3,
+     "dur": 1.9849999999999999,
+     "voice": "am_puck",
+     "speed": 1.0,
+     "who": [
+      -0.55,
+      1.95,
+      -2.2
+     ],
+     "name": "JAYDEN"
+    }
+   ],
+   "stickers": [
+    {
+     "kind": "label",
+     "text": "DAY 3 · out of the loop",
+     "at": 0.05,
+     "side": "right",
+     "color": "#e599f7",
+     "x": 0.5,
+     "y": 0.12,
+     "dur": 3.0
+    },
+    {
+     "kind": "stamp",
+     "text": "OUT OF THE LOOP",
+     "at": 1.6,
+     "color": "#e599f7",
+     "x": 0.5,
+     "y": 0.58,
+     "rot": 8,
+     "size": 110,
+     "dur": 1.4
+    }
+   ],
+   "sfx": [],
+   "fx": [
+    "dutch"
+   ],
+   "t0": 10.3
+  },
+  {
+   "dur": 3.4,
+   "caption": "day 4: you read the *lunch menu*. twice.",
+   "set": {
+    "objects": [
+     {
+      "kind": "box",
+      "at": [
+       0,
+       -0.05,
+       -1.0
+      ],
+      "scale": [
+       11,
+       0.1,
+       11
+      ],
+      "color": "#9aa3ab",
+      "tex": "tiles",
+      "texRep": [
+       11,
+       11
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       1.6,
+       -6.5
+      ],
+      "scale": [
+       11,
+       3.2,
+       0.12
+      ],
+      "color": "#a9bccb",
+      "tex": "paint",
+      "texRep": [
+       11,
+       3.2
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       3.25,
+       -1.0
+      ],
+      "scale": [
+       11,
+       0.1,
+       11
+      ],
+      "color": "#f8f6f2",
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.06,
+       -6.43
+      ],
+      "scale": [
+       11,
+       0.12,
+       0.03
+      ],
+      "color": "#ffffff",
+      "material": "paint",
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       -5.5,
+       1.6,
+       -1.0
+      ],
+      "scale": [
+       0.12,
+       3.2,
+       11
+      ],
+      "color": "#a9bccb",
+      "tex": "paint",
+      "texRep": [
+       11,
+       3.2
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       5.5,
+       1.6,
+       -1.0
+      ],
+      "scale": [
+       0.12,
+       3.2,
+       11
+      ],
+      "color": "#a9bccb",
+      "tex": "paint",
+      "texRep": [
+       11,
+       3.2
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       3.1900000000000004,
+       -3.75
+      ],
+      "scale": [
+       1.2,
+       0.03,
+       0.6
+      ],
+      "color": "#fff8ec",
+      "material": "emit"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       3.1900000000000004,
+       0.8333333333333339
+      ],
+      "scale": [
+       1.2,
+       0.03,
+       0.6
+      ],
+      "color": "#fff8ec",
+      "material": "emit"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.74,
+       -1.6
+      ],
+      "scale": [
+       4.2,
+       0.05,
+       0.85
+      ],
+      "color": "#c5ccd3",
+      "material": "plastic"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.8,
+       0.37,
+       -1.6
+      ],
+      "scale": [
+       0.06,
+       0.72,
+       0.6
+      ],
+      "color": "#adb5bd",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.8,
+       0.37,
+       -1.6
+      ],
+      "scale": [
+       0.06,
+       0.72,
+       0.6
+      ],
+      "color": "#adb5bd",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.45,
+       -2.3
+      ],
+      "scale": [
+       4.0,
+       0.05,
+       0.3
+      ],
+      "color": "#4c6ef5",
+      "material": "plastic"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.45,
+       -0.9000000000000001
+      ],
+      "scale": [
+       4.0,
+       0.05,
+       0.3
+      ],
+      "color": "#4c6ef5",
+      "material": "plastic"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.7,
+       0.22,
+       -2.3
+      ],
+      "scale": [
+       0.05,
+       0.44,
+       0.25
+      ],
+      "color": "#868e96",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.7,
+       0.22,
+       -2.3
+      ],
+      "scale": [
+       0.05,
+       0.44,
+       0.25
+      ],
+      "color": "#868e96",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.7,
+       0.22,
+       -0.9000000000000001
+      ],
+      "scale": [
+       0.05,
+       0.44,
+       0.25
+      ],
+      "color": "#868e96",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.7,
+       0.22,
+       -0.9000000000000001
+      ],
+      "scale": [
+       0.05,
+       0.44,
+       0.25
+      ],
+      "color": "#868e96",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.74,
+       -3.6
+      ],
+      "scale": [
+       4.2,
+       0.05,
+       0.85
+      ],
+      "color": "#c5ccd3",
+      "material": "plastic"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.8,
+       0.37,
+       -3.6
+      ],
+      "scale": [
+       0.06,
+       0.72,
+       0.6
+      ],
+      "color": "#adb5bd",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.8,
+       0.37,
+       -3.6
+      ],
+      "scale": [
+       0.06,
+       0.72,
+       0.6
+      ],
+      "color": "#adb5bd",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.45,
+       -4.3
+      ],
+      "scale": [
+       4.0,
+       0.05,
+       0.3
+      ],
+      "color": "#4c6ef5",
+      "material": "plastic"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.45,
+       -2.9000000000000004
+      ],
+      "scale": [
+       4.0,
+       0.05,
+       0.3
+      ],
+      "color": "#4c6ef5",
+      "material": "plastic"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.7,
+       0.22,
+       -4.3
+      ],
+      "scale": [
+       0.05,
+       0.44,
+       0.25
+      ],
+      "color": "#868e96",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.7,
+       0.22,
+       -4.3
+      ],
+      "scale": [
+       0.05,
+       0.44,
+       0.25
+      ],
+      "color": "#868e96",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.7,
+       0.22,
+       -2.9000000000000004
+      ],
+      "scale": [
+       0.05,
+       0.44,
+       0.25
+      ],
+      "color": "#868e96",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.7,
+       0.22,
+       -2.9000000000000004
+      ],
+      "scale": [
+       0.05,
+       0.44,
+       0.25
+      ],
+      "color": "#868e96",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.2,
+       0.5,
+       -6.0
+      ],
+      "scale": [
+       4.5,
+       1.0,
+       0.7
+      ],
+      "color": "#ced4da",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.2,
+       1.02,
+       -6.0
+      ],
+      "scale": [
+       4.5,
+       0.04,
+       0.75
+      ],
+      "color": "#e9ecef",
+      "material": "chrome"
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.2,
+       1.35,
+       -6.15
+      ],
+      "scale": [
+       4.4,
+       0.05,
+       0.4
+      ],
+      "color": "#dee2e6",
+      "material": "glass",
+      "opacity": 0.4,
+      "cast": false
+     },
+     {
+      "kind": "text",
+      "at": [
+       1.2,
+       2.45,
+       -6.42
+      ],
+      "scale": [
+       2.8,
+       0.5,
+       1
+      ],
+      "color": "#fab005",
+      "text": "MEATLOAF MONDAY",
+      "bg": "#fab005",
+      "fg": "#212529",
+      "rotate": [
+       0,
+       0,
+       0
+      ],
+      "weight": 900,
+      "lit": 1.1
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2.6,
+       0.9,
+       -5.9
+      ],
+      "scale": [
+       0.45,
+       0.25,
+       0.35
+      ],
+      "color": "#fa5252",
+      "material": "plastic"
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       -4.2,
+       0.45,
+       -3.0
+      ],
+      "scale": [
+       0.5,
+       0.9,
+       0.5
+      ],
+      "color": "#495057",
+      "material": "plastic"
+     },
+     {
+      "kind": "text",
+      "at": [
+       -4.2,
+       0.6,
+       -2.74
+      ],
+      "scale": [
+       0.4,
+       0.12,
+       1
+      ],
+      "color": "#495057",
+      "text": "TRAYS",
+      "bg": "#495057",
+      "fg": "#ffffff",
+      "rotate": [
+       0,
+       0,
+       0
+      ],
+      "weight": 900
+     }
+    ],
+    "sky": [
+     "#2a2433",
+     "#4a3f55"
+    ],
+    "ambient": 1.5,
+    "light": 1.4,
+    "bounce": "#8a7a6a",
+    "sunDir": [
+     1,
+     8,
+     6
+    ],
+    "sunColor": "#fff3df",
+    "skyLight": "#ffffff"
+   },
+   "cam": {
+    "pos": [
+     1.2,
+     1.5,
+     -2.6
+    ],
+    "look": [
+     1.2,
+     2.2,
+     -6.4
+    ],
+    "head": "breathe"
+   },
+   "hands": "none",
+   "bubbles": [
+    {
+     "text": "Without a screen, it begins to read. Anything.",
+     "at": 0.3,
+     "dur": 3.35,
+     "voice": "bm_george",
+     "speed": 0.92,
+     "name": "NARRATOR 🎙️",
+     "x": 0.5,
+     "y": 0.3
+    }
+   ],
+   "stickers": [
+    {
+     "kind": "label",
+     "text": "DAY 4 · boredom",
+     "at": 0.05,
+     "side": "right",
+     "color": "#e599f7",
+     "x": 0.5,
+     "y": 0.12,
+     "dur": 3.0
+    },
+    {
+     "kind": "badge",
+     "text": "US teens: ~9 hours of media a day (not counting school) 📱",
+     "title": "REAL FACT · COMMON SENSE MEDIA",
+     "at": 1.3,
+     "dur": 2.0
+    }
+   ],
+   "sfx": [],
+   "fx": [],
+   "t0": 13.5
+  },
+  {
+   "dur": 3.1,
+   "caption": "day 5: you went *outside*",
+   "set": {
+    "objects": [
+     {
+      "kind": "box",
+      "at": [
+       0,
+       -0.05,
+       -20
+      ],
+      "scale": [
+       60,
+       0.1,
+       80
+      ],
+      "color": "#3a3d42",
+      "tex": "asphalt",
+      "texRep": [
+       60,
+       80
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -6.5,
+       0.05,
+       -20
+      ],
+      "scale": [
+       4,
+       0.2,
+       80
+      ],
+      "color": "#b7b2a8",
+      "tex": "sidewalk",
+      "texRep": [
+       4,
+       80
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       3.2,
+       0.05,
+       -20
+      ],
+      "scale": [
+       4,
+       0.2,
+       80
+      ],
+      "color": "#b7b2a8",
+      "tex": "sidewalk",
+      "texRep": [
+       4,
+       80
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.6,
+       0.003,
+       -20
+      ],
+      "scale": [
+       0.15,
+       0.01,
+       80
+      ],
+      "color": "#f8f9fa",
+      "material": "paint",
+      "tex": "stripes",
+      "texRep": [
+       0.15,
+       80
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -4.0,
+       0.004,
+       -6
+      ],
+      "scale": [
+       0.5,
+       0.01,
+       3.0
+      ],
+      "color": "#f1f3f5",
+      "material": "paint"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2.8,
+       0.004,
+       -6
+      ],
+      "scale": [
+       0.5,
+       0.01,
+       3.0
+      ],
+      "color": "#f1f3f5",
+      "material": "paint"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.6,
+       0.004,
+       -6
+      ],
+      "scale": [
+       0.5,
+       0.01,
+       3.0
+      ],
+      "color": "#f1f3f5",
+      "material": "paint"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.40000000000000013,
+       0.004,
+       -6
+      ],
+      "scale": [
+       0.5,
+       0.01,
+       3.0
+      ],
+      "color": "#f1f3f5",
+      "material": "paint"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.7999999999999998,
+       0.004,
+       -6
+      ],
+      "scale": [
+       0.5,
+       0.01,
+       3.0
+      ],
+      "color": "#f1f3f5",
+      "material": "paint"
+     },
+     {
+      "kind": "box",
+      "at": [
+       9.2,
+       7.0,
+       -6
+      ],
+      "scale": [
+       8,
+       14,
+       8
+      ],
+      "color": "#b8a48e",
+      "tex": "bricks",
+      "texRep": [
+       8,
+       14
+      ]
+     },
+     {
+      "kind": "plane",
+      "at": [
+       9.2,
+       7.700000000000001,
+       -1.98
+      ],
+      "scale": [
+       6.8,
+       10.5,
+       1
+      ],
+      "color": "#9cc3e6",
+      "material": "glossy",
+      "tex": "stripes",
+      "texRep": [
+       6.8,
+       10.5
+      ],
+      "opacity": 0.92
+     },
+     {
+      "kind": "plane",
+      "at": [
+       9.2,
+       1.4,
+       -1.97
+      ],
+      "scale": [
+       6.4,
+       2.4,
+       1
+      ],
+      "color": "#fff4d6",
+      "material": "emit"
+     },
+     {
+      "kind": "text",
+      "at": [
+       9.2,
+       3.1,
+       -1.95
+      ],
+      "scale": [
+       5,
+       0.8,
+       1
+      ],
+      "color": "#212529",
+      "text": "PHARMACY",
+      "bg": "#212529",
+      "fg": "#ffffff",
+      "rotate": [
+       0,
+       0,
+       0
+      ],
+      "weight": 900,
+      "lit": 0.9
+     },
+     {
+      "kind": "box",
+      "at": [
+       9.2,
+       11.0,
+       -16
+      ],
+      "scale": [
+       8,
+       22,
+       8
+      ],
+      "color": "#8d99ae",
+      "tex": "concrete",
+      "texRep": [
+       8,
+       22
+      ]
+     },
+     {
+      "kind": "plane",
+      "at": [
+       9.2,
+       12.100000000000001,
+       -11.98
+      ],
+      "scale": [
+       6.8,
+       16.5,
+       1
+      ],
+      "color": "#9cc3e6",
+      "material": "glossy",
+      "tex": "stripes",
+      "texRep": [
+       6.8,
+       16.5
+      ],
+      "opacity": 0.92
+     },
+     {
+      "kind": "box",
+      "at": [
+       -12.5,
+       8.0,
+       -8
+      ],
+      "scale": [
+       8,
+       16,
+       8
+      ],
+      "color": "#a26b4f",
+      "tex": "bricks",
+      "texRep": [
+       8,
+       16
+      ]
+     },
+     {
+      "kind": "plane",
+      "at": [
+       -12.5,
+       8.8,
+       -3.98
+      ],
+      "scale": [
+       6.8,
+       12.0,
+       1
+      ],
+      "color": "#9cc3e6",
+      "material": "glossy",
+      "tex": "stripes",
+      "texRep": [
+       6.8,
+       12.0
+      ],
+      "opacity": 0.92
+     },
+     {
+      "kind": "plane",
+      "at": [
+       -12.5,
+       1.4,
+       -3.97
+      ],
+      "scale": [
+       6.4,
+       2.4,
+       1
+      ],
+      "color": "#ffe3c2",
+      "material": "emit"
+     },
+     {
+      "kind": "text",
+      "at": [
+       -12.5,
+       3.1,
+       -3.95
+      ],
+      "scale": [
+       5,
+       0.8,
+       1
+      ],
+      "color": "#212529",
+      "text": "DINER",
+      "bg": "#212529",
+      "fg": "#ffffff",
+      "rotate": [
+       0,
+       0,
+       0
+      ],
+      "weight": 900,
+      "lit": 0.9
+     },
+     {
+      "kind": "box",
+      "at": [
+       -12.5,
+       13.0,
+       -19
+      ],
+      "scale": [
+       8,
+       26,
+       8
+      ],
+      "color": "#ced4da",
+      "tex": "concrete",
+      "texRep": [
+       8,
+       26
+      ]
+     },
+     {
+      "kind": "plane",
+      "at": [
+       -12.5,
+       14.3,
+       -14.98
+      ],
+      "scale": [
+       6.8,
+       19.5,
+       1
+      ],
+      "color": "#9cc3e6",
+      "material": "glossy",
+      "tex": "stripes",
+      "texRep": [
+       6.8,
+       19.5
+      ],
+      "opacity": 0.92
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       6,
+       -45
+      ],
+      "scale": [
+       60,
+       18,
+       2
+      ],
+      "color": "#9aa7b8",
+      "tex": "concrete",
+      "texRep": [
+       60,
+       18
+      ]
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       4.6,
+       2.2,
+       -4
+      ],
+      "scale": [
+       0.1,
+       4.4,
+       0.1
+      ],
+      "color": "#343a40",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       4.6,
+       4.4,
+       -3.65
+      ],
+      "scale": [
+       0.25,
+       0.1,
+       0.8
+      ],
+      "color": "#343a40"
+     },
+     {
+      "kind": "box",
+      "at": [
+       4.6,
+       4.34,
+       -3.45
+      ],
+      "scale": [
+       0.18,
+       0.03,
+       0.4
+      ],
+      "color": "#fff3bf",
+      "material": "matte"
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       4.6,
+       2.2,
+       -16
+      ],
+      "scale": [
+       0.1,
+       4.4,
+       0.1
+      ],
+      "color": "#343a40",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       4.6,
+       4.4,
+       -15.65
+      ],
+      "scale": [
+       0.25,
+       0.1,
+       0.8
+      ],
+      "color": "#343a40"
+     },
+     {
+      "kind": "box",
+      "at": [
+       4.6,
+       4.34,
+       -15.45
+      ],
+      "scale": [
+       0.18,
+       0.03,
+       0.4
+      ],
+      "color": "#fff3bf",
+      "material": "matte"
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       4.6,
+       1.6,
+       -9.5
+      ],
+      "scale": [
+       0.12,
+       3.2,
+       0.12
+      ],
+      "color": "#343a40",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       4.6,
+       3.4,
+       -9.5
+      ],
+      "scale": [
+       0.35,
+       0.9,
+       0.3
+      ],
+      "color": "#212529"
+     },
+     {
+      "kind": "sphere",
+      "at": [
+       4.6,
+       3.68,
+       -9.34
+      ],
+      "scale": 0.09,
+      "color": "#ff3b30",
+      "material": "emit"
+     },
+     {
+      "kind": "sphere",
+      "at": [
+       4.6,
+       3.4000000000000004,
+       -9.34
+      ],
+      "scale": 0.09,
+      "color": "#3b3b3b",
+      "material": "matte"
+     },
+     {
+      "kind": "sphere",
+      "at": [
+       4.6,
+       3.12,
+       -9.34
+      ],
+      "scale": 0.09,
+      "color": "#3b3b3b",
+      "material": "matte"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.2,
+       0.55,
+       -12
+      ],
+      "scale": [
+       1.8,
+       0.62,
+       4.3
+      ],
+      "color": "#c92a2a",
+      "material": "glossy",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.2,
+       1.08,
+       -12.25
+      ],
+      "scale": [
+       1.62,
+       0.55,
+       2.2
+      ],
+      "color": "#1d2733",
+      "material": "glass",
+      "opacity": 0.9,
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.2,
+       1.36,
+       -12.25
+      ],
+      "scale": [
+       1.6,
+       0.04,
+       2.0
+      ],
+      "color": "#c92a2a",
+      "material": "glossy",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       -1.08,
+       0.33,
+       -13.35
+      ],
+      "scale": [
+       0.66,
+       0.24,
+       0.66
+      ],
+      "color": "#1b1b1b",
+      "material": "rubber",
+      "rotate": [
+       0,
+       0,
+       90
+      ]
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       -1.08,
+       0.33,
+       -10.65
+      ],
+      "scale": [
+       0.66,
+       0.24,
+       0.66
+      ],
+      "color": "#1b1b1b",
+      "material": "rubber",
+      "rotate": [
+       0,
+       0,
+       90
+      ]
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       0.6799999999999999,
+       0.33,
+       -13.35
+      ],
+      "scale": [
+       0.66,
+       0.24,
+       0.66
+      ],
+      "color": "#1b1b1b",
+      "material": "rubber",
+      "rotate": [
+       0,
+       0,
+       90
+      ]
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       0.6799999999999999,
+       0.33,
+       -10.65
+      ],
+      "scale": [
+       0.66,
+       0.24,
+       0.66
+      ],
+      "color": "#1b1b1b",
+      "material": "rubber",
+      "rotate": [
+       0,
+       0,
+       90
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.8200000000000001,
+       0.66,
+       -9.85
+      ],
+      "scale": [
+       0.3,
+       0.12,
+       0.04
+      ],
+      "color": "#fff9e6",
+      "material": "emit"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.42,
+       0.66,
+       -9.85
+      ],
+      "scale": [
+       0.3,
+       0.12,
+       0.04
+      ],
+      "color": "#fff9e6",
+      "material": "emit"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.2,
+       0.45,
+       -9.83
+      ],
+      "scale": [
+       0.7,
+       0.18,
+       0.03
+      ],
+      "color": "#212529"
+     },
+     {
+      "kind": "box",
+      "at": [
+       4.4,
+       0.45,
+       -1.5
+      ],
+      "scale": [
+       1.6,
+       0.06,
+       0.45
+      ],
+      "color": "#8b5e3c",
+      "tex": "planks",
+      "rotate": [
+       0,
+       -90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       4.4,
+       0.75,
+       -1.7
+      ],
+      "scale": [
+       1.6,
+       0.4,
+       0.05
+      ],
+      "color": "#8b5e3c",
+      "tex": "planks",
+      "rotate": [
+       0,
+       -90,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       3.7,
+       0.22,
+       -1.5
+      ],
+      "scale": [
+       0.06,
+       0.44,
+       0.4
+      ],
+      "color": "#343a40",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       5.1000000000000005,
+       0.22,
+       -1.5
+      ],
+      "scale": [
+       0.06,
+       0.44,
+       0.4
+      ],
+      "color": "#343a40",
+      "material": "metal"
+     },
+     {
+      "kind": "person",
+      "at": [
+       1.91932753408588,
+       0.0,
+       -8.164144842901075
+      ],
+      "scale": 1,
+      "color": "#a8704a",
+      "skin": "#a8704a",
+      "top": "#e8d5b5",
+      "bottom": "#212529",
+      "hair": "bun",
+      "hair_color": "#e8e0c8",
+      "outfit": "dress",
+      "age": "adult",
+      "expr": "happy",
+      "act": "walk",
+      "rotate": [
+       0,
+       0.0,
+       0
+      ],
+      "talk": [],
+      "seed": 7700,
+      "look": "ahead",
+      "shoes": "#2b2b2b",
+      "feminine": true,
+      "build": 1.0704221507711096,
+      "height": 1.0,
+      "size": 1.0,
+      "animate": []
+     },
+     {
+      "kind": "person",
+      "at": [
+       2.9218121611572223,
+       0.0,
+       -5.270732816664685
+      ],
+      "scale": 1,
+      "color": "#efc8a8",
+      "skin": "#efc8a8",
+      "top": "#2f9e44",
+      "bottom": "#7a6a55",
+      "hair": "bob",
+      "hair_color": "#5a3a22",
+      "outfit": "tshirt",
+      "age": "adult",
+      "expr": "happy",
+      "act": "walk",
+      "rotate": [
+       0,
+       0.0,
+       0
+      ],
+      "talk": [],
+      "seed": 7701,
+      "look": "ahead",
+      "shoes": "#2b2b2b",
+      "feminine": true,
+      "build": 1.051269503165569,
+      "height": 1.0,
+      "size": 1.0,
+      "animate": []
+     },
+     {
+      "kind": "person",
+      "at": [
+       2.3643150091084535,
+       0.0,
+       -5.463281437797603
+      ],
+      "scale": 1,
+      "color": "#f6d9c4",
+      "skin": "#f6d9c4",
+      "top": "#2f9e44",
+      "bottom": "#2b3a55",
+      "hair": "spiky",
+      "hair_color": "#141110",
+      "outfit": "hoodie",
+      "age": "teen",
+      "expr": "smile",
+      "act": "walk",
+      "rotate": [
+       0,
+       0.0,
+       0
+      ],
+      "talk": [],
+      "seed": 7702,
+      "look": "ahead",
+      "shoes": "#2b2b2b",
+      "feminine": false,
+      "build": 1.1159667833783906,
+      "height": 1.0,
+      "size": 1.0,
+      "animate": [],
+      "glasses": true
+     }
+    ],
+    "sky": [
+     "#3d8bfd",
+     "#fff1c1"
+    ],
+    "ambient": 1.3,
+    "light": 2.2,
+    "bounce": "#8a7a6a",
+    "sunDir": [
+     3,
+     9,
+     4
+    ],
+    "sunColor": "#fff3df",
+    "skyLight": "#ffffff"
+   },
+   "cam": {
+    "pos": [
+     1.6,
+     1.55,
+     1.0
+    ],
+    "look": [
+     0.6,
+     2.0,
+     -20
+    ],
+    "head": "walk"
+   },
+   "hands": "none",
+   "bubbles": [
+    {
+     "text": "Day five. It discovers... the outside.",
+     "at": 0.3,
+     "dur": 2.83,
+     "voice": "bm_george",
+     "speed": 0.92,
+     "name": "NARRATOR 🎙️",
+     "x": 0.5,
+     "y": 0.3
+    }
+   ],
+   "stickers": [
+    {
+     "kind": "label",
+     "text": "DAY 5 · the sun is HD",
+     "at": 0.05,
+     "side": "right",
+     "color": "#e599f7",
+     "x": 0.5,
+     "y": 0.12,
+     "dur": 3.0
+    },
+    {
+     "kind": "float",
+     "text": "+100 TOUCHED GRASS",
+     "at": 1.5,
+     "color": "#69db7c",
+     "x": 0.5,
+     "y": 0.42,
+     "size": 70,
+     "dur": 1.4
+    }
+   ],
+   "sfx": [],
+   "fx": [
+    "zoomin"
+   ],
+   "t0": 16.9
+  },
+  {
+   "dur": 3.4,
+   "caption": "day 6: *board game* night",
+   "set": {
+    "objects": [
+     {
+      "kind": "box",
+      "at": [
+       0,
+       -0.05,
+       -0.09999999999999964
+      ],
+      "scale": [
+       8,
+       0.1,
+       9
+      ],
+      "color": "#a77b52",
+      "tex": "planks",
+      "texRep": [
+       8,
+       9
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       1.4,
+       -4.6
+      ],
+      "scale": [
+       8,
+       2.8,
+       0.12
+      ],
+      "color": "#e9dfd0",
+      "tex": "paint",
+      "texRep": [
+       8,
+       2.8
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2.8499999999999996,
+       -0.09999999999999964
+      ],
+      "scale": [
+       8,
+       0.1,
+       9
+      ],
+      "color": "#f8f6f2",
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.06,
+       -4.529999999999999
+      ],
+      "scale": [
+       8,
+       0.12,
+       0.03
+      ],
+      "color": "#ffffff",
+      "material": "paint",
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       -4.0,
+       1.4,
+       -0.09999999999999964
+      ],
+      "scale": [
+       0.12,
+       2.8,
+       9
+      ],
+      "color": "#e9dfd0",
+      "tex": "paint",
+      "texRep": [
+       9,
+       2.8
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       4.0,
+       1.4,
+       -0.09999999999999964
+      ],
+      "scale": [
+       0.12,
+       2.8,
+       9
+      ],
+      "color": "#e9dfd0",
+      "tex": "paint",
+      "texRep": [
+       9,
+       2.8
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2.79,
+       -0.7428571428571424
+      ],
+      "scale": [
+       1.2,
+       0.03,
+       0.6
+      ],
+      "color": "#fff8ec",
+      "material": "emit"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.01,
+       -2.2
+      ],
+      "scale": [
+       3.0,
+       0.02,
+       2.0
+      ],
+      "color": "#c9b79c",
+      "tex": "carpet",
+      "texRep": [
+       3,
+       2
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.3,
+       -3.9
+      ],
+      "scale": [
+       2.6,
+       0.45,
+       0.95
+      ],
+      "color": "#3d5a80",
+      "material": "fabric",
+      "tex": "fabric",
+      "texRep": [
+       2.6,
+       1
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.72,
+       -4.32
+      ],
+      "scale": [
+       2.6,
+       0.6,
+       0.25
+      ],
+      "color": "#3d5a80",
+      "material": "fabric"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -1.38,
+       0.5,
+       -3.9
+      ],
+      "scale": [
+       0.22,
+       0.5,
+       0.95
+      ],
+      "color": "#3d5a80",
+      "material": "fabric"
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.38,
+       0.5,
+       -3.9
+      ],
+      "scale": [
+       0.22,
+       0.5,
+       0.95
+      ],
+      "color": "#3d5a80",
+      "material": "fabric"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.8,
+       0.62,
+       -3.75
+      ],
+      "scale": [
+       0.42,
+       0.38,
+       0.14
+      ],
+      "color": "#e8d5b5",
+      "material": "fabric",
+      "rotate": [
+       -10,
+       10,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.38,
+       -2.3
+      ],
+      "scale": [
+       1.1,
+       0.06,
+       0.6
+      ],
+      "color": "#3b2a1a",
+      "tex": "planks"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.18,
+       -2.3
+      ],
+      "scale": [
+       1.0,
+       0.34,
+       0.5
+      ],
+      "color": "#2b1d14"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -3.9,
+       1.35,
+       -2.0
+      ],
+      "scale": [
+       0.06,
+       0.85,
+       1.5
+      ],
+      "color": "#111111",
+      "material": "glossy"
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.4,
+       1.6,
+       -4.52
+      ],
+      "scale": [
+       1.7200000000000002,
+       1.62,
+       0.08
+      ],
+      "color": "#f8f9fa",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "plane",
+      "at": [
+       2.4,
+       1.6,
+       -4.47
+      ],
+      "scale": [
+       1.6,
+       1.5,
+       1
+      ],
+      "color": "#a5d8ff",
+      "material": "emit",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.4,
+       1.6,
+       -4.46
+      ],
+      "scale": [
+       0.04,
+       1.5,
+       0.03
+      ],
+      "color": "#f8f9fa",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       3.3,
+       0.22000000000000003,
+       -4.0
+      ],
+      "scale": [
+       0.385,
+       0.44000000000000006,
+       0.385
+      ],
+      "color": "#d9480f",
+      "material": "ceramic"
+     },
+     {
+      "kind": "sphere",
+      "at": [
+       3.3,
+       0.7150000000000001,
+       -4.0
+      ],
+      "scale": [
+       0.35200000000000004,
+       0.44000000000000006,
+       0.35200000000000004
+      ],
+      "color": "#2f9e44"
+     },
+     {
+      "kind": "sphere",
+      "at": [
+       3.135,
+       0.935,
+       -3.95
+      ],
+      "scale": [
+       0.22000000000000003,
+       0.30800000000000005,
+       0.22000000000000003
+      ],
+      "color": "#37b24d"
+     },
+     {
+      "kind": "sphere",
+      "at": [
+       3.4869999999999997,
+       0.8800000000000001,
+       -4.05
+      ],
+      "scale": [
+       0.198,
+       0.275,
+       0.198
+      ],
+      "color": "#2b8a3e"
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       -2.4,
+       0.8,
+       -4.1
+      ],
+      "scale": [
+       0.04,
+       1.6,
+       0.04
+      ],
+      "color": "#343a40",
+      "material": "metal"
+     },
+     {
+      "kind": "cone",
+      "at": [
+       -2.4,
+       1.65,
+       -4.1
+      ],
+      "scale": [
+       0.45,
+       0.35,
+       0.45
+      ],
+      "color": "#fff3d6",
+      "material": "emit"
+     },
+     {
+      "kind": "lamp",
+      "at": [
+       -2.4,
+       1.5,
+       -3.8
+      ],
+      "scale": 1,
+      "color": "#ffd8a8",
+      "intensity": 4,
+      "range": 6,
+      "hidden": false
+     },
+     {
+      "kind": "person",
+      "at": [
+       -0.6,
+       0,
+       -3.7
+      ],
+      "scale": 1,
+      "color": "#5e3b26",
+      "skin": "#5e3b26",
+      "top": "#e8590c",
+      "bottom": "#364fc7",
+      "hair": "buzz",
+      "hair_color": "#141110",
+      "outfit": "sweater",
+      "age": "adult",
+      "expr": "grin",
+      "act": "sit_talk",
+      "rotate": [
+       0,
+       0,
+       0
+      ],
+      "talk": [
+       [
+        0.3,
+        1.9
+       ]
+      ],
+      "seed": 42,
+      "look": "you",
+      "shoes": "#2b2b2b",
+      "feminine": false,
+      "build": 1.0,
+      "height": 1.0,
+      "size": 1.0,
+      "animate": [],
+      "glasses": true,
+      "beard": "full"
+     },
+     {
+      "kind": "person",
+      "at": [
+       0.35,
+       0,
+       -3.75
+      ],
+      "scale": 1,
+      "color": "#5e3b26",
+      "skin": "#5e3b26",
+      "top": "#1098ad",
+      "bottom": "#343a40",
+      "hair": "curly",
+      "hair_color": "#141110",
+      "outfit": "blazer",
+      "age": "adult",
+      "expr": "laugh",
+      "act": "sit",
+      "rotate": [
+       0,
+       0,
+       0
+      ],
+      "talk": [],
+      "seed": 41,
+      "look": "you",
+      "shoes": "#2b2b2b",
+      "feminine": true,
+      "build": 1.0,
+      "height": 1.0,
+      "size": 1.0,
+      "animate": [],
+      "earrings": true
+     },
+     {
+      "kind": "person",
+      "at": [
+       1.0,
+       0,
+       -2.6
+      ],
+      "scale": 1,
+      "color": "#5e3b26",
+      "skin": "#5e3b26",
+      "top": "#ffd43b",
+      "bottom": "#3b4a5a",
+      "hair": "pigtails",
+      "hair_color": "#141110",
+      "outfit": "hoodie",
+      "age": "kid",
+      "expr": "happy",
+      "act": "sit",
+      "rotate": [
+       0,
+       -50,
+       0
+      ],
+      "talk": [],
+      "seed": 44,
+      "look": "you",
+      "shoes": "#2b2b2b",
+      "feminine": true,
+      "build": 1.0,
+      "height": 1.0,
+      "size": 1.0,
+      "animate": []
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.418,
+       -2.3
+      ],
+      "scale": [
+       0.62,
+       0.016,
+       0.62
+      ],
+      "color": "#e6f4ea",
+      "material": "paint"
+     },
+     {
+      "kind": "text",
+      "at": [
+       0,
+       0.428,
+       -2.3
+      ],
+      "scale": [
+       0.34,
+       0.12,
+       1
+      ],
+      "color": "#e6f4ea",
+      "text": "FAMILY NIGHT",
+      "bg": "#e6f4ea",
+      "fg": "#c92a2a",
+      "rotate": [
+       -90,
+       0,
+       0
+      ],
+      "weight": 900
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.428,
+       -2.57
+      ],
+      "scale": [
+       0.62,
+       0.006,
+       0.08
+      ],
+      "color": "#e03131",
+      "material": "paint"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.428,
+       -2.03
+      ],
+      "scale": [
+       0.62,
+       0.006,
+       0.08
+      ],
+      "color": "#1c7ed6",
+      "material": "paint"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.27,
+       0.428,
+       -2.3
+      ],
+      "scale": [
+       0.08,
+       0.006,
+       0.46
+      ],
+      "color": "#f08c00",
+      "material": "paint"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.27,
+       0.428,
+       -2.3
+      ],
+      "scale": [
+       0.08,
+       0.006,
+       0.46
+      ],
+      "color": "#2f9e44",
+      "material": "paint"
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       -0.25,
+       0.45499999999999996,
+       -2.04
+      ],
+      "scale": [
+       0.03,
+       0.05,
+       0.03
+      ],
+      "color": "#f8f9fa",
+      "material": "glossy"
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       -0.2,
+       0.45499999999999996,
+       -2.04
+      ],
+      "scale": [
+       0.03,
+       0.05,
+       0.03
+      ],
+      "color": "#212529",
+      "material": "glossy"
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       -0.15,
+       0.45499999999999996,
+       -2.04
+      ],
+      "scale": [
+       0.03,
+       0.05,
+       0.03
+      ],
+      "color": "#fab005",
+      "material": "glossy"
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       -0.09999999999999998,
+       0.45499999999999996,
+       -2.04
+      ],
+      "scale": [
+       0.03,
+       0.05,
+       0.03
+      ],
+      "color": "#be4bdb",
+      "material": "glossy"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.12,
+       0.44499999999999995,
+       -2.2399999999999998
+      ],
+      "scale": 0.04,
+      "color": "#ffffff",
+      "material": "plastic",
+      "rotate": [
+       0,
+       19.722031231985877,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.19,
+       0.44499999999999995,
+       -2.2399999999999998
+      ],
+      "scale": 0.04,
+      "color": "#ffffff",
+      "material": "plastic",
+      "rotate": [
+       0,
+       58.99283499457668,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.42,
+       0.416,
+       -2.1999999999999997
+      ],
+      "scale": [
+       0.16,
+       0.005,
+       0.08
+      ],
+      "color": "#ffc9c9",
+      "material": "paint"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.42,
+       0.422,
+       -2.1999999999999997
+      ],
+      "scale": [
+       0.16,
+       0.005,
+       0.08
+      ],
+      "color": "#d3f9d8",
+      "material": "paint"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.42,
+       0.428,
+       -2.1999999999999997
+      ],
+      "scale": [
+       0.16,
+       0.005,
+       0.08
+      ],
+      "color": "#fff3bf",
+      "material": "paint"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.42,
+       0.434,
+       -2.1999999999999997
+      ],
+      "scale": [
+       0.16,
+       0.005,
+       0.08
+      ],
+      "color": "#d0ebff",
+      "material": "paint"
+     }
+    ],
+    "sky": [
+     "#0b1230",
+     "#2b3b6b"
+    ],
+    "ambient": 1.5,
+    "light": 1.2,
+    "bounce": "#8a7a6a",
+    "sunDir": [
+     1,
+     8,
+     6
+    ],
+    "sunColor": "#fff3df",
+    "skyLight": "#ffffff"
+   },
+   "cam": {
+    "pos": [
+     0.05,
+     1.5,
+     -0.6
+    ],
+    "look": [
+     0,
+     0.7,
+     -2.9
+    ],
+    "head": "breathe"
+   },
+   "hands": "none",
+   "bubbles": [
+    {
+     "text": "That's MY street. Pay up, kid!",
+     "at": 0.3,
+     "dur": 2.31,
+     "voice": "am_onyx",
+     "speed": 1.0,
+     "who": [
+      -0.6,
+      1.5,
+      -3.7
+     ],
+     "name": "DAD"
+    }
+   ],
+   "stickers": [
+    {
+     "kind": "label",
+     "text": "DAY 6 · Dad never loses",
+     "at": 0.05,
+     "side": "right",
+     "color": "#e599f7",
+     "x": 0.5,
+     "y": 0.12,
+     "dur": 3.0
+    },
+    {
+     "kind": "float",
+     "text": "-$400",
+     "at": 1.7,
+     "color": "#ff6b6b",
+     "x": 0.7,
+     "y": 0.45,
+     "size": 80,
+     "dur": 1.4
+    }
+   ],
+   "sfx": [
+    {
+     "type": "boing",
+     "at": 1.7
+    }
+   ],
+   "fx": [],
+   "t0": 20.0
+  },
+  {
+   "dur": 3.2,
+   "caption": "day 7: *2,847* notifications",
+   "set": {
+    "objects": [
+     {
+      "kind": "box",
+      "at": [
+       0,
+       -0.05,
+       -0.5999999999999996
+      ],
+      "scale": [
+       7,
+       0.1,
+       8
+      ],
+      "color": "#b08a66",
+      "tex": "planks",
+      "texRep": [
+       7,
+       8
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       1.35,
+       -4.6
+      ],
+      "scale": [
+       7,
+       2.7,
+       0.12
+      ],
+      "color": "#dfe7ee",
+      "tex": "paint",
+      "texRep": [
+       7,
+       2.7
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2.75,
+       -0.5999999999999996
+      ],
+      "scale": [
+       7,
+       0.1,
+       8
+      ],
+      "color": "#f8f6f2",
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.06,
+       -4.529999999999999
+      ],
+      "scale": [
+       7,
+       0.12,
+       0.03
+      ],
+      "color": "#ffffff",
+      "material": "paint",
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       -3.5,
+       1.35,
+       -0.5999999999999996
+      ],
+      "scale": [
+       0.12,
+       2.7,
+       8
+      ],
+      "color": "#dfe7ee",
+      "tex": "paint",
+      "texRep": [
+       8,
+       2.7
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       3.5,
+       1.35,
+       -0.5999999999999996
+      ],
+      "scale": [
+       0.12,
+       2.7,
+       8
+      ],
+      "color": "#dfe7ee",
+      "tex": "paint",
+      "texRep": [
+       8,
+       2.7
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2.6900000000000004,
+       -1.1714285714285708
+      ],
+      "scale": [
+       1.2,
+       0.03,
+       0.6
+      ],
+      "color": "#fff8ec",
+      "material": "emit"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.2,
+       -3.3
+      ],
+      "scale": [
+       1.7000000000000002,
+       0.4,
+       2.2
+      ],
+      "color": "#6b4f36",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.48,
+       -3.3
+      ],
+      "scale": [
+       1.6,
+       0.18,
+       2.1
+      ],
+      "color": "#e7f5ff",
+      "material": "fabric",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.59,
+       -3.05
+      ],
+      "scale": [
+       1.62,
+       0.06,
+       1.3650000000000002
+      ],
+      "color": "#f59f00",
+      "material": "fabric",
+      "tex": "fabric",
+      "texRep": [
+       1.6,
+       2.1
+      ],
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.62,
+       -4.05
+      ],
+      "scale": [
+       1.2800000000000002,
+       0.15,
+       0.4
+      ],
+      "color": "#ffffff",
+      "material": "fabric",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.75,
+       -4.3999999999999995
+      ],
+      "scale": [
+       1.7000000000000002,
+       1.1,
+       0.08
+      ],
+      "color": "#6b4f36",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.3,
+       0.28,
+       -4.1
+      ],
+      "scale": [
+       0.5,
+       0.56,
+       0.45
+      ],
+      "color": "#6b4f36",
+      "tex": "planks"
+     },
+     {
+      "kind": "box",
+      "at": [
+       1.3,
+       0.6200000000000001,
+       -4.0
+      ],
+      "scale": [
+       0.18,
+       0.12,
+       0.08
+      ],
+      "color": "#212529",
+      "material": "plastic"
+     },
+     {
+      "kind": "text",
+      "at": [
+       1.3,
+       0.6200000000000001,
+       -3.958
+      ],
+      "scale": [
+       0.15,
+       0.08,
+       1
+      ],
+      "color": "#111111",
+      "text": "6:00",
+      "bg": "#111111",
+      "fg": "#e03131",
+      "rotate": [
+       0,
+       0,
+       0
+      ],
+      "weight": 900,
+      "lit": 1.6
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2.2,
+       1.6,
+       -4.52
+      ],
+      "scale": [
+       1.52,
+       1.42,
+       0.08
+      ],
+      "color": "#f8f9fa",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "plane",
+      "at": [
+       -2.2,
+       1.6,
+       -4.47
+      ],
+      "scale": [
+       1.4,
+       1.3,
+       1
+      ],
+      "color": "#a5d8ff",
+      "material": "emit",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2.2,
+       1.6,
+       -4.46
+      ],
+      "scale": [
+       0.04,
+       1.3,
+       0.03
+      ],
+      "color": "#f8f9fa",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       3.0,
+       1.0,
+       -2.4
+      ],
+      "scale": [
+       0.6,
+       2.0,
+       1.6
+      ],
+      "color": "#e9ecef",
+      "material": "paint"
+     }
+    ],
+    "sky": [
+     "#6b7fd6",
+     "#ffd1a8"
+    ],
+    "ambient": 1.5,
+    "light": 1.4,
+    "bounce": "#8a7a6a",
+    "sunDir": [
+     -3,
+     6,
+     5
+    ],
+    "sunColor": "#fff3df",
+    "skyLight": "#ffffff"
+   },
+   "cam": {
+    "pos": [
+     0.2,
+     1.3,
+     -0.9
+    ],
+    "look": [
+     0,
+     1.0,
+     -3.4
+    ],
+    "head": "breathe"
+   },
+   "hands": "phone",
+   "bubbles": [
+    {
+     "text": "Day seven. The phone returns.",
+     "at": 0.3,
+     "dur": 2.245,
+     "voice": "bm_george",
+     "speed": 0.92,
+     "name": "NARRATOR 🎙️",
+     "x": 0.5,
+     "y": 0.3
+    }
+   ],
+   "stickers": [
+    {
+     "kind": "float",
+     "text": "🔔🔔🔔",
+     "at": 1.0,
+     "color": "#ffffff",
+     "x": 0.5,
+     "y": 0.36,
+     "size": 90,
+     "dur": 1.4
+    }
+   ],
+   "sfx": [
+    {
+     "type": "notify",
+     "at": 0.3
+    },
+    {
+     "type": "notify",
+     "at": 0.6
+    },
+    {
+     "type": "notify",
+     "at": 0.9
+    }
+   ],
+   "fx": [
+    "shake"
+   ],
+   "screen": {
+    "bg": "#15121a",
+    "fg": "#f1f3f5",
+    "accent": "#e599f7",
+    "time": "9:41",
+    "messages": [],
+    "lines": [],
+    "app": "📱 WELCOME BACK",
+    "big": "2,847",
+    "sub": "new notifications",
+    "bigColor": "#e599f7"
+   },
+   "t0": 23.4
+  },
+  {
+   "dur": 3.6,
+   "caption": "plot twist: *Dad's* turn",
+   "set": {
+    "objects": [
+     {
+      "kind": "box",
+      "at": [
+       0,
+       -0.05,
+       -0.40000000000000036
+      ],
+      "scale": [
+       8,
+       0.1,
+       8
+      ],
+      "color": "#d9d4cc",
+      "tex": "tiles",
+      "texRep": [
+       8,
+       8
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       1.4,
+       -4.4
+      ],
+      "scale": [
+       8,
+       2.8,
+       0.12
+      ],
+      "color": "#f1ece3",
+      "tex": "paint",
+      "texRep": [
+       8,
+       2.8
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2.8499999999999996,
+       -0.40000000000000036
+      ],
+      "scale": [
+       8,
+       0.1,
+       8
+      ],
+      "color": "#f8f6f2",
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.06,
+       -4.33
+      ],
+      "scale": [
+       8,
+       0.12,
+       0.03
+      ],
+      "color": "#ffffff",
+      "material": "paint",
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       -4.0,
+       1.4,
+       -0.40000000000000036
+      ],
+      "scale": [
+       0.12,
+       2.8,
+       8
+      ],
+      "color": "#f1ece3",
+      "tex": "paint",
+      "texRep": [
+       8,
+       2.8
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       4.0,
+       1.4,
+       -0.40000000000000036
+      ],
+      "scale": [
+       0.12,
+       2.8,
+       8
+      ],
+      "color": "#f1ece3",
+      "tex": "paint",
+      "texRep": [
+       8,
+       2.8
+      ],
+      "cast": false
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2.79,
+       -2.4000000000000004
+      ],
+      "scale": [
+       1.2,
+       0.03,
+       0.6
+      ],
+      "color": "#fff8ec",
+      "material": "emit"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       2.79,
+       0.9333333333333336
+      ],
+      "scale": [
+       1.2,
+       0.03,
+       0.6
+      ],
+      "color": "#fff8ec",
+      "material": "emit"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.8,
+       0.45,
+       -4.0
+      ],
+      "scale": [
+       4.2,
+       0.9,
+       0.65
+      ],
+      "color": "#5f7a8a",
+      "material": "paint"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.8,
+       0.92,
+       -4.0
+      ],
+      "scale": [
+       4.24,
+       0.05,
+       0.6900000000000001
+      ],
+      "color": "#f8f9fa",
+      "tex": "marble",
+      "texRep": [
+       4.2,
+       0.65
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.8,
+       0.04,
+       -3.715
+      ],
+      "scale": [
+       4.2,
+       0.08,
+       0.02
+      ],
+      "color": "#343a40"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.8,
+       2.05,
+       -4.15
+      ],
+      "scale": [
+       4.2,
+       0.8,
+       0.4
+      ],
+      "color": "#5f7a8a",
+      "material": "paint"
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.4,
+       0.95,
+       -3.95
+      ],
+      "scale": [
+       0.8,
+       1.9,
+       0.75
+      ],
+      "color": "#e9ecef",
+      "material": "glossy",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.6999999999999997,
+       1.3,
+       -3.56
+      ],
+      "scale": [
+       0.03,
+       0.4,
+       0.03
+      ],
+      "color": "#adb5bd",
+      "material": "chrome"
+     },
+     {
+      "kind": "box",
+      "at": [
+       2.4,
+       1.18,
+       -3.5700000000000003
+      ],
+      "scale": [
+       0.8,
+       0.01,
+       0.01
+      ],
+      "color": "#adb5bd"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.8,
+       1.55,
+       -4.32
+      ],
+      "scale": [
+       1.42,
+       0.92,
+       0.08
+      ],
+      "color": "#f8f9fa",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "plane",
+      "at": [
+       -0.8,
+       1.55,
+       -4.2700000000000005
+      ],
+      "scale": [
+       1.3,
+       0.8,
+       1
+      ],
+      "color": "#a5d8ff",
+      "material": "emit",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.8,
+       1.55,
+       -4.260000000000001
+      ],
+      "scale": [
+       0.04,
+       0.8,
+       0.03
+      ],
+      "color": "#f8f9fa",
+      "rotate": [
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -2.1,
+       0.96,
+       -3.95
+      ],
+      "scale": [
+       0.6,
+       0.03,
+       0.45
+      ],
+      "color": "#212529",
+      "material": "glossy"
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       0.2,
+       1.05,
+       -4.05
+      ],
+      "scale": [
+       0.18,
+       0.22,
+       0.18
+      ],
+      "color": "#adb5bd",
+      "material": "chrome"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0,
+       0.88,
+       -1.8
+      ],
+      "scale": [
+       1.6,
+       0.04,
+       0.9
+      ],
+      "color": "#c9a77c",
+      "tex": "planks",
+      "texRep": [
+       1.6,
+       0.9
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.74,
+       0.43,
+       -2.19
+      ],
+      "scale": [
+       0.05,
+       0.86,
+       0.05
+      ],
+      "color": "#3b3b3b",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.74,
+       0.43,
+       -1.4100000000000001
+      ],
+      "scale": [
+       0.05,
+       0.86,
+       0.05
+      ],
+      "color": "#3b3b3b",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.74,
+       0.43,
+       -2.19
+      ],
+      "scale": [
+       0.05,
+       0.86,
+       0.05
+      ],
+      "color": "#3b3b3b",
+      "material": "metal"
+     },
+     {
+      "kind": "box",
+      "at": [
+       0.74,
+       0.43,
+       -1.4100000000000001
+      ],
+      "scale": [
+       0.05,
+       0.86,
+       0.05
+      ],
+      "color": "#3b3b3b",
+      "material": "metal"
+     },
+     {
+      "kind": "person",
+      "at": [
+       -0.1,
+       0,
+       -2.6
+      ],
+      "scale": 1,
+      "color": "#5e3b26",
+      "skin": "#5e3b26",
+      "top": "#1098ad",
+      "bottom": "#343a40",
+      "hair": "curly",
+      "hair_color": "#141110",
+      "outfit": "blazer",
+      "age": "adult",
+      "expr": "smirk",
+      "act": "talk",
+      "rotate": [
+       0,
+       0,
+       0
+      ],
+      "talk": [
+       [
+        0.3,
+        1.9
+       ]
+      ],
+      "seed": 41,
+      "look": "you",
+      "shoes": "#2b2b2b",
+      "feminine": true,
+      "build": 1.0,
+      "height": 1.0,
+      "size": 1.0,
+      "animate": [],
+      "hold": "phone",
+      "earrings": true
+     },
+     {
+      "kind": "person",
+      "at": [
+       0.85,
+       0,
+       -2.4
+      ],
+      "scale": 1,
+      "color": "#5e3b26",
+      "skin": "#5e3b26",
+      "top": "#e8590c",
+      "bottom": "#364fc7",
+      "hair": "buzz",
+      "hair_color": "#141110",
+      "outfit": "sweater",
+      "age": "adult",
+      "expr": "shock",
+      "act": "panic",
+      "rotate": [
+       0,
+       -20,
+       0
+      ],
+      "talk": [],
+      "seed": 42,
+      "look": "you",
+      "shoes": "#2b2b2b",
+      "feminine": false,
+      "build": 1.0,
+      "height": 1.0,
+      "size": 1.0,
+      "animate": [],
+      "glasses": true,
+      "beard": "full"
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       -0.3,
+       1.07,
+       -1.75
+      ],
+      "scale": [
+       0.24,
+       0.34,
+       0.24
+      ],
+      "color": "#e7f5ff",
+      "material": "glass",
+      "opacity": 0.35,
+      "cast": false
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       -0.3,
+       1.255,
+       -1.75
+      ],
+      "scale": [
+       0.26,
+       0.04,
+       0.26
+      ],
+      "color": "#c92a2a",
+      "material": "plastic"
+     },
+     {
+      "kind": "cylinder",
+      "at": [
+       -0.3,
+       0.906,
+       -1.75
+      ],
+      "scale": [
+       0.245,
+       0.012,
+       0.245
+      ],
+      "color": "#dee2e6",
+      "material": "glass",
+      "opacity": 0.5
+     },
+     {
+      "kind": "text",
+      "at": [
+       -0.3,
+       1.1,
+       -1.625
+      ],
+      "scale": [
+       0.22,
+       0.07,
+       1
+      ],
+      "color": "#fff9db",
+      "text": "PHONE JAIL",
+      "bg": "#fff9db",
+      "fg": "#c92a2a",
+      "rotate": [
+       0,
+       0,
+       0
+      ],
+      "weight": 900
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.32999999999999996,
+       1.02,
+       -1.77
+      ],
+      "scale": [
+       0.075,
+       0.15,
+       0.012
+      ],
+      "color": "#212529",
+      "material": "glossy",
+      "rotate": [
+       -8,
+       10,
+       4
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.32999999999999996,
+       1.02,
+       -1.762
+      ],
+      "scale": [
+       0.065,
+       0.13,
+       0.002
+      ],
+      "color": "#4dabf7",
+      "material": "emit",
+      "rotate": [
+       -8,
+       10,
+       4
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.26999999999999996,
+       1.02,
+       -1.8
+      ],
+      "scale": [
+       0.075,
+       0.15,
+       0.012
+      ],
+      "color": "#212529",
+      "material": "glossy",
+      "rotate": [
+       -8,
+       -15,
+       4
+      ]
+     },
+     {
+      "kind": "box",
+      "at": [
+       -0.26999999999999996,
+       1.02,
+       -1.792
+      ],
+      "scale": [
+       0.065,
+       0.13,
+       0.002
+      ],
+      "color": "#4dabf7",
+      "material": "emit",
+      "rotate": [
+       -8,
+       -15,
+       4
+      ]
+     }
+    ],
+    "sky": [
+     "#5aa9ff",
+     "#d8efff"
+    ],
+    "ambient": 1.5,
+    "light": 1.6,
+    "bounce": "#8a7a6a",
+    "sunDir": [
+     2,
+     8,
+     6
+    ],
+    "sunColor": "#fff3df",
+    "skyLight": "#ffffff"
+   },
+   "cam": {
+    "pos": [
+     -0.1,
+     1.5,
+     0.5
+    ],
+    "look": [
+     0.3,
+     1.25,
+     -2.3
+    ],
+    "head": "breathe"
+   },
+   "hands": "thumbsup",
+   "bubbles": [
+    {
+     "text": "Seven days, honey. Starting... NOW.",
+     "at": 0.3,
+     "dur": 2.635,
+     "voice": "af_nicole",
+     "speed": 1.0,
+     "who": [
+      -0.1,
+      2.0,
+      -2.6
+     ],
+     "name": "MOM"
+    }
+   ],
+   "stickers": [
+    {
+     "kind": "stamp",
+     "text": "DAD'S TURN 😈",
+     "at": 1.9,
+     "color": "#e599f7",
+     "x": 0.5,
+     "y": 0.56,
+     "rot": -10,
+     "size": 130,
+     "dur": 1.4
+    },
+    {
+     "kind": "label",
+     "text": "part 2: Dad's week? 👀",
+     "at": 2.5,
+     "side": "right",
+     "color": "#ffffff",
+     "x": 0.06,
+     "y": 0.62,
+     "dur": 1.1
+    }
+   ],
+   "sfx": [
+    {
+     "type": "boing",
+     "at": 1.9
+    }
+   ],
+   "fx": [
+    "punch"
+   ],
+   "t0": 26.6
+  }
+ ],
+ "music": {
+  "seed": 167,
+  "mood": "epic"
+ },
+ "meta": {
+  "tags": [
+   "what if your parents took your phone",
+   "phone taken away",
+   "what if",
+   "pov",
+   "funny",
+   "alternative world",
+   "dink dunk",
+   "animation",
+   "no phone for a week",
+   "parents"
+  ],
+  "description": "Mom locked your phone in PHONE JAIL for 7 days. 📱🔒\nA landline, a board game war with Dad, 2,847 notifications... and then the twist.\n\nCould YOU last 7 days without your phone? 👇\n\n#phone #whatif #funny",
+  "pinned": "Could YOU last 7 days without your phone? 👇 (part 2: Dad's week in phone jail...)"
+ },
+ "look": "film",
+ "grade": {
+  "tint": [
+   1.02,
+   1.0,
+   0.98
+  ],
+  "sat": 1.04,
+  "contrast": 1.06,
+  "grain": 0.05
+ },
+ "renderScale": null
+}
