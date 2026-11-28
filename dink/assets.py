@@ -1590,3 +1590,40 @@ def pizza_box(at, n=1, color="#f1e3c8", logo="PIZZA", ry=0):
     o = [O("box", (x, y + 0.025 + i * 0.052, z), [0.42, 0.048, 0.42], color, material="paint", rotate=[0, ry + (i % 2) * 3, 0]) for i in range(n)]
     o.append(text((x, y + n * 0.052 + 0.003, z), logo, 0.3, 0.12, bg="#e03131", fg="#ffffff", rot=(-90, ry, 0)))
     return o
+
+
+# ── school-bus interior (added with the mom-joined-the-group-chat Short) ──
+def bus_inside(seed=1, rows=6, seat="#2f6b4f", view="#bfe3ff", extra=()):
+    """[~45] Inside a US school bus, seen from a back seat looking forward (−z): green vinyl bench seats both sides of a
+    centre aisle (x=0), window strip with daylight on both walls, white ceiling with light strips, windshield + driver seat at
+    the front (z≈-7.4). Seat rows at z = -0.9, -2.0, -3.1 … (row i at z=-0.9-1.1*i); left seats at x=-0.72, right at x=+0.72.
+    A kid standing at (±0.72, 0, z_row) behind the backrest looks like they turned around in their seat (ry=0 faces you).
+    POV from your seat: cam((0.35, 1.25, 0.9), (0, 1.25, -4))."""
+    o = [O("box", (0, -0.05, -3.2), [2.6, 0.1, 9.6], "#3a3d42", material="rubber", tex="concrete", texRep=[2.6, 9.6]),
+         O("box", (0, 0.002, -3.2), [0.5, 0.01, 9.6], "#4a4e55", material="rubber", tex="stripes", texRep=[0.5, 9.6]),
+         O("box", (0, 2.25, -3.2), [2.6, 0.08, 9.6], "#cfc9bd", material="paint", cast=False)]
+    for sx in (-1, 1):
+        x = sx * 1.28
+        o += [O("box", (x, 0.55, -3.2), [0.08, 1.1, 9.6], "#e9dfc6", material="paint", cast=False),
+              O("box", (x, 2.1, -3.2), [0.08, 0.35, 9.6], "#e9dfc6", material="paint", cast=False),
+              O("box", (x, 1.5, -3.2), [0.03, 0.85, 9.6], view, material="emit", opacity=0.9, cast=False),
+              O("box", (x - sx * 0.02, 1.5, -3.2), [0.02, 0.9, 9.6], "#f8f9fa", material="glass", opacity=0.25, cast=False),
+              O("box", (sx * 0.55, 2.2, -3.2), [0.06, 0.02, 9.0], "#fff3dc", material="emit", cast=False)]
+        for k in range(6):   # window pillars
+            o.append(O("box", (x - sx * 0.03, 1.5, -0.2 - k * 1.55), [0.06, 0.9, 0.08], "#d8cfb5", material="paint", cast=False))
+    for i in range(rows):
+        z = -0.9 - 1.1 * i
+        for sx in (-1, 1):
+            x = sx * 0.72
+            o += [O("box", (x, 0.45, z), [0.95, 0.14, 0.46], seat, material="leather"),
+                  O("box", (x, 0.78, z + 0.26), [0.95, 0.62, 0.12], seat, material="leather", rotate=[-6, 0, 0]),
+                  O("box", (x, 1.1, z + 0.29), [0.97, 0.06, 0.16], "#255a41", material="leather"),
+                  O("box", (x, 0.2, z), [0.85, 0.38, 0.04], "#868e96", material="metal")]
+    o += [O("box", (0, 1.6, -8.0), [2.6, 0.95, 0.04], "#cfeaff", material="emit", cast=False),
+          O("box", (0, 0.65, -7.9), [2.6, 1.3, 0.3], "#212529", material="plastic"),
+          O("box", (-0.75, 0.75, -7.1), [0.55, 0.9, 0.12], "#343a40", material="leather"),
+          O("torus", (-0.75, 1.15, -7.55), [0.22, 0.22, 0.3], "#111111", material="rubber", rotate=[-50, 0, 0]),
+          O("box", (0, 2.05, -7.85), [0.6, 0.12, 0.05], "#111111", material="plastic"),
+          O("box", (0, 2.05, -7.82), [0.56, 0.09, 0.01], "#cfe3f0", material="chrome"),
+          text((0, 1.95, -7.6), "NO PHONES ON THE BUS", 1.2, 0.14, bg="#ffd43b", fg="#111111", weight=900)]
+    return o + list(extra)
