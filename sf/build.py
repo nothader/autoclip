@@ -118,7 +118,7 @@ def build(st, out_dir=None):
                 if w["w"].lower().strip(".,!?…\"'") == f.lower().strip(".,!?…\"'"):
                     flags.append(w["t0"]); sfx.append(("alarm", w["t0"], 0.8)); break
         for g in _chunks(wl):
-            chunks.append({"who": who, "t0": wl[g[0]]["t0"], "t1": wl[g[-1]]["t1"], "words": [wl[i] for i in g]})
+            chunks.append({"who": who, "label": ln.get("label"), "t0": wl[g[0]]["t0"], "t1": wl[g[-1]]["t1"], "words": [wl[i] for i in g]})
         for s in ln.get("sfx", []):
             sfx.append((s["type"], t + s.get("at", 0), s.get("gain", 1.0)))
         lines_t.append((t, t + dur))
@@ -156,8 +156,22 @@ def build(st, out_dir=None):
         c["t0"], c["t1"] = 0.0, lines_t[n - 1][1] + 0.25
         tl["card"] = c
         sfx.append(("whoosh", c["t1"] - 0.1, 0.6)); sfx.append(("pop", 0.02, 0.8))
-    if st.get("thread"):
-        th = st["thread"]; t0 = lines_t[th["start_line"]][0]; t1 = lines_t[th["end_line"]][1] + 0.4
+    flag_resets, vcards, cases = [], [], []
+    for li, ln in enumerate(lines):
+        lt0, lt1 = lines_t[li]
+        if ln.get("flag_reset"):
+            flag_resets.append(round(lt0 - 0.1, 3))
+        if ln.get("vcard"):
+            vc = dict(ln["vcard"]); vcards.append(dict(vc, t0=round(lt0 - 0.05, 3), t1=round(lt1 + vc.pop("hold", 1.4), 3)))
+            sfx.append(("boom", lt0 - 0.05, 0.7))
+        if ln.get("case"):
+            cs = dict(ln["case"]); cases.append(dict(cs, t0=round(lt0, 3), t1=round(lt0 + cs.get("dur", 3.4), 3)))
+            sfx.append(("whoosh", lt0, 0.5))
+    tl["flagResets"], tl["vcards"], tl["cases"] = flag_resets, vcards, cases
+    threads = st.get("threads") or ([st["thread"]] if st.get("thread") else [])
+    tl["threads"] = []
+    for th in threads:
+        t0 = lines_t[th["start_line"]][0]; t1 = lines_t[th["end_line"]][1] + 0.4
         msgs = []
         for i, m in enumerate(th["msgs"]):
             mt = t0 + th.get("first", 0.3) + i * th.get("every", 1.1)
@@ -165,7 +179,9 @@ def build(st, out_dir=None):
             if m.get("flag"):
                 flags.append(round(mt + 0.5, 3)); sfx.append(("alarm", mt + 0.5, 0.7))
         t1 = max(t1, msgs[-1]["t"] + th.get("hold", 1.8))
-        tl["thread"] = {"title": th["title"], "t0": t0, "t1": round(t1, 3), "msgs": msgs}
+        tl["threads"].append({"title": th["title"], "t0": t0, "t1": round(t1, 3), "msgs": msgs})
+    if len(tl["threads"]) == 1 and not st.get("landscape"):
+        tl["thread"] = tl["threads"][0]
     tl["flags"] = sorted(flags)
     if v:
         tl["verdict"] = {"question": v["question"], "options": v["options"], "cta": v.get("cta"), "t0": round(v_t0 - 0.1, 3)}

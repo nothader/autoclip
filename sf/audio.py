@@ -183,13 +183,13 @@ def clunk(d=0.7):
 
 def ambience(kind, d, seed=0):
     n = int(SR * d); t = _t(d); base = _lp(_noise(n, 30 + seed), 0.02) * 0.6
-    if kind in ("lawoffice", "office", "living", "dining", "bedroom", "kitchen", "church"):
+    if kind in ("lawoffice", "office", "living", "dining", "bedroom", "kitchen", "church", "courtroom", "restaurant", "meeting"):
         out = base * 0.35
         if kind in ("lawoffice", "living"):   # ticking clock
             for k in range(int(d)):
                 s = int(SR * (k + 0.1)); tk = tick() * 0.5; out[s:s + len(tk)] += tk[: max(0, n - s)]
         return out
-    if kind in ("house", "street"):
+    if kind in ("house", "street", "driveway"):
         out = base * 0.5; rng = np.random.default_rng(seed)
         for _ in range(int(d * 1.2)):   # birds
             s = int(SR * rng.uniform(0, d)); bt = _t(0.12); f = rng.uniform(2800, 4200)
