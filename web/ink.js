@@ -3,7 +3,7 @@
 // renderFrame(t) -> JPEG data URL. Deterministic.
 const P = new URLSearchParams(location.search);
 const S = await (await fetch(P.get('story'))).json();
-const W = S.width, H = S.height, U = W / 1080;
+const W = S.width, H = S.height, PORTRAIT = H > W, U = Math.min(W, H) / 1080, WS = PORTRAIT ? W / 1080 : W / 1500;
 const out = document.getElementById('out'); out.width = W; out.height = H;
 const ctx = out.getContext('2d');
 const INK = '#1d1512', LW = 5;
@@ -363,7 +363,7 @@ function drawShot(sh, lt, t) {
   let cx = lerp(c0[0], c1[0], k), cy = lerp(c0[1], c1[1], k), z = lerp(c0[2], c1[2], k);
   if (lt < 0.25) z *= 1 + (1 - ease(lt / 0.25)) * 0.04;   // tiny push on each cut
   let shx = 0, shy = 0; if ((sh.fx || []).includes('shake')) { shx = Math.sin(t * 50) * 8; shy = Math.cos(t * 43) * 6; }
-  ctx.save(); ctx.translate(W / 2 + shx * U, H / 2 + shy * U); ctx.scale(z * U, z * U); ctx.translate(-cx, -cy);
+  ctx.save(); ctx.translate(W / 2 + shx * U, H / 2 + shy * U); ctx.scale(z * WS, z * WS); ctx.translate(-cx, -cy);
   // background (slower parallax)
   ctx.save(); ctx.translate((cx - 540) * 0.25, (cy - 960) * 0.25);
   (BG[sh.bg] || BG.plain)(tod, sh.bgOpts || {});
@@ -395,7 +395,7 @@ function captions(t) {
   const fs = 92 * U; ctx.save(); ctx.font = `800 ${fs}px "Bitter"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const text = ch.words.map(w => w.w).join(' ');
   const k = 0.92 + 0.08 * back((t - ch.t0) / 0.18);
-  const y = H * (S.thread && t >= S.thread.t0 && t < S.thread.t1 ? 0.84 : 0.79);
+  const y = H * (PORTRAIT ? (S.thread && t >= S.thread.t0 && t < S.thread.t1 ? 0.84 : 0.79) : 0.86);
   ctx.translate(W / 2, y); ctx.scale(k, k);
   if (host) { ctx.font = `800 ${34 * U}px "Inter", "Noto Color Emoji"`; const lab = `🎙️ ${S.host || 'HOST'}`; const bw = ctx.measureText(lab).width + 40 * U; ctx.fillStyle = ACC; ctx.beginPath(); ctx.roundRect(-bw / 2, -fs - 34 * U, bw, 58 * U, 29 * U); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(lab, 0, -fs - 4 * U); ctx.font = `800 ${fs}px "Bitter"`; }
   // wrap if long
@@ -419,7 +419,7 @@ function hookTitle(t) {
 function thread(t) {
   const th = S.thread; if (!th || t < th.t0 || t > th.t1 + 0.3) return;
   const a = t > th.t1 ? 1 - ease((t - th.t1) / 0.3) : 1; const msgs = th.msgs.filter(m => t >= m.t);
-  const pw = W * 0.8, x = (W - pw) / 2; let y = H * 0.17;
+  const pw = PORTRAIT ? W * 0.8 : W * 0.42, x = PORTRAIT ? (W - pw) / 2 : W * 0.54; let y = H * (PORTRAIT ? 0.17 : 0.08);
   ctx.save(); ctx.globalAlpha = a; const fs = 40 * U; ctx.font = `600 ${fs}px "Inter", "Noto Color Emoji"`; ctx.textBaseline = 'middle';
   ctx.fillStyle = 'rgba(253,246,228,0.97)'; const ph = 110 * U + msgs.length * 140 * U; ctx.beginPath(); ctx.roundRect(x, y, pw, Math.max(ph, 160 * U), 30 * U); ctx.fill(); ctx.lineWidth = 6 * U; ctx.strokeStyle = INK; ctx.stroke();
   ctx.fillStyle = INK; ctx.font = `800 ${36 * U}px "Inter", "Noto Color Emoji"`; ctx.textAlign = 'center'; ctx.fillText(th.title, W / 2, y + 52 * U); ctx.textAlign = 'left';
@@ -445,7 +445,7 @@ function flags(t) {
 function verdict(t) {
   const v = S.verdict; if (!v || t < v.t0) return; const k = ease((t - v.t0) / 0.35);
   ctx.fillStyle = `rgba(20,10,5,${0.5 * k})`; ctx.fillRect(0, 0, W, H);
-  const cw = W * 0.84, x = (W - cw) / 2, ch = 230 * U + v.options.length * 128 * U, y = H * 0.42 - ch / 2, s = back((t - v.t0) / 0.4);
+  const cw = PORTRAIT ? W * 0.84 : W * 0.46, x = (W - cw) / 2, ch = 230 * U + v.options.length * 128 * U, y = H * 0.42 - ch / 2, s = back((t - v.t0) / 0.4);
   ctx.save(); ctx.translate(W / 2, y + ch / 2); ctx.scale(s, s); ctx.rotate(-0.015); ctx.translate(-W / 2, -(y + ch / 2));
   ctx.fillStyle = '#fdf6e4'; ctx.beginPath(); ctx.roundRect(x, y, cw, ch, 26 * U); ctx.fill(); ctx.lineWidth = 7 * U; ctx.strokeStyle = INK; ctx.stroke();
   ctx.fillStyle = INK; ctx.font = `900 ${80 * U}px "Bitter"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(v.question, W / 2, y + 95 * U);

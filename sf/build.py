@@ -109,8 +109,8 @@ def build(st, out_dir=None):
         shots.append(sh)
         if i and st.get("cut_sfx", True):
             sfx.append(("tick", st0, 0.5))
-    tl = {"engine": st.get("engine", "index"), "slug": st["slug"], "shots": shots, "cast": st.get("cast", {}), "captionColor": st.get("captionColor"),
-          "hookTitle": st.get("hookTitle"), "width": 1080, "height": 1920, "duration": round(duration, 3), "accent": st.get("accent", "#ffd43b"),
+    tl = {"engine": st.get("engine", "index"), "slug": st["slug"], "shots": shots, "landscape": st.get("landscape", False), "cast": st.get("cast", {}), "captionColor": st.get("captionColor"),
+          "hookTitle": st.get("hookTitle"), "width": 1920 if st.get("landscape") else 1080, "height": 1080 if st.get("landscape") else 1920, "duration": round(duration, 3), "accent": st.get("accent", "#ffd43b"),
           "hostColor": st.get("hostColor", "#ff6b9d"), "host": st.get("host", "HOST"), "brand": st["brand"], "bg": st.get("bg", {}),
           "chunks": chunks, "flags": flags}
     if st.get("card"):

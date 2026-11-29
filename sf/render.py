@@ -63,7 +63,7 @@ def render(path, sheet=False, workers=2, fps=30, out=None):
             _work((rel, times, str(fd), port))
             o = ROOT / "out" / f"{slug}_sheet.jpg"
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "1", "-i", str(fd / "%05d.jpg"), "-vf",
-                            f"scale=220:-1,tile={min(len(times), 11)}x{(len(times) + 10) // 11}:padding=6:color=black", "-frames:v", "1", str(o)], check=True)
+                            (f"scale=220:-1,tile={min(len(times), 11)}x{(len(times) + 10) // 11}:padding=6:color=black" if st["height"] > st["width"] else f"scale=400:-1,tile={min(len(times), 6)}x{(len(times) + 5) // 6}:padding=6:color=black"), "-frames:v", "1", str(o)], check=True)
             print(o, [t for _, t in times]); return o
         T = st["duration"]; n = int(round(T * fps)); fd = Path(f"/tmp/sf_frames_{slug}"); fd.mkdir(exist_ok=True)
         allt = [(i, i / fps) for i in range(n)]; c = (n + workers - 1) // workers; t0 = time.time()
