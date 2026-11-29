@@ -174,7 +174,7 @@ def build(st, out_dir=None):
         t0 = lines_t[th["start_line"]][0]; t1 = lines_t[th["end_line"]][1] + 0.4
         msgs = []
         for i, m in enumerate(th["msgs"]):
-            mt = t0 + th.get("first", 0.3) + i * th.get("every", 1.1)
+            mt = lines_t[m["at_line"]][0] + m.get("dt", 0.2) if "at_line" in m else t0 + th.get("first", 0.3) + i * th.get("every", 1.1)
             msgs.append(dict(m, t=round(mt, 3))); sfx.append(("imsg", mt, 0.7))
             if m.get("flag"):
                 flags.append(round(mt + 0.5, 3)); sfx.append(("alarm", mt + 0.5, 0.7))

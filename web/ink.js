@@ -265,6 +265,28 @@ PROP.clock = (p, t) => { const { x = 540, y = 800, s = 1 } = p; ctx.save(); ctx.
 PROP.otsHead = (p) => { if (STICK) { const { x = 160, y = 1700, s = 1.4 } = p; const k = SK; SK = 0; ctx.save(); ctx.filter = 'blur(6px)'; ctx.translate(x, y); ctx.scale(s, s); line([[0, 80], [0, 400]], 12); ell(0, -40, 125, 135, '#ffffff', 8); ctx.beginPath(); ctx.ellipse(0, -110, 120, 70, 0, Math.PI, 0); ink(INK, 0); ctx.restore(); SK = k; return; } const { x = 160, y = 1700, s = 1.4, hair = '#3b2a20', col = '#2f3b2f' } = p; ctx.save(); ctx.filter = 'blur(10px)'; ctx.translate(x, y); ctx.scale(s, s);
   ctx.beginPath(); ctx.moveTo(-260, 400); ctx.quadraticCurveTo(-240, 80, 0, 60); ctx.quadraticCurveTo(240, 80, 260, 400); ctx.closePath(); ctx.fillStyle = shade(col, -0.35); ctx.fill();
   ell(0, -120, 130, 160, shade(hair, -0.2), 0); ctx.restore(); };
+PROP.turkey = (p) => {   // roast turkey on a platter
+  const { x = 540, y = 1300, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ell(0, 120, 380, 90, '#f4efe6', 6); ell(0, 110, 330, 66, '#e9e1d2', 3);
+  ctx.beginPath(); ctx.ellipse(0, 20, 250, 150, 0, 0, Math.PI * 2); ink('#d98a3d', 7);
+  for (const sx of [-1, 1]) { ctx.save(); ctx.translate(sx * 150, -70); ctx.rotate(sx * 0.6); ell(0, 0, 62, 95, '#c8782f', 6); line([[0, -90], [0, -160]], 16, '#fbf7ef'); ell(-12, -170, 18, 18, '#fbf7ef', 4); ell(12, -170, 18, 18, '#fbf7ef', 4); ctx.restore(); }
+  ctx.save(); ctx.clip(); ell(-70, -40, 120, 60, 'rgba(255,220,150,0.45)', 0); ctx.restore();
+  for (let i = 0; i < 3; i++) curve([-150 + i * 120, -60], [-120 + i * 120, 20], [-150 + i * 120, 100], 3, 'rgba(120,60,20,0.5)');
+  for (const [gx, gy] of [[-300, 90], [300, 95], [-250, 140], [260, 140]]) ell(gx, gy, 30, 20, '#6aa368', 3);
+  if (p.steam) for (let i = 0; i < 3; i++) curve([-60 + i * 60, -180], [-30 + i * 60, -260], [-60 + i * 60, -340], 5, 'rgba(120,110,100,0.45)');
+  ctx.restore();
+};
+PROP.payReq = (p, t) => {   // payment-request card (generic app, no brand)
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? -0.04);
+  rr(-400, -300, 800, 600, 40, '#ffffff', 7); rr(-400, -300, 800, 120, 40, p.color || '#3d95ce', 0); rr(-400, -230, 800, 50, 0, p.color || '#3d95ce', 0);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffffff'; ctx.font = '800 52px "Bitter"'; ctx.fillText(p.head || 'PAYMENT REQUEST', 0, -238);
+  ell(-260, -60, 70, 70, '#f2d7b5', 5); ctx.fillStyle = INK; ctx.font = '800 60px "Bitter"'; ctx.fillText((p.from || 'D')[0], -260, -58);
+  ctx.textAlign = 'left'; ctx.font = '700 48px "Bitter"'; ctx.fillText(p.from || 'Derek', -160, -88); ctx.font = '500 36px "Bitter"'; ctx.fillStyle = '#6b6560'; ctx.fillText(p.note || 'requested', -160, -34);
+  ctx.textAlign = 'center'; ctx.fillStyle = '#d62f2f'; ctx.font = '900 150px "Bitter"'; const k = 1 + 0.04 * Math.sin(t * 6); ctx.save(); ctx.translate(0, 110); ctx.scale(k, k); ctx.fillText(p.amount || '$40.00', 0, 0); ctx.restore();
+  ctx.fillStyle = '#6b6560'; ctx.font = 'italic 500 38px "Bitter"'; ctx.fillText(p.memo || '', 0, 225);
+  ctx.restore();
+  if (p.hand !== false) { ell(x + 410 * s, y + 200 * s, 80 * s, 120 * s, '#ffffff', LW, 0.5); ell(x - 410 * s, y + 200 * s, 80 * s, 120 * s, '#ffffff', LW, -0.5); }
+};
 PROP.boxes = (p) => { for (let r = 0; r < 6; r++) for (let c = 0; c < 5; c++) { rr(80 + c * 190, 300 + r * 160, 170, 140, 8, '#c9a54a', 4); ell(165 + c * 190, 370 + r * 160, 16, 16, '#7a5a1a', 3); } if (p.open) { rr(400, 1250, 300, 220, 10, '#b8932f'); rr(420, 1180, 260, 120, 6, '#fffdf6'); } };
 
 PROP.gavel = (p) => { const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? -0.5);

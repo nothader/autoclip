@@ -4,3 +4,4 @@
 2026-11-29 | Short | My mom SOLD my wedding dress… to my sister | wedding / family betrayal | verdict | https://youtu.be/9yMT_nKyuxg (stick style)
 2026-11-29 | Long | Court Session: 6 Family Betrayals… Who Was the WORST? | court compilation (mom & sister, Aunt Carol, Gary, Dana, Jess, Tyler) | verdict | https://youtu.be/rswwsV9CkoQ (colour style, 6:42)
   ↳ note: this run's own upload was blocked (stored Zapier connection id gone); a stick-style re-render of the same episode is hosted at videos-sunday @aa7e301 if a re-upload is ever wanted — NOT uploaded
+2026-11-29 | Short | He charged us $40 for Thanksgiving… then Grandma replied | thanksgiving / payment request / group chat | twist | https://youtu.be/E-yVsWYq30Q (stick style, trending: Thanksgiving weekend)

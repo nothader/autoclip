@@ -42,3 +42,11 @@ envelope bill clock otsHead boxes), extras: thread (text messages), flags (🚩 
 1. `python stories/<slug>.py` → `python -m sf.render stories/<slug>.json --sheet` → Read the sheet → fix off-frame/hidden/faceless/wrong-emotion shots → repeat.
 2. Render, then compress: `ffmpeg -i out/X.mp4 -c:v libx264 -preset veryfast -b:v 6M -maxrate 8M -bufsize 12M -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart out/X_c.mp4`.
 3. Look at 6 frames from the final MP4.
+
+
+## Hashtags (owner rule: ALWAYS relevant hashtags on every post)
+- Shorts: 6–7 in the description, last line. Always #storytime #redditstories #shorts, then 3–4 that name THIS story's actual subject
+  (e.g. #thanksgiving #grandma #wedding #inheritance #roommate #karma #aita #familydrama). Never generic filler (#viral #fyp #trending).
+- Long-form: 5–6, always #storytime #redditstories, then story-specific ones.
+- If the story is tied to a season, holiday or current trend, include that tag (e.g. #thanksgiving, #blackfriday, #christmas).
+- Tags field: 10–15 specific search phrases matching the story (characters, setting, conflict), plus "stickman story".
