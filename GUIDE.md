@@ -9,7 +9,10 @@ workplace, neighbours, secrets, creepy-but-not-gory, unbelievable coincidences. 
 - CUTS: a new shot for EVERY phrase (every 1.5–2.5 s, ~20–25 shots per 40 s Short). Vary angles constantly:
   wide establishing → medium two-shot → face close-up (reaction) → extreme close-up (eyes) → insert (object: envelope, phone, money, clock, dress) → over-the-shoulder (otsHead prop) → back to faces.
   Every shot slowly pushes in (cam from→to, zoom +6–12%). Shake on shocks.
-- LIGHT: teal/orange — warm light side (lightFrom), cool shadow side; dusk/night for tension, golden for flashbacks/happy memories.
+- DEFAULT LOOK (approved by the owner 2026-11-29): "style": "stick" — clean black ink stick figures with big expressive faces on warm paper with a faint
+  grid; backgrounds are washed automatically to pale line art; props stay softly coloured so key objects pop; red is the accent colour. Always set
+  "style": "stick" (build.py defaults to it). Expressions carry the emotion — pick a strong expr for every character in every shot (shock, smug, angry,
+  sad, cry, happy, scared, disgust). Keep the old full-colour teal/orange look ("style": "color") only if the owner asks for it.
 - VOICE: narrator = voice E: {"af_heart": 0.5, "af_nicole": 0.5}, speed 1.24, pitch -0.6. Characters' quoted lines use who "h" ({"af_bella":0.7,"af_sarah":0.3}, speed 1.2, pitch +0.8) or another blend for male characters
   (e.g. {"am_michael":0.6,"am_onyx":0.4}).
 - SMOOTH NARRATION (most important audio rule): the build reads every stretch of the same speaker as ONE continuous take ("flow", on by default), so the
@@ -20,7 +23,7 @@ workplace, neighbours, secrets, creepy-but-not-gory, unbelievable coincidences. 
   "new_take": True on a line starts a fresh take (only for a real scene change). After building, listen-check by numbers: no gap inside a take over 0.6 s.
   Gaps: 0.26 s after sentences, 0.14 s after commas. Short punchy phrases (3–8 words).
 - SOUND: music_style "cine" (dark bed + heartbeat), music drops out before every "reveal" line, "hit" sfx on the biggest reveals, ambience + foley are automatic.
-- CAPTIONS: 2–3 words, cream serif, lower third (automatic). Mark key words with "hi".
+- CAPTIONS: 2–3 words, hand-lettered Caveat in dark ink on a paper chip, lower third (automatic; long phrases auto-shrink). Mark key words with "hi" (red text + yellow marker).
 - ENDING: a twist / payoff, or the verdict card ("WHO'S WRONG?" + 3 options + "COMMENT YOUR VERDICT 👇") for AITA stories. Alternate the two.
 
 ## Shorts (vertical, 35–55 s)
