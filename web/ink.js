@@ -382,6 +382,32 @@ PROP.truck = (p) => { const { x = 540, y = 1300, s = 1 } = p; ctx.save(); ctx.tr
   for (let i = 0; i < 5; i++) { line([[-400 + i * 105, -230], [-400 + i * 105, -330]], 8, '#7a5236'); blob(-400 + i * 105, -380, 60, 8, 95 + i, 0.2); ink('#78b05f'); }
   for (const wx of [-320, 240]) { ell(wx, -30, 70, 70, '#2a2a2e'); ell(wx, -30, 30, 30, '#b0b0b8', 4); } ctx.restore(); };
 
+// ── plane cabin + lottery ticket ──
+BG.plane = (tod, o) => {   // cabin interior: curved wall, oval windows, rows of seats
+  ctx.fillStyle = o.wall || '#eef0f2'; ctx.fillRect(-400, -300, 1900, 2600);
+  rect(-400, -300, 1900, 380, '#dfe3e7'); for (let x = -360; x < 1480; x += 300) { rr(x, 20, 240, 50, 10, '#cfd5db', 3); ell(x + 60, 45, 10, 10, '#ffe08a', 2); ell(x + 120, 45, 10, 10, '#ffe08a', 2); }
+  for (let x = -300; x < 1480; x += 340) { ell(x, 520, 70, 100, '#c9d3dc', 6); ctx.save(); ctx.beginPath(); ctx.ellipse(x, 520, 52, 80, 0, 0, Math.PI * 2); ctx.clip(); sky(tod, x - 60, 430, 120, 180, 70, false); ctx.restore(); ctx.beginPath(); ctx.ellipse(x, 520, 52, 80, 0, 0, Math.PI * 2); ink(null, 4); }
+  rect(-400, 1300, 1900, 1100, '#7d8590');
+  for (const [x, c] of [[-260, '#3f5f8a'], [140, '#3f5f8a'], [940, '#3f5f8a'], [1340, '#3f5f8a']]) { rr(x - 150, 760, 300, 560, 40, c); rr(x - 120, 720, 240, 90, 30, '#f4f4f4', 4); }
+};
+PROP.seat = (p) => { const { x = 540, y = 1300, s = 1, col = '#3f5f8a' } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-170, -620, 340, 640, 44, col); rr(-140, -660, 280, 100, 30, '#f4f4f4', 4); rr(-200, -120, 400, 140, 30, shade(col, -0.12));
+  if (p.tag) { rr(-90, -300, 180, 90, 12, '#ffd43b', 5); ctx.fillStyle = INK; ctx.font = '900 56px "Bitter"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.tag, 0, -254); }
+  ctx.restore(); };
+PROP.ticket = (p, t) => { const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? -0.06);
+  rr(-300, -420, 600, 840, 24, '#fff4d6', 7); rr(-300, -420, 600, 170, 24, '#e86a5a', 0); rr(-300, -300, 600, 50, 0, '#e86a5a', 0);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffffff'; ctx.font = '900 70px "Bitter"'; ctx.fillText(p.head || 'LUCKY 7s', 0, -330);
+  const sc = p.scratched;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { const cx = -180 + c * 180, cy = -140 + r * 150; rr(cx - 75, cy - 60, 150, 120, 14, sc ? '#ffffff' : '#b9bec6', 4);
+    if (sc) { ctx.fillStyle = (r === 1) ? '#d62f2f' : INK; ctx.font = '900 76px "Bitter"'; ctx.fillText(r === 1 ? '7' : ['3', '9', '2', '5', '1', '8'][(r * 3 + c) % 6], cx, cy + 4); } }
+  ctx.fillStyle = '#d62f2f'; ctx.font = '900 92px "Bitter"'; const k = sc ? 1 + 0.05 * Math.sin(t * 7) : 1; ctx.save(); ctx.translate(0, 330); ctx.scale(k, k); ctx.fillText(sc ? (p.prize || '$50,000') : '$ ? ? ?', 0, 0); ctx.restore();
+  ctx.restore();
+  if (p.hand !== false) { ell(x + 310 * s, y + 280 * s, 80 * s, 120 * s, '#ffffff', LW, 0.5); ell(x - 310 * s, y + 280 * s, 80 * s, 120 * s, '#ffffff', LW, -0.5); } };
+PROP.card = (p) => { const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? 0.05);   // folded greeting card with cash
+  rr(-280, -360, 560, 720, 10, '#fffdf6', 6); line([[-280, -360], [-280, 360]], 10, '#e86a5a');
+  ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '700 78px "Caveat"'; (p.lines || ['Thank you!']).forEach((l, i) => ctx.fillText(l, 0, -220 + i * 100));
+  ctx.restore(); if (p.cash) PROP.money({ x: x + 40 * s, y: y + 230 * s, s: 0.8 * s }); };
+
 const SKIN = ['#f2c6a0', '#e0ac7e', '#c68a5c', '#8d5a3b', '#5c3a26', '#ffd9bf'];
 function drawStick(c, t) {
   const s = c.s ?? 1, f = c.flip ? -1 : 1, R = rng(c.seed || 3), ph = R() * 10;
