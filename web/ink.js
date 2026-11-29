@@ -330,6 +330,58 @@ PROP.keg = (p) => { const { x = 540, y = 1300, s = 1 } = p; ctx.save(); ctx.tran
 PROP.stain = (p) => { const { x = 540, y = 1100, s = 1 } = p; blob(x, y, 110 * s, 11, 77, 0.35); ctx.fillStyle = 'rgba(120,20,40,0.75)'; ctx.fill(); blob(x + 120 * s, y + 40 * s, 40 * s, 7, 78, 0.3); ctx.fill(); };
 
 // ───────── characters ─────────
+// ── backyard / neighbour set (tree feud) ──
+function oak(x, y, s = 1, seed = 61) {   // big old tree, trunk base at (x,y)
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  poly([[-70, 0], [-45, -420], [45, -420], [80, 0]], '#7a5236'); curve([-20, -60], [-10, -200], [-25, -360], 3, 'rgba(60,35,20,0.6)'); curve([30, -40], [20, -180], [28, -330], 3, 'rgba(60,35,20,0.6)');
+  line([[0, -380], [-150, -560]], 26, '#7a5236'); line([[10, -400], [170, -600]], 24, '#7a5236');
+  for (const [bx, by, r, k] of [[-200, -640, 190, 1], [190, -670, 200, 2], [0, -800, 230, 3], [-60, -560, 170, 4], [110, -560, 160, 5]]) { blob(bx, by, r, 10, seed + k, 0.18); ink('#5f9a55'); }
+  ctx.restore();
+}
+function sapling(x, y, s = 1, seed = 80) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); line([[0, 0], [0, -170]], 10, '#7a5236'); line([[16, 0], [16, -150]], 4, '#c9a46a');
+  blob(0, -200, 62, 8, seed, 0.2); ink('#78b05f'); ell(0, 6, 46, 12, '#8b6a4a', 3); ctx.restore();
+}
+BG.backyard = (tod, o) => {
+  sky(tod, -400, -300, 1900, 1600, 61);
+  if (o.neighbor !== false) { rect(640, 640, 700, 520, '#dfd3c0'); poly([[600, 650], [990, 420], [1380, 650]], '#8a5a44'); rect(760, 780, 150, 130, '#cfe8ff'); line([[835, 780], [835, 910]], 5); }
+  rect(-400, 1150, 1900, 1200, '#86b96f');
+  const fy = 1180; for (let x = -380; x < 1480; x += 64) { poly([[x, fy], [x, fy - 230], [x + 26, fy - 262], [x + 52, fy - 230], [x + 52, fy]], '#e9dcc2', 4); }
+  line([[-400, fy - 170], [1500, fy - 170]], 8, '#c9b48e'); line([[-400, fy - 60], [1500, fy - 60]], 8, '#c9b48e');
+  const tr = o.tree || 'oak';
+  if (tr === 'oak') oak(o.treeX ?? 300, 1240, o.treeS ?? 1.05);
+  if (tr === 'stump') { PROP.stump({ x: o.treeX ?? 300, y: 1260, s: 0.8 }); }
+  if (tr === 'row') for (let i = 0; i < 12; i++) sapling(-300 + i * 140, 1215 + (i % 2) * 12, 0.9, 80 + i);
+  if (tr === 'grown') for (let i = 0; i < 9; i++) { line([[-300 + i * 190, 1230], [-300 + i * 190, 900]], 16, '#7a5236'); blob(-300 + i * 190, 700, 200, 10, 90 + i, 0.15); ink(i % 2 ? '#4f8a48' : '#5f9a55'); }
+};
+BG.pool = (tod, o) => {   // the neighbour's pool, fence behind
+  sky(tod, -400, -300, 1900, 1500, 64);
+  rect(-400, 1000, 1900, 1400, '#e8dfcf');
+  const fy = 1020; for (let x = -380; x < 1480; x += 64) poly([[x, fy], [x, fy - 230], [x + 26, fy - 262], [x + 52, fy - 230], [x + 52, fy]], '#e9dcc2', 4);
+  if (o.shade) { for (let i = 0; i < 9; i++) { line([[-300 + i * 190, 790], [-300 + i * 190, 600]], 14, '#7a5236'); blob(-300 + i * 190, 430, 210, 10, 90 + i, 0.15); ink(i % 2 ? '#4f8a48' : '#5f9a55'); } }
+  ctx.beginPath(); ctx.moveTo(-100, 1250); ctx.lineTo(1180, 1250); ctx.lineTo(1400, 1900); ctx.lineTo(-320, 1900); ctx.closePath(); ink('#bfe6f2', 8);
+  ctx.save(); ctx.clip(); for (let i = 0; i < 7; i++) curve([-200 + i * 220, 1380 + (i % 3) * 140], [-120 + i * 220, 1350 + (i % 3) * 140], [-40 + i * 220, 1380 + (i % 3) * 140], 4, 'rgba(255,255,255,0.9)');
+  if (o.shade) { ctx.fillStyle = 'rgba(40,70,60,0.35)'; ctx.fillRect(-400, 1200, 1900, 800); }
+  if (o.leaves) { const R = rng(66); for (let i = 0; i < 26; i++) { ell(-200 + R() * 1500, 1290 + R() * 580, 22, 11, ['#c9893a', '#b5652e', '#d8a53f'][i % 3], 3, R() * 3); } }
+  ctx.restore();
+  line([[980, 1250], [980, 1080]], 7, '#9aa3aa'); line([[1060, 1250], [1060, 1080]], 7, '#9aa3aa'); curve([980, 1080], [1020, 1030], [1060, 1080], 7, '#9aa3aa');
+};
+PROP.stump = (p) => { const { x = 540, y = 1300, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const R = rng(67); for (let i = 0; i < 30; i++) ell(-260 + R() * 520, 20 + R() * 40, 10, 5, '#e2c48e', 0);
+  ctx.beginPath(); ctx.moveTo(-170, 0); ctx.lineTo(-150, -170); ctx.lineTo(150, -170); ctx.lineTo(180, 0); ctx.quadraticCurveTo(0, 50, -170, 0); ink('#7a5236');
+  ell(0, -170, 150, 46, '#e8c58c', 6); for (let r = 1; r < 5; r++) ell(0, -170, 150 - r * 30, 46 - r * 9, null, 3, 0);
+  ctx.restore(); };
+PROP.note = (p, t) => { const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? 0.04);
+  rr(-330, -380, 660, 760, 6, '#fff7c2', 6); rect(-60, -400, 120, 40, 'rgba(220,220,210,0.85)', 0);
+  ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  (p.lines || ['Your leaves', 'clog my pool.']).forEach((l, i) => { const big = l.startsWith('$'); ctx.font = big ? '900 110px "Caveat"' : '700 70px "Caveat"'; ctx.fillStyle = big ? '#d62f2f' : INK; ctx.fillText(l, 0, -260 + i * 120 + (big ? 20 : 0)); });
+  ctx.restore();
+  if (p.hand !== false) { ell(x + 340 * s, y + 260 * s, 80 * s, 120 * s, '#ffffff', LW, 0.5); ell(x - 340 * s, y + 260 * s, 80 * s, 120 * s, '#ffffff', LW, -0.5); } };
+PROP.truck = (p) => { const { x = 540, y = 1300, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s * (p.flip ? -1 : 1), s);
+  rr(-460, -230, 560, 200, 10, '#e9e3d6'); rr(100, -330, 260, 300, 16, '#5a8fb5'); rr(160, -300, 160, 110, 8, '#bfe0f5', 4);
+  for (let i = 0; i < 5; i++) { line([[-400 + i * 105, -230], [-400 + i * 105, -330]], 8, '#7a5236'); blob(-400 + i * 105, -380, 60, 8, 95 + i, 0.2); ink('#78b05f'); }
+  for (const wx of [-320, 240]) { ell(wx, -30, 70, 70, '#2a2a2e'); ell(wx, -30, 30, 30, '#b0b0b8', 4); } ctx.restore(); };
+
 const SKIN = ['#f2c6a0', '#e0ac7e', '#c68a5c', '#8d5a3b', '#5c3a26', '#ffd9bf'];
 function drawStick(c, t) {
   const s = c.s ?? 1, f = c.flip ? -1 : 1, R = rng(c.seed || 3), ph = R() * 10;
