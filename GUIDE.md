@@ -10,8 +10,14 @@ workplace, neighbours, secrets, creepy-but-not-gory, unbelievable coincidences. 
   wide establishing → medium two-shot → face close-up (reaction) → extreme close-up (eyes) → insert (object: envelope, phone, money, clock, dress) → over-the-shoulder (otsHead prop) → back to faces.
   Every shot slowly pushes in (cam from→to, zoom +6–12%). Shake on shocks.
 - LIGHT: teal/orange — warm light side (lightFrom), cool shadow side; dusk/night for tension, golden for flashbacks/happy memories.
-- VOICE: narrator = voice E: {"af_heart": 0.5, "af_nicole": 0.5}, speed 1.18, pitch -0.6, directed=True. Characters' quoted lines use who "h" ({"af_bella":0.7,"af_sarah":0.3}, pitch +0.8) or another blend for male characters
-  (e.g. {"am_michael":0.6,"am_onyx":0.4}). Give EVERY line a mood (calm, build, tense, reveal, whisper, smug, excited, sad, question) and 1 stress word on key lines.
+- VOICE: narrator = voice E: {"af_heart": 0.5, "af_nicole": 0.5}, speed 1.24, pitch -0.6. Characters' quoted lines use who "h" ({"af_bella":0.7,"af_sarah":0.3}, speed 1.2, pitch +0.8) or another blend for male characters
+  (e.g. {"am_michael":0.6,"am_onyx":0.4}).
+- SMOOTH NARRATION (most important audio rule): the build reads every stretch of the same speaker as ONE continuous take ("flow", on by default), so the
+  voice keeps its intonation across lines like someone telling the story, not reading a list. Never re-enable per-line or per-word synthesis, stress
+  splitting, fake breaths or per-line speed changes — those cause the choppy "being told what to read" sound. To make it flow: write lines as parts of
+  natural spoken sentences (a line may end with a comma and continue in the next line); use punctuation, not settings, for rhythm. Long dead air is
+  trimmed to ~0.3 s automatically. Only the line mood "reveal" (or "pause": secs) opens a deliberate beat before a big reveal — max 2 per Short.
+  "new_take": True on a line starts a fresh take (only for a real scene change). After building, listen-check by numbers: no gap inside a take over 0.6 s.
   Gaps: 0.26 s after sentences, 0.14 s after commas. Short punchy phrases (3–8 words).
 - SOUND: music_style "cine" (dark bed + heartbeat), music drops out before every "reveal" line, "hit" sfx on the biggest reveals, ambience + foley are automatic.
 - CAPTIONS: 2–3 words, cream serif, lower third (automatic). Mark key words with "hi".

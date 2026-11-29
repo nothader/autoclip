@@ -59,7 +59,7 @@ L = [
 
 STORY = {
     "slug": "dress", "engine": "ink", "title": "My mom SOLD my wedding dress… to my sister 😳 #shorts",
-    "voices": {"n": {"af_heart": 0.5, "af_nicole": 0.5}, "h": {"af_bella": 0.7, "af_sarah": 0.3}}, "speed": {"n": 1.18, "h": 1.15},
+    "voices": {"n": {"af_heart": 0.5, "af_nicole": 0.5}, "h": {"af_bella": 0.7, "af_sarah": 0.3}}, "speed": {"n": 1.24, "h": 1.2},
     "pitch": {"n": -0.6, "h": 0.8}, "directed": True,
     "brand": {"name": "Do The Do", "handle": "dothado"}, "cast": CAST, "music_style": "cine", "music_seed": 9,
     "captionColor": "#ffe7a3", "accent": "#e86a5a", "lines": [],

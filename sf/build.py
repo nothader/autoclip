@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 from .audio import SR, SFX, ambience, cine, music, tts, write_wav
-from .voice import breath, chain, perform
+from .voice import breath, chain, insert_pause, perform, take
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -55,21 +55,57 @@ def build(st, out_dir=None):
     words_all, chunks, flags, lines_t, vox_parts, sfx, shot_marks, reveals = [], [], [], [], [], [], [], []
     lines = list(st["lines"])
     v = st.get("verdict")
-    for li, ln in enumerate(lines + ([v["line"]] if v and v.get("line") else [])):
+    all_lines = lines + ([v["line"]] if v and v.get("line") else [])
+    flow = st.get("flow", True)
+    timed = {}
+    if flow:   # continuous takes: one synthesis per stretch of the same speaker
+        runs, cur = [], []
+        for li, ln in enumerate(all_lines):
+            who = ln.get("who", "n")
+            new_run = not cur or all_lines[cur[-1]].get("who", "n") != who or li == len(lines) or ln.get("new_take")
+            if new_run and cur:
+                runs.append(cur); cur = []
+            cur.append(li)
+        if cur:
+            runs.append(cur)
+        tt = t
+        for ri, run in enumerate(runs):
+            who = all_lines[run[0]].get("who", "n")
+            if run[0] == len(lines):
+                tt += 0.35
+            x, spans = take([all_lines[i]["text"] for i in run], voices[who], speed[who] * st.get("pace", 1.0), st.get("pitch", {}).get(who, 0.0))
+            for k, i in enumerate(run):
+                ln = all_lines[i]; extra = ln.get("pause", 0.28 if ln.get("mood") == "reveal" else 0.0)
+                if k and extra:
+                    x, spans = insert_pause(x, spans, k, extra)
+            vox_parts.append((tt, x, who))
+            for k, i in enumerate(run):
+                timed[i] = (tt + spans[k][0], spans[k][1] - spans[k][0])
+                if __import__("os").environ.get("SF_DEBUG"): print(f"  {who} {spans[k][1]-spans[k][0]:5.2f}s r={(spans[k][1]-spans[k][0])/max(1,len(all_lines[i]["text"])):.3f}  {all_lines[i]["text"][:60]}")
+            last = all_lines[run[-1]]
+            nxt_who = all_lines[runs[ri + 1][0]].get("who", "n") if ri + 1 < len(runs) else who
+            tt += len(x) / SR + last.get("gap", 0.18 if nxt_who != "n" else 0.24)
+        t_end_flow = tt
+    for li, ln in enumerate(all_lines):
         is_vline = li >= len(lines)
         who = ln.get("who", "n")
         pace = st.get("pace", 1.0)
-        if st.get("directed", False):
+        if flow:
+            t, dur = timed[li]
+            if is_vline:
+                v_t0 = t
+        elif st.get("directed", False):
             audio = perform(ln["text"], voices[who], speed[who] * pace, ln.get("mood", "calm"), ln.get("stress", []), st.get("pitch", {}).get(who, 0.0))
         else:
             audio = tts(ln["text"].replace("*", ""), voices[who], speed[who])
-        dur = len(audio) / SR
-        if is_vline:
-            t += 0.35
-            v_t0 = t
-        vox_parts.append((t, audio, who))
-        if st.get("directed") and who == "n" and li and ln.get("breath", li % 3 == 0):
-            vox_parts.append((max(0, t - 0.3), breath(0.26, li), "n"))
+        if not flow:
+            dur = len(audio) / SR
+            if is_vline:
+                t += 0.35
+                v_t0 = t
+            vox_parts.append((t, audio, who))
+            if st.get("directed") and who == "n" and li and ln.get("breath", li % 3 == 0):
+                vox_parts.append((max(0, t - 0.3), breath(0.26, li), "n"))
         if ln.get("mood") == "reveal":
             reveals.append(t)
         ws = ln["text"].split()
@@ -90,6 +126,8 @@ def build(st, out_dir=None):
             shot_marks.append((t - 0.06, ln["shot"], (t, dur)))
         words_all += wl
         t += dur + ln.get("gap", 0.22 if who == "n" else 0.3) / st.get("pace", 1.0)
+    if flow:
+        t = t_end_flow
     # make chunk boundaries continuous (no flicker)
     for a, b in zip(chunks, chunks[1:]):
         if b["t0"] - a["t1"] < 0.45:
