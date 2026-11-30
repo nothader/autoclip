@@ -4,6 +4,16 @@ Channel: illustrated story videos, "stories that shock you down the spine". Engi
 (never copy a real Reddit post; inspiration from common situations is fine). Formats: AITA-style verdict stories, revenge/karma, family/inheritance/wedding drama,
 workplace, neighbours, secrets, creepy-but-not-gory, unbelievable coincidences. No real tragedies with real victims, no gore, no real named private people.
 
+## Topic variety (owner rule, 2026-11-29)
+Topics must be DYNAMIC and cover every part of life — never lean on the same device (no more "phone screen / group chat / text message" stories as the hook or
+the payoff; at most 1 in 5 stories may use a phone at all). Before writing, read the last 8 LOG entries and pick a life area NOT used in them. Rotate through:
+school & teachers · college & roommates · first jobs & bosses · small business & customers · money, debt & lending · dating & first dates · marriage & in-laws ·
+pregnancy & parenting · kids & babysitters · siblings & twins · grandparents & elder care · friendships & betrayal · neighbours & HOAs · landlords & tenants ·
+travel, flights & hotels · restaurants & service jobs · weddings & funerals · inheritance & wills · medical & hospitals (no gore) · pets & vets · cars & road
+trips · sports & gyms · holidays & seasons · moving house & strangers · small towns & secrets · old letters, lost items & long-hidden truths · strangers' kindness.
+Stories should feel almost real: specific, ordinary details (a name, a town-sized place, a price, a time of day), believable people on both sides, one
+moment that turns everything. Still always original fiction by us.
+
 ## What makes it work (from the reference videos we studied)
 - HOOK: no title card. Frame 1 = the inciting moment; first spoken words within 0.3 s. The first line states the shocking premise ("My mom sold my wedding dress… to my sister.").
 - CUTS: a new shot for EVERY phrase (every 1.5–2.5 s, ~20–25 shots per 40 s Short). Vary angles constantly:
