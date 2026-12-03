@@ -484,6 +484,102 @@ PROP.sock = (p) => { const { x = 540, y = 1300, s = 1 } = p; ctx.save(); ctx.tra
   ctx.beginPath(); ctx.moveTo(-40, -160); ctx.lineTo(40, -160); ctx.lineTo(40, 10); ctx.quadraticCurveTo(140, 10, 140, 60); ctx.quadraticCurveTo(140, 100, 40, 100); ctx.lineTo(-40, 100); ctx.closePath(); ink('#e86a5a');
   for (let i = 0; i < 3; i++) line([[-40, -130 + i * 30], [40, -130 + i * 30]], 4, '#ffffff'); ctx.restore(); };
 
+// ── small-town bakery saga: shop front, back room, hospital room + rolls, register, counter, cctv, blueprint, sign, tote bag ──
+function bun(x, y, r) {   // one cinnamon roll seen from above-ish: spiral + icing
+  ell(x, y, r, r * 0.8, '#d9a066'); ctx.beginPath();
+  for (let a = 0; a < Math.PI * 6; a += 0.2) { const rr2 = r * 0.92 * (1 - a / (Math.PI * 6.4)); const px = x + Math.cos(a) * rr2, py = y + Math.sin(a) * rr2 * 0.8; a ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+  ctx.lineWidth = 4; ctx.strokeStyle = '#7a4a22'; ctx.stroke();
+  curve([x - r * 0.7, y - r * 0.2], [x, y + r * 0.3], [x + r * 0.6, y - r * 0.3], 6, '#ffffff');
+}
+BG.bakery = (tod, o) => {   // shop front: shelves of loaves, chalk menu, name board, street window
+  floorWall(o.wall || '#f1dfbd', o.floor || '#b98a5e', 1250);
+  for (let x = -400; x < 1500; x += 70) for (let y = 1260; y < 2300; y += 70) if (((x + y) / 70) % 2 === 0) rect(x, y, 70, 70, 'rgba(255,255,255,0.18)', 0);
+  rr(190, 430, 700, 150, 14, '#2f5d50', 6); ctx.fillStyle = '#f3e6c8'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '900 70px "Bitter"'; ctx.fillText(o.sign || "HARTLEY'S", 540, 492); ctx.font = '700 30px "Bitter"'; ctx.fillText(o.est || 'BAKERY · EST. 1971', 540, 550);
+  rr(250, 640, 300, 360, 8, '#3b4a45', 7); ctx.fillStyle = '#f4f1e8'; ctx.textAlign = 'left'; ctx.font = '700 40px "Caveat"';
+  ['Cinnamon roll  $3', 'Sourdough  $6', 'Rye  $5', 'Coffee  $2'].forEach((l, i) => ctx.fillText(l, 275, 700 + i * 70));
+  for (let r = 0; r < 3; r++) { rect(-390, 690 + r * 200, 520, 18, '#8b5a3c', 4); for (let k = 0; k < 4; k++) ell(-330 + k * 125, 660 + r * 200, 56, 30, '#d9a066'); }
+  if (o.window !== false) { windowFrame(700, 640, 380, 420, tod, 71);
+    if (o.sold) { ctx.save(); ctx.translate(890, 900); ctx.rotate(-0.08); rr(-150, -60, 300, 120, 10, '#e53935', 6); ctx.fillStyle = '#fff'; ctx.font = '900 76px "Bitter"'; ctx.textAlign = 'center'; ctx.fillText('SOLD', 0, 6); ctx.restore(); } }
+  rr(1180, 560, 300, 690, 6, '#9b7653', 7); ell(1205, 950, 10, 10, '#c9a54a', 3);   // door
+  rr(1210, 600, 240, 240, 4, '#cfe8ff', 4);
+};
+PROP.counter = (p) => {   // glass display case + wooden top, drawn in front of staff; optional register on top
+  const { x = 540, y = 1520, w = 1500 } = p; ctx.save(); ctx.translate(x, y);
+  if (p.register !== false) PROP.register({ x: p.rx ?? 380, y: 0, s: 0.62, open: p.open });
+  rr(-w / 2, 0, w, 56, 8, '#8b5a3c'); rr(-w / 2 + 30, 56, w - 60, 330, 6, 'rgba(205,230,240,0.55)', 6);
+  for (let r = 0; r < 2; r++) { line([[-w / 2 + 40, 200 + r * 150], [w / 2 - 40, 200 + r * 150]], 5); for (let k = 0; k < 9; k++) bun(-w / 2 + 130 + k * ((w - 220) / 8), 160 + r * 150, 46); }
+  rect(-w / 2, 386, w, 600, '#6e4630'); ctx.restore(); };
+PROP.register = (p) => {   // old brass cash register; open = drawer out with cash
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  if (p.open) { rr(-230, -30, 460, 110, 8, '#b8893a', 6); for (let k = 0; k < 4; k++) { rr(-200 + k * 105, -10, 90, 60, 4, '#9ccc8a', 3); } }
+  poly([[-220, -40], [220, -40], [180, -300], [-180, -300]], '#c9a54a'); rr(-130, -420, 260, 110, 10, '#2b2f36', 6);
+  ctx.fillStyle = '#7dff9a'; ctx.font = '900 56px "Bitter"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.amount || '$0.00', 0, -364);
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) ell(-120 + c * 60, -240 + r * 60, 22, 22, '#f4ede0', 4);
+  rr(-240, -40, 480, 50, 8, '#a88430'); ctx.restore(); };
+PROP.rolls = (p, t) => {   // baking tray of cinnamon rolls, steaming
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? -0.03);
+  rr(-420, -260, 840, 520, 20, '#9aa3aa', 7); rr(-390, -230, 780, 460, 14, '#b9c1c7', 3);
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) bun(-280 + c * 187, -140 + r * 145, 78);
+  if (p.steam !== false) for (let i = 0; i < 3; i++) { const yy = -300 - ((t * 60 + i * 50) % 150); ctx.globalAlpha = 0.5; curve([-200 + i * 200, yy], [-170 + i * 200, yy - 40], [-200 + i * 200, yy - 80], 6, '#b0b0b0'); ctx.globalAlpha = 1; }
+  ctx.restore(); };
+BG.backroom = (tod, o) => {   // bakery back room: tiled wall, double oven, proofing rack, flour sacks, office door, little camera
+  floorWall(o.wall || '#ece6da', o.floor || '#a89b8a', 1250);
+  for (let x = -400; x < 1500; x += 80) line([[x, -200], [x, 1210]], 2, 'rgba(120,110,100,0.35)'); for (let y = -200; y < 1210; y += 80) line([[-400, y], [1500, y]], 2, 'rgba(120,110,100,0.35)');
+  rr(800, 560, 520, 690, 12, '#c4cbd1', 7); for (const yy of [620, 920]) { rr(840, yy, 440, 300, 10, '#3a3f45', 5); rr(880, yy + 30, 360, 140, 6, '#ff9e57', 4); line([[860, yy + 230], [1260, yy + 230]], 10, '#e8eef1'); }
+  for (let k = 0; k < 6; k++) { ell(900 + k * 60, 590, 14, 14, '#f4ede0', 3); }
+  rect(-380, 560, 16, 720, '#8a9197', 3); rect(-80, 560, 16, 720, '#8a9197', 3); for (let r = 0; r < 5; r++) { rect(-380, 600 + r * 130, 316, 12, '#8a9197', 3); for (let k = 0; k < 4; k++) ell(-330 + k * 72, 585 + r * 130, 28, 20, '#f0d2a8', 3); }
+  for (const [sx, sy] of [[40, 1150], [150, 1170]]) { rr(sx - 60, sy - 140, 120, 170, 30, '#efe6d2'); ctx.fillStyle = INK; ctx.font = '900 30px "Bitter"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('FLOUR', sx, sy - 60); }
+  rr(330, 650, 300, 600, 6, o.office ? '#ffe6a8' : '#9b7653', 7); ell(600, 960, 12, 12, '#c9a54a', 3); if (o.office) { rr(370, 1000, 220, 20, 4, '#6d4c41', 3); rect(390, 900, 180, 100, '#2f5f9e', 3); }
+  if (o.camera !== false) { ctx.save(); ctx.translate(480, 560); ctx.rotate(0.35); rr(-60, -30, 120, 60, 10, '#3a3f45', 5); ell(70, 0, 22, 22, '#20242a', 4); ctx.restore(); line([[440, 540], [440, 480]], 6); ell(468, 560, 8, 8, o.rec ? '#e53935' : '#777', 0); }
+  };
+BG.hospital = (tod, o) => {   // room with blinds, monitor, IV pole, bed head + pillow (pair with PROP.bedfront in front)
+  floorWall(o.wall || '#dbe8ee', o.floor || '#bfc7cc', 1250);
+  rect(-380, 560, 420, 460, '#cfe8ff', 6); for (let y = 580; y < 1020; y += 34) line([[-380, y], [40, y]], 4, 'rgba(90,100,110,0.55)');
+  rr(880, 600, 260, 200, 10, '#2b2f36', 6); ctx.beginPath(); ctx.moveTo(900, 700); [[940, 700], [960, 650], [985, 750], [1010, 700], [1120, 700]].forEach(([a, b]) => ctx.lineTo(a, b)); ctx.lineWidth = 6; ctx.strokeStyle = '#4caf50'; ctx.stroke();
+  line([[1240, 1250], [1240, 580]], 8); rr(1190, 580, 100, 150, 30, 'rgba(200,230,255,0.7)', 5); line([[1240, 730], [1100, 1150]], 3);
+  rr(210, 880, 660, 520, 30, '#b9c7d0', 7); rr(260, 960, 560, 130, 50, '#ffffff', 5);
+  ctx.fillStyle = INK; rr(-300, 960, 220, 290, 10, '#d7c3a5', 5); if (o.flowers !== false) { rr(-230, 860, 80, 100, 10, '#cfe8ff', 4); for (let k = 0; k < 3; k++) ell(-235 + k * 35, 840, 28, 28, ['#e86a5a', '#ffd43b', '#e58fb0'][k], 4); }
+};
+PROP.bedfront = (p) => {   // blanket + foot rail, drawn in front of a sitting patient
+  const { x = 540, y = 1420, w = 760 } = p; ctx.save(); ctx.translate(x, y);
+  ctx.beginPath(); ctx.moveTo(-w / 2, 40); ctx.quadraticCurveTo(-w / 4, -20, 0, 10); ctx.quadraticCurveTo(w / 4, 40, w / 2, 0); ctx.lineTo(w / 2, 330); ctx.lineTo(-w / 2, 330); ctx.closePath(); ink(p.col || '#a9c6e8', 7);
+  for (let k = 1; k < 4; k++) curve([-w / 2 + k * w / 4, 30], [-w / 2 + k * w / 4 + 30, 160], [-w / 2 + k * w / 4 - 10, 320], 3);
+  rr(-w / 2 - 30, 330, w + 60, 60, 12, '#c4cbd1', 6); for (const wx of [-w / 2 + 40, w / 2 - 40]) ell(wx, 430, 36, 36, '#3a3f45', 5); ctx.restore(); };
+PROP.cctv = (p, t) => {   // old CRT monitor playing grainy back-room footage with a REC timestamp
+  const { x = 540, y = 1000, s = 1 } = p; const k0 = SK; SK = 0; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-460, -340, 920, 680, 40, '#cfc6b8', 8); rr(-410, -290, 820, 520, 30, '#28352e', 5);
+  ctx.save(); ctx.beginPath(); ctx.roundRect(-410, -290, 820, 520, 30); ctx.clip();
+  ctx.globalAlpha = 0.55; rect(-410, 60, 820, 30, '#7f9a86', 0); rect(-300, -40, 420, 100, '#6f8a76', 0); rr(-40, -120, 160, 90, 6, '#8fae96', 0);   // counter + register
+  if (p.fig !== false) { const fx = -140 + (p.walk ? Math.min(1, t / 3) * 260 : 0); ctx.globalAlpha = 0.8; ell(fx, -170, 34, 34, '#b8d4bf', 0); line([[fx, -136], [fx, -10]], 16, '#b8d4bf'); line([[fx, -100], [fx + 70, -70]], 12, '#b8d4bf'); line([[fx, -10], [fx - 30, 80]], 12, '#b8d4bf'); line([[fx, -10], [fx + 30, 80]], 12, '#b8d4bf'); }
+  ctx.globalAlpha = 0.18; for (let yy = -290; yy < 230; yy += 8) rect(-410, yy, 820, 3, '#000', 0); ctx.globalAlpha = 1;
+  const R = rng(Math.floor(t * 12) + 5); ctx.globalAlpha = 0.25; for (let i = 0; i < 60; i++) rect(-410 + R() * 820, -290 + R() * 520, 4, 4, '#ffffff', 0); ctx.globalAlpha = 1;
+  ctx.fillStyle = '#ffffff'; ctx.font = '700 40px "Inter", monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(p.stamp || 'DEC 19  11:42 PM', -380, 190);
+  if (Math.floor(t * 2) % 2 === 0) { ell(250, -240, 14, 14, '#e53935', 0); } ctx.fillStyle = '#e53935'; ctx.fillText('REC', 275, -238);
+  ctx.restore(); ell(330, 290, 16, 16, '#7a7a7a', 4); ell(380, 290, 16, 16, '#7a7a7a', 4);
+  ctx.restore(); SK = k0; };
+PROP.blueprint = (p) => {   // rolled-out building plans
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? -0.04);
+  rr(-460, -320, 920, 640, 6, '#2f5f9e', 7); for (let gx = -440; gx < 460; gx += 60) line([[gx, -300], [gx, 300]], 1.5, 'rgba(255,255,255,0.25)'); for (let gy = -300; gy < 320; gy += 60) line([[-440, gy], [440, gy]], 1.5, 'rgba(255,255,255,0.25)');
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5; ctx.strokeRect(-300, -170, 600, 380); for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(-300, -170 + k * 95); ctx.lineTo(300, -170 + k * 95); ctx.stroke(); }
+  for (let k = 0; k < 4; k++) for (let j = 0; j < 5; j++) ctx.strokeRect(-270 + j * 115, -150 + k * 95, 60, 50);
+  ctx.fillStyle = '#ffffff'; ctx.font = '900 64px "Bitter"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.title || 'MILLBROOK LOFTS', 0, -240);
+  ctx.font = '700 30px "Bitter"'; ctx.fillText(p.sub || '24 UNITS · DEMOLISH EXISTING', 0, 270);
+  ell(-470, 0, 40, 330, '#3f71b2', 6); ell(470, 0, 40, 330, '#3f71b2', 6); ctx.restore(); };
+PROP.sign = (p) => {   // hanging shop sign on two chains
+  const { x = 540, y = 900, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? 0.02);
+  line([[-220, -260], [-200, -110]], 6); line([[220, -260], [200, -110]], 6);
+  rr(-380, -120, 760, 300, 20, p.col || '#2f5d50', 8); rr(-350, -90, 700, 240, 12, null, 3);
+  ctx.fillStyle = p.ink || '#f3e6c8'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '900 78px "Bitter"'; ctx.fillText(p.text || "HARTLEY'S", 0, -10);
+  if (p.sub) { ctx.font = '700 italic 40px "Bitter"'; ctx.fillText(p.sub, 0, 90); }
+  ctx.restore(); };
+PROP.bag = (p) => {   // canvas tote bag with an envelope of cash sticking out
+  const { x = 540, y = 1100, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? 0.03);
+  ctx.beginPath(); ctx.arc(-110, -260, 90, Math.PI, 0); ctx.lineWidth = 22; ctx.strokeStyle = INK; ctx.stroke(); ctx.beginPath(); ctx.arc(110, -260, 90, Math.PI, 0); ctx.stroke();
+  if (p.cash !== false) { ctx.save(); ctx.rotate(-0.15); rr(-150, -420, 300, 220, 8, '#f4ede0', 6); for (let k = 0; k < 3; k++) rr(-120 + k * 20, -460 + k * 12, 230, 90, 6, '#9ccc8a', 4); ctx.restore(); }
+  poly([[-300, -260], [300, -260], [270, 300], [-270, 300]], '#e9dcc0'); ctx.fillStyle = INK; ctx.font = '700 60px "Caveat"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.text || 'ROSIE', 0, 40);
+  ctx.restore(); };
+
 const SKIN = ['#f2c6a0', '#e0ac7e', '#c68a5c', '#8d5a3b', '#5c3a26', '#ffd9bf'];
 function drawStick(c, t) {
   const s = c.s ?? 1, f = c.flip ? -1 : 1, R = rng(c.seed || 3), ph = R() * 10;
@@ -825,7 +921,7 @@ function caseCard(t) {   // "CASE 2 · THE ONE DOLLAR WILL" slate at the start o
   const x = 60 * U, y = 70 * U; ctx.font = `900 ${62 * U}px "Bitter"`; const tw = ctx.measureText(c.title).width; const bw = Math.max(tw, 260 * U) + 70 * U, bh = 150 * U;
   ctx.fillStyle = 'rgba(253,246,228,0.97)'; ctx.beginPath(); ctx.roundRect(x, y, bw, bh, 18 * U); ctx.fill(); ctx.lineWidth = 6 * U; ctx.strokeStyle = INK; ctx.stroke();
   ctx.fillStyle = ACC; ctx.beginPath(); ctx.roundRect(x, y, 16 * U, bh, [18 * U, 0, 0, 18 * U]); ctx.fill();
-  ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = ACC; ctx.font = `800 ${30 * U}px "Inter"`; ctx.fillText(`⚖️ CASE ${c.num}`, x + 40 * U, y + 42 * U);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = ACC; ctx.font = `800 ${30 * U}px "Inter"`; ctx.fillText(c.kicker || `⚖️ CASE ${c.num}`, x + 40 * U, y + 42 * U);
   ctx.fillStyle = INK; ctx.font = `900 ${62 * U}px "Bitter"`; ctx.fillText(c.title, x + 40 * U, y + 100 * U); ctx.restore();
 }
 function chrome(t) {

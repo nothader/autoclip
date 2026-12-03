@@ -7,3 +7,5 @@
 2026-11-29 | Short | He charged us $40 for Thanksgiving… then Grandma replied | thanksgiving / payment request / group chat | twist | https://youtu.be/E-yVsWYq30Q (stick style, trending: Thanksgiving weekend)
 2026-11-29 | Short | He cut down her 80-year-old tree… so she planted TWELVE | neighbours / tree feud / petty revenge | verdict | https://youtu.be/G7fhmtNyxi8 (stick style, third person)
 2026-12-03 | Short | The vet pulled a diamond ring out of my dog… and it wasn't mine | pets & vets / surprise proposal | twist | https://youtu.be/_xBvlVoW99g (stick style, first person)
+2026-12-03 | Long (Saga) | Her boss framed her for theft… then the raccoon camera turned on | small business / bakery, nephew framing the baker for the secret recipe | twist + karma + update | https://youtu.be/NHntGRY9qHk (stick style, landscape, 8:24, 6 chapters)
+  ↳ note: stored Zapier connection id 0215f825-… is gone; uploaded with the only YouTube connection 02e764ca-62d1-81c1-bdb7-db3163f080a4 (channel Do The Do). Video hosted at videos-thursday @9ba6e09
