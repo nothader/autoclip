@@ -6,3 +6,4 @@
   ↳ note: this run's own upload was blocked (stored Zapier connection id gone); a stick-style re-render of the same episode is hosted at videos-sunday @aa7e301 if a re-upload is ever wanted — NOT uploaded
 2026-11-29 | Short | He charged us $40 for Thanksgiving… then Grandma replied | thanksgiving / payment request / group chat | twist | https://youtu.be/E-yVsWYq30Q (stick style, trending: Thanksgiving weekend)
 2026-11-29 | Short | He cut down her 80-year-old tree… so she planted TWELVE | neighbours / tree feud / petty revenge | verdict | https://youtu.be/G7fhmtNyxi8 (stick style, third person)
+2026-12-03 | Short | The vet pulled a diamond ring out of my dog… and it wasn't mine | pets & vets / surprise proposal | twist | https://youtu.be/_xBvlVoW99g (stick style, first person)

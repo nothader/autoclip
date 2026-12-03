@@ -408,6 +408,82 @@ PROP.card = (p) => { const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.tra
   ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '700 78px "Caveat"'; (p.lines || ['Thank you!']).forEach((l, i) => ctx.fillText(l, 0, -220 + i * 100));
   ctx.restore(); if (p.cash) PROP.money({ x: x + 40 * s, y: y + 230 * s, s: 0.8 * s }); };
 
+// ── vet clinic + beagle + ring (dog swallowed the ring) ──
+BG.vet = (tod, o) => {   // exam room: mint wall, steel table, cabinet, X-ray lightbox, paw poster
+  floorWall(o.wall || '#d7ebe3', o.floor || '#b9c3c9', 1250);
+  for (let x = -380; x < 1500; x += 120) line([[x, 1250], [x - 120, 2300]], 3, 'rgba(90,100,110,0.35)');
+  rr(60, 300, 260, 340, 8, '#f9f9f7'); ell(190, 470, 60, 50, '#e9b46a', 4); for (const [px, py] of [[130, 390], [170, 365], [215, 365], [255, 390]]) ell(px, py, 20, 24, '#e9b46a', 4);
+  ctx.fillStyle = INK; ctx.font = '900 34px "Bitter"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('GOOD DOG!', 190, 590);
+  if (o.xray !== false) { rr(600, 280, 420, 330, 10, '#e8eef1'); rr(624, 304, 372, 282, 4, '#1f2d3d', 3); ctx.save(); ctx.translate(810, 445); ctx.scale(0.42, 0.42); xrayDog(o.ring !== false); ctx.restore(); }
+  rr(820, 760, 300, 490, 8, '#e8eef1'); line([[840, 1000], [1100, 1000]], 5); ell(1080, 880, 10, 10, INK, 0); ell(1080, 1120, 10, 10, INK, 0);
+  rr(820, 700, 300, 60, 6, '#cfd8dc'); rr(860, 630, 70, 70, 10, '#f4e3b5', 4); rr(960, 650, 40, 50, 8, '#9fd3c7', 4);
+  if (o.table !== false) { rr(80, 1180, 640, 60, 10, '#c9d1d6'); line([[400, 1240], [400, 1480]], 22, '#9aa3aa'); rr(260, 1470, 280, 30, 10, '#9aa3aa'); }
+};
+function xrayDog(ring = true) {   // white bone lines on dark film, ring glowing in the belly
+  const W2 = 'rgba(235,245,255,0.9)';
+  ell(-260, -120, 110, 90, null, 10, 0); ctx.strokeStyle = W2; ctx.stroke();
+  ctx.lineWidth = 12; ctx.strokeStyle = W2;
+  ctx.beginPath(); ctx.moveTo(-170, -80); ctx.quadraticCurveTo(0, -150, 260, -60); ctx.stroke();
+  for (let i = 0; i < 8; i++) { const x = -120 + i * 45; ctx.beginPath(); ctx.moveTo(x, -110 + i * 4); ctx.quadraticCurveTo(x + 20, 0, x - 10, 70); ctx.lineWidth = 8; ctx.stroke(); }
+  ctx.lineWidth = 12; for (const lx of [-120, 210]) { ctx.beginPath(); ctx.moveTo(lx, -70); ctx.lineTo(lx + 20, 120); ctx.lineTo(lx + 10, 240); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(260, -60); ctx.quadraticCurveTo(360, -120, 380, -220); ctx.lineWidth = 8; ctx.stroke();
+  if (ring) { ctx.lineWidth = 20; ctx.strokeStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(70, 10, 34, 30, 0, 0, Math.PI * 2); ctx.stroke(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(70, -42); ctx.lineTo(92, -22); ctx.lineTo(48, -22); ctx.closePath(); ctx.fill(); }
+}
+PROP.xray = (p, t) => { const { x = 540, y = 1000, s = 1 } = p; const k0 = SK; SK = 0; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-440, -340, 880, 680, 16, '#e8eef1', 7); rr(-410, -310, 820, 620, 6, '#16222f', 4);
+  ctx.save(); ctx.translate(0, 20); xrayDog(p.ring !== false); ctx.restore();
+  if (p.circle) { const k = clamp(t / 0.6); ctx.beginPath(); ctx.ellipse(70, 30, 95, 85, 0, -Math.PI / 2, -Math.PI / 2 + k * Math.PI * 2); ctx.lineWidth = 10; ctx.strokeStyle = '#e53935'; ctx.stroke(); }
+  ctx.restore(); SK = k0; };
+PROP.ringbox = (p, t) => { const { x = 540, y = 1300, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);   // open ring box held out
+  rr(-70, -40, 140, 90, 12, '#c0392b', 6); rr(-70, -120, 140, 80, 12, '#a93226', 6); rr(-50, -105, 100, 55, 8, '#f4e3e3', 3);
+  ctx.beginPath(); ctx.ellipse(0, -30, 30, 22, 0, 0, Math.PI * 2); ctx.lineWidth = 10; ctx.strokeStyle = '#e8c15a'; ctx.stroke(); poly([[-16, -55], [16, -55], [0, -80]], '#cfefff', 4);
+  const g = 0.5 + 0.5 * Math.sin(t * 6); ctx.globalAlpha = g; line([[40, -90], [70, -90]], 4); line([[55, -105], [55, -75]], 4); ctx.globalAlpha = 1; ctx.restore(); };
+PROP.dog = (p, t) => {   // beagle: white + tan + dark saddle; lying (sick) or sitting (happy)
+  const { x = 540, y = 1300, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s * (p.flip ? -1 : 1), s);
+  const tan = '#d39a55', dark = '#4a3a30', lying = p.lying;
+  const wag = p.lying ? 0 : Math.sin(t * 14) * 0.35;
+  ctx.save(); ctx.translate(lying ? 230 : 150, lying ? -70 : -120); ctx.rotate(-0.9 + wag); rr(-14, -150, 28, 150, 14, '#ffffff'); ell(0, -150, 16, 18, '#ffffff', 5); ctx.restore();
+  if (lying) { ell(0, -70, 250, 85, '#ffffff'); ctx.save(); ctx.beginPath(); ctx.ellipse(0, -70, 250, 85, 0, 0, Math.PI * 2); ctx.clip(); ell(40, -150, 190, 70, dark, 0); ctx.restore(); ctx.beginPath(); ctx.ellipse(0, -70, 250, 85, 0, 0, Math.PI * 2); ink(null);
+    for (const lx of [-200, -120]) rr(lx - 70, -30, 110, 36, 18, '#ffffff'); }
+  else { ell(40, -150, 150, 120, '#ffffff'); ctx.save(); ctx.beginPath(); ctx.ellipse(40, -150, 150, 120, 0, 0, Math.PI * 2); ctx.clip(); ell(120, -230, 140, 80, dark, 0); ctx.restore(); ctx.beginPath(); ctx.ellipse(40, -150, 150, 120, 0, 0, Math.PI * 2); ink(null);
+    for (const lx of [-50, 40]) rr(lx - 24, -110, 48, 110, 20, '#ffffff'); }
+  const hx = lying ? -260 : -90, hy = lying ? -110 : -300;
+  ctx.save(); ctx.translate(hx, hy);
+  ell(0, 0, 105, 95, tan); ell(-60, 50, 70, 50, '#ffffff', LW); ell(-118, 38, 20, 16, INK, 0);   // head, muzzle, nose
+  line([[-10, -90], [-14, 40]], 18, '#ffffff');
+  ctx.save(); ctx.rotate(lying ? 0.5 : 0.15); rr(40, -40, 70, 170, 34, shade(tan, -0.25)); ctx.restore();   // floppy ear
+  const sad = p.sad, eY = -10;
+  if (sad) { line([[-62, eY - 4], [-30, eY + 8]], 6); line([[-90, eY - 30], [-50, eY - 34]], 5); }
+  else { ell(-46, eY, 12, 14, INK, 0); ell(-42, eY - 5, 4, 4, '#ffffff', 0); }
+  if (p.happy) { ctx.beginPath(); ctx.arc(-80, 72, 22, 0.1, Math.PI - 0.1); ink('#e86a7a', 4); }
+  ctx.restore();
+  ctx.restore(); };
+PROP.ringBag = (p, t) => {   // a diamond ring in a little plastic evidence bag, held in two hands
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? -0.05);
+  rr(-260, -300, 520, 600, 18, 'rgba(235,245,250,0.55)', 6); rect(-260, -300, 520, 50, '#e53935', 0); line([[-260, -250], [260, -250]], 5);
+  ctx.fillStyle = INK; ctx.font = '700 44px "Caveat"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.label ?? 'Biscuit - stomach', 0, -190);
+  ctx.beginPath(); ctx.ellipse(0, 60, 110, 90, 0, 0, Math.PI * 2); ctx.lineWidth = 26; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 16; ctx.strokeStyle = '#e8c15a'; ctx.stroke();
+  poly([[-55, -40], [55, -40], [80, -80], [0, -140], [-80, -80]], '#cfefff', 6); line([[-80, -80], [80, -80]], 4); line([[0, -140], [-25, -80], [0, -40]], 3); line([[0, -140], [25, -80]], 3);
+  const g = 0.5 + 0.5 * Math.sin(t * 5); ctx.globalAlpha = g; for (const [sx2, sy2] of [[95, -150], [-110, -120]]) { line([[sx2 - 22, sy2], [sx2 + 22, sy2]], 5, '#ffffff'); line([[sx2, sy2 - 22], [sx2, sy2 + 22]], 5, '#ffffff'); line([[sx2 - 22, sy2], [sx2 + 22, sy2]], 2); line([[sx2, sy2 - 22], [sx2, sy2 + 22]], 2); } ctx.globalAlpha = 1;
+  if (p.text) { ctx.font = 'italic 700 40px "Bitter"'; ctx.fillStyle = '#2b3fa0'; ctx.fillText(p.text, 0, 220); }
+  ctx.restore();
+  if (p.hand !== false) { ell(x + 280 * s, y + 230 * s, 80 * s, 120 * s, '#ffffff', LW, 0.5); ell(x - 280 * s, y + 230 * s, 80 * s, 120 * s, '#ffffff', LW, -0.5); } };
+PROP.toybox = (p) => {   // dog toy basket with a little ring box hidden under the toys
+  const { x = 540, y = 1300, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  if (p.ringbox) { rr(-40, -260, 120, 100, 14, '#c0392b', 6); rr(-40, -300, 120, 50, 14, '#a93226', 6); ell(20, -300, 22, 10, '#e8c15a', 3); }
+  ell(-140, -200, 70, 30, '#f2b134', 5, -0.3); rr(60, -240, 140, 46, 22, '#ffffff'); ell(60, -217, 30, 30, '#ffffff'); ell(200, -217, 30, 30, '#ffffff');   // ball, bone
+  poly([[-280, -190], [280, -190], [230, 120], [-230, 120]], '#c9a46a'); for (let i = 0; i < 4; i++) line([[-270 + i * 10, -120 + i * 60], [270 - i * 10, -120 + i * 60]], 4, '#8b6a4a');
+  ctx.fillStyle = INK; ctx.font = '900 50px "Bitter"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.name || 'BISCUIT', 0, 40);
+  ctx.restore(); };
+PROP.cake = (p) => { const { x = 540, y = 1300, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ell(0, 20, 260, 50, '#ffffff'); rr(-200, -200, 400, 210, 20, '#f6c1d0'); ell(0, -200, 200, 40, '#fff3f6');
+  ctx.beginPath(); ctx.moveTo(120, -240); ctx.lineTo(60, -150); ctx.lineTo(140, -60); ctx.lineTo(80, 10); ctx.lineTo(210, 10); ctx.lineTo(210, -240); ctx.closePath(); ctx.fillStyle = PAPER; ctx.fill();
+  for (const cx of [-120, -40, 40]) { rr(cx - 8, -290, 16, 80, 4, '#9fd3c7', 3); ell(cx, -305, 10, 16, '#ffb84d', 0); }
+  ctx.restore(); };
+PROP.sock = (p) => { const { x = 540, y = 1300, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? 0.3);
+  ctx.beginPath(); ctx.moveTo(-40, -160); ctx.lineTo(40, -160); ctx.lineTo(40, 10); ctx.quadraticCurveTo(140, 10, 140, 60); ctx.quadraticCurveTo(140, 100, 40, 100); ctx.lineTo(-40, 100); ctx.closePath(); ink('#e86a5a');
+  for (let i = 0; i < 3; i++) line([[-40, -130 + i * 30], [40, -130 + i * 30]], 4, '#ffffff'); ctx.restore(); };
+
 const SKIN = ['#f2c6a0', '#e0ac7e', '#c68a5c', '#8d5a3b', '#5c3a26', '#ffd9bf'];
 function drawStick(c, t) {
   const s = c.s ?? 1, f = c.flip ? -1 : 1, R = rng(c.seed || 3), ph = R() * 10;
@@ -415,13 +491,14 @@ function drawStick(c, t) {
   const blink = ((t + ph) % 3.6) < 0.12 && !['shock', 'scared'].includes(c.expr);
   const talking = (c.talk || []).some(([a, d]) => t >= a && t <= a + d);
   const LWS = 12;
-  ctx.save(); ctx.translate(c.x, c.y); ctx.scale(s * f, s);
+  ctx.save(); ctx.translate(c.x, c.y + (c.legs === 'kneel' ? 170 * s : 0)); ctx.scale(s * f, s);
   const hx = Math.sin(t * 0.9 + ph) * 4 + (c.tilt || 0) * 10, hy = -610 + breathe;
   const neck = [hx * 0.5, -480 + breathe], hip = [0, -30], sh = [hx * 0.3, -400 + breathe];
   // legs
   const stance = c.legs === 'sit' ? [[90, -10], [170, 20], [170, 320]] : null;
   for (const sx of [-1, 1]) {
-    if (stance) line([hip, [sx * 30 + stance[0][0], stance[0][1]], [sx * 30 + stance[1][0], stance[1][1]], [sx * 30 + stance[2][0], stance[2][1]]], LWS);
+    if (c.legs === 'kneel') { if (sx > 0) { line([hip, [120, 30], [125, 210]], LWS); line([[125, 210], [170, 212]], LWS); } else { line([hip, [-30, 205], [-210, 210]], LWS); } }
+    else if (stance) line([hip, [sx * 30 + stance[0][0], stance[0][1]], [sx * 30 + stance[1][0], stance[1][1]], [sx * 30 + stance[2][0], stance[2][1]]], LWS);
     else { line([hip, [sx * 55, 170], [sx * 75, 380]], LWS); line([[sx * 75, 380], [sx * 75 + sx * 45, 385]], LWS); }
   }
   if (c.outfit === 'gown') { ctx.beginPath(); ctx.moveTo(-60, -400 + breathe); ctx.quadraticCurveTo(0, -420, 60, -400 + breathe); ctx.lineTo(230, 330); ctx.quadraticCurveTo(0, 360, -230, 330); ctx.closePath(); ink('#ffffff', 8);
