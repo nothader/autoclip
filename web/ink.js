@@ -974,3 +974,47 @@ window.renderFrame = function (t) {
 };
 await document.fonts.load(`800 40px "Bitter"`); if (STICK) await document.fonts.load(`700 40px "Caveat"`); await document.fonts.load(`900 40px "Bitter"`);
 window.READY = true;
+
+// ── diner / health-inspector story: steak, inspection clipboard, steakhouse kitchen ──
+PROP.steak = (p) => {   // steak on a plate; floor:true = plate flipped, steak splatted on the floor
+  const { x = 540, y = 1300, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? 0);
+  if (p.floor) { blob(0, 30, 230, 9, 91, 0.3); ctx.fillStyle = 'rgba(120,60,30,0.35)'; ctx.fill(); ell(-260, -10, 150, 40, '#ffffff', 6, 0.5); }
+  else { ell(0, 40, 300, 84, '#ffffff', 6); ell(0, 34, 236, 58, '#f3f0ea', 3); }
+  ctx.beginPath(); ctx.ellipse(0, 10, 170, 74, -0.12, 0, Math.PI * 2); ink('#8a4a2a', 7);
+  for (let i = 0; i < 4; i++) line([[-110 + i * 60, -30], [-60 + i * 60, 50]], 6, '#4e2a16');
+  ell(-60, 0, 34, 16, '#f2d7b5', 3, -0.2);
+  if (!p.floor) { for (const [gx, gy] of [[200, 50], [230, 20], [180, 80]]) ell(gx, gy, 26, 18, '#6aa368', 3); ell(-210, 60, 50, 30, '#f2d27a', 4); }
+  ctx.restore(); };
+PROP.clipboard = (p, t) => {   // inspection report on a clipboard; marks: list of 'x'|'v'; grade letter in a red circle
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? -0.05);
+  rr(-300, -420, 600, 840, 24, '#a9764a', 7); rr(-260, -370, 520, 760, 6, '#fffdf6', 4); rr(-90, -450, 180, 70, 14, '#b8bec6', 5);
+  ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '900 46px "Bitter"'; ctx.fillText(p.title || 'HEALTH INSPECTION', 0, -300);
+  const rows = p.rows || ['Fridge temp', 'Floors', 'Hand sink', 'Food storage'], marks = p.marks || rows.map(() => 'x');
+  rows.forEach((r, i) => { const yy = -190 + i * 100; rect(-220, yy - 28, 56, 56, '#ffffff', 4); ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.font = '700 40px "Bitter"'; ctx.fillText(r, -140, yy);
+    if (marks[i] === 'x') { line([[-212, yy - 22], [-172, yy + 22]], 8, '#d62f2f'); line([[-172, yy - 22], [-212, yy + 22]], 8, '#d62f2f'); }
+    else if (marks[i] === 'v') line([[-214, yy], [-196, yy + 18], [-166, yy - 22]], 8, '#3a8a4a'); });
+  if (p.grade) { const k = 1 + 0.05 * Math.sin(t * 5); ctx.save(); ctx.translate(140, 270); ctx.scale(k, k); ctx.rotate(-0.15); ell(0, 0, 110, 110, null, 10, 0); ctx.strokeStyle = '#d62f2f'; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(0, 0, 100, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#d62f2f'; ctx.textAlign = 'center'; ctx.font = '900 120px "Bitter"'; ctx.fillText(p.grade, 0, 8); ctx.restore(); }
+  ctx.restore();
+  if (p.hand !== false) { ell(x + 310 * s, y + 220 * s, 80 * s, 120 * s, p.skin || '#ffffff', LW, 0.5); ell(x - 310 * s, y + 220 * s, 80 * s, 120 * s, p.skin || '#ffffff', LW, -0.5); } };
+PROP.closed = (p) => {   // red "CLOSED BY ORDER OF THE HEALTH DEPT" notice taped on glass
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? 0.03);
+  rr(-320, -230, 640, 460, 10, '#d62f2f', 7); rr(-290, -200, 580, 400, 6, null, 3);
+  ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '900 120px "Bitter"'; ctx.fillText('CLOSED', 0, -50);
+  ctx.font = '700 38px "Bitter"'; ctx.fillText('BY ORDER OF THE', 0, 60); ctx.fillText('HEALTH DEPARTMENT', 0, 110);
+  for (const [tx, ty] of [[-300, -220], [300, -220]]) rect(tx - 50, ty - 18, 100, 36, 'rgba(220,220,210,0.85)', 0);
+  ctx.restore(); };
+BG.steakkitchen = (tod, o) => {   // restaurant back kitchen: steel walls, hanging pans, range hood, walk-in fridge door with a thermometer
+  ctx.fillStyle = o.wall || '#d9dde0'; ctx.fillRect(-200, -200, 1500, 1500);
+  for (let yy = -200; yy < 1300; yy += 80) line([[-200, yy], [1300, yy]], 2, 'rgba(90,100,110,0.35)');
+  for (let xx = -200; xx < 1300; xx += 80) line([[xx, -200], [xx, 1300]], 2, 'rgba(90,100,110,0.35)');
+  rr(-120, 250, 560, 220, 10, '#b8bec6', 6); poly([[-120, 470], [440, 470], [480, 560], [-160, 560]], '#a3aab2', 6);
+  line([[-60, 640], [500, 640]], 8, '#7d848c'); [0, 120, 240, 360].forEach((px, i) => { line([[px, 640], [px, 700]], 4); ell(px, 760, 50 + i * 6, 50 + i * 6, '#8d949c', 6); line([[px, 810], [px, 900]], 12, '#4e342e'); });
+  rr(700, 220, 420, 1080, 16, '#c3c9cf', 7); rr(1040, 600, 40, 200, 12, '#7d848c', 4);
+  rr(780, 300, 200, 120, 10, '#ffffff', 5); ctx.fillStyle = o.temp ? '#d62f2f' : INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '900 64px "Bitter"'; ctx.fillText(o.temp || '38°F', 880, 362);
+  ctx.font = '800 40px "Bitter"'; ctx.fillStyle = INK; ctx.fillText('WALK-IN', 910, 500);
+  rect(-200, 1100, 1500, 220, '#b8bec6', 6); rect(-200, 1080, 1500, 30, '#9aa1a9', 4);
+  rect(-200, 1300, 1500, 1000, o.floor || '#8f8a80');
+  for (let xx = -200; xx < 1300; xx += 120) line([[xx, 1300], [xx, 2300]], 3, 'rgba(60,50,40,0.3)');
+  if (o.dirty) { const R = rng(93); for (let i = 0; i < 9; i++) { blob(-100 + R() * 1300, 1380 + R() * 700, 30 + R() * 50, 7, 94 + i, 0.4); ctx.fillStyle = 'rgba(90,70,40,0.45)'; ctx.fill(); } }
+};
