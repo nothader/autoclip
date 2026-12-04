@@ -9,3 +9,4 @@
 2026-12-03 | Short | The vet pulled a diamond ring out of my dog… and it wasn't mine | pets & vets / surprise proposal | twist | https://youtu.be/_xBvlVoW99g (stick style, first person)
 2026-12-03 | Long (Saga) | Her boss framed her for theft… then the raccoon camera turned on | small business / bakery, nephew framing the baker for the secret recipe | twist + karma + update | https://youtu.be/NHntGRY9qHk (stick style, landscape, 8:24, 6 chapters)
   ↳ note: stored Zapier connection id 0215f825-… is gone; uploaded with the only YouTube connection 02e764ca-62d1-81c1-bdb7-db3163f080a4 (channel Do The Do). Video hosted at videos-thursday @9ba6e09
+2026-12-04 | Short | His teacher read his diary to the class… then went silent | school & teachers / kid's diary, hidden homelessness | verdict | https://youtu.be/brls84rUiLQ (stick style, third person, 46s)

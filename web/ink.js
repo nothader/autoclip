@@ -769,6 +769,41 @@ function hairFront(style, hx, hy, col, seed) {
   ctx.restore();
 }
 
+// ── classroom story: classroom set + kid's diary ──
+BG.classroom = (tod, o) => {   // 4th-grade room: chalkboard, alphabet strip, clock, window, rows of little desks
+  floorWall(o.wall || '#efe3c8', o.floor || '#c9a77a', 1250);
+  rr(60, 330, 760, 470, 10, '#7a5a3a', 8); rr(84, 354, 712, 422, 4, '#2f4a3c', 4);
+  ctx.save(); ctx.fillStyle = 'rgba(240,240,230,0.9)'; ctx.font = '700 64px "Caveat"'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  (o.board || ['Fractions!', '1/2 + 1/4 = ?', '3/4 - 1/2 = ?']).forEach((l, i) => ctx.fillText(l, 130, 430 + i * 100)); ctx.restore();
+  rect(84, 776, 712, 18, '#9a7a56', 3); rr(560, 760, 60, 18, 4, '#ffffff', 2);
+  const AB = 'ABCDEFGHIJ'; for (let i = 0; i < 10; i++) { rr(-200 + i * 150, 180, 120, 100, 6, ['#f6d365', '#9fd3c7', '#f4a7a7', '#b5c7f0'][i % 4], 4);
+    ctx.fillStyle = INK; ctx.font = '900 64px "Bitter"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(AB[i] + AB[i].toLowerCase(), -140 + i * 150, 232); }
+  ell(980, 420, 70, 70, '#ffffff', 6); line([[980, 420], [980, 372]], 6); line([[980, 420], [1014, 436]], 6);
+  windowFrame(900, 600, 260, 360, tod, 61);
+  if (o.desks !== false) for (const [dx, dy, ds] of [[120, 1330, 0.8], [520, 1330, 0.8], [920, 1330, 0.8], [-80, 1520, 1], [440, 1520, 1], [960, 1520, 1]]) {
+    ctx.save(); ctx.translate(dx, dy); ctx.scale(ds, ds); rr(-150, -20, 300, 40, 6, '#d8b98a', 5); line([[-120, 20], [-120, 170]], 8); line([[120, 20], [120, 170]], 8); ctx.restore(); }
+};
+PROP.diary = (p, t) => {   // small blue kid's notebook; open:true shows a page of pencil handwriting (lines[])
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? -0.05);
+  if (!p.open) {
+    rr(-230, -300, 460, 600, 18, p.col || '#4a78c2', 7); rect(-230, -300, 50, 600, shade(p.col || '#4a78c2', -0.25), 5);
+    rr(-110, -170, 280, 120, 10, '#fdfbf2', 4); ctx.fillStyle = INK; ctx.font = '700 58px "Caveat"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.label || 'LEO', 30, -110);
+    for (let k = 0; k < 3; k++) ell(-60 + k * 70, 130, 22, 22, ['#ffd43b', '#e86a5a', '#9fd3c7'][k], 4);   // stickers
+  } else {
+    rr(-470, -320, 940, 640, 18, p.col || '#4a78c2', 7);
+    rr(-450, -300, 440, 600, 6, '#fdfbf2', 4); rr(10, -300, 440, 600, 6, '#fdfbf2', 4); line([[0, -300], [0, 300]], 6);
+    for (let r = 0; r < 9; r++) { line([[-430, -220 + r * 60], [-30, -220 + r * 60]], 2, 'rgba(90,130,200,0.5)'); line([[30, -220 + r * 60], [430, -220 + r * 60]], 2, 'rgba(90,130,200,0.5)'); }
+    line([[-380, -300], [-380, 300]], 2, 'rgba(220,80,80,0.5)'); line([[80, -300], [80, 300]], 2, 'rgba(220,80,80,0.5)');
+    const k = p.write ? clamp(t / 1.2) : 1;
+    ctx.fillStyle = '#3a3a48'; ctx.font = '700 50px "Caveat"'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    const L = p.lines || ['Mom says we', "can't tell anyone", 'we sleep', 'in the car.'];
+    const n = Math.ceil(L.length * k); L.slice(0, n).forEach((l, i) => ctx.fillText(l, i < 4 ? -370 : 90, -232 + (i % 4) * 120 + 60));
+    if (p.doodle !== false) { ctx.save(); ctx.translate(250, 160); ctx.scale(0.28, 0.28); PROP.car({ x: 0, y: 0, s: 1, col: '#b0b0b8' }); ctx.restore(); }
+  }
+  ctx.restore();
+  if (p.hand) { ell(x - 420 * s, y + 220 * s, 70 * s, 110 * s, '#ffffff', LW, -0.5); ell(x + 420 * s, y + 220 * s, 70 * s, 110 * s, '#ffffff', LW, 0.5); }
+};
+
 // ───────── shot rendering ─────────
 const grain = document.createElement('canvas'); grain.width = grain.height = 512;
 { const g = grain.getContext('2d'); const id = g.createImageData(512, 512); const R = rng(99); for (let i = 0; i < id.data.length; i += 4) { const v = 128 + (R() - 0.5) * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } g.putImageData(id, 0, 0); }
