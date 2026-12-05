@@ -374,7 +374,7 @@ PROP.stump = (p) => { const { x = 540, y = 1300, s = 1 } = p; ctx.save(); ctx.tr
 PROP.note = (p, t) => { const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? 0.04);
   rr(-330, -380, 660, 760, 6, '#fff7c2', 6); rect(-60, -400, 120, 40, 'rgba(220,220,210,0.85)', 0);
   ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  (p.lines || ['Your leaves', 'clog my pool.']).forEach((l, i) => { const big = l.startsWith('$'); ctx.font = big ? '900 110px "Caveat"' : '700 70px "Caveat"'; ctx.fillStyle = big ? '#d62f2f' : INK; ctx.fillText(l, 0, -260 + i * 120 + (big ? 20 : 0)); });
+  (p.lines || ['Your leaves', 'clog my pool.']).forEach((l, i) => { const big = l.startsWith('$') || l.startsWith('!'); ctx.font = big ? '900 110px "Caveat"' : '700 70px "Caveat"'; ctx.fillStyle = big ? '#d62f2f' : INK; ctx.fillText(l.startsWith('!') ? l.slice(1) : l, 0, -260 + i * 120 + (big ? 20 : 0)); });
   ctx.restore();
   if (p.hand !== false) { ell(x + 340 * s, y + 260 * s, 80 * s, 120 * s, '#ffffff', LW, 0.5); ell(x - 340 * s, y + 260 * s, 80 * s, 120 * s, '#ffffff', LW, -0.5); } };
 PROP.truck = (p) => { const { x = 540, y = 1300, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s * (p.flip ? -1 : 1), s);
@@ -1018,3 +1018,55 @@ BG.steakkitchen = (tod, o) => {   // restaurant back kitchen: steel walls, hangi
   for (let xx = -200; xx < 1300; xx += 120) line([[xx, 1300], [xx, 2300]], 3, 'rgba(60,50,40,0.3)');
   if (o.dirty) { const R = rng(93); for (let i = 0; i < 9; i++) { blob(-100 + R() * 1300, 1380 + R() * 700, 30 + R() * 50, 7, 94 + i, 0.4); ctx.fillStyle = 'rgba(90,70,40,0.45)'; ctx.fill(); } }
 };
+BG.hallway = (tod, o) => {   // apartment corridor: numbered doors, ceiling lights, runner carpet; o.door = 'open' (middle door ajar), o.note = taped note on middle door
+  ctx.fillStyle = o.wall || '#e4d9c3'; ctx.fillRect(-300, -300, 1700, 1600);
+  for (let xx = -300; xx < 1400; xx += 70) line([[xx, 820], [xx, 1300]], 2, 'rgba(90,70,50,0.25)'); line([[-300, 820], [1400, 820]], 6);
+  for (const lx of [100, 540, 980]) { ell(lx, 90, 90, 24, '#fff4c8', 5); }
+  const nums = o.nums || ['2A', '3C', '2B'];
+  [[-140, nums[0]], [380, nums[1]], [900, nums[2]]].forEach(([dx, n], i) => {
+    rect(dx - 20, 380, 360, 940, '#f4ede0', 6);
+    if (i === 1 && o.door === 'open') { rect(dx, 400, 320, 900, '#3a2e28', 4); poly([[dx, 400], [dx + 120, 360], [dx + 120, 1340], [dx, 1300]], '#8b5a3c', 6); }
+    else { rect(dx, 400, 320, 900, '#8b5a3c', 6); rr(dx + 40, 450, 240, 330, 6, null, 4); rr(dx + 40, 830, 240, 400, 6, null, 4); ell(dx + 270, 860, 18, 18, '#e0c060', 4);
+      rr(dx + 120, 500, 80, 50, 6, '#e0c060', 3); ctx.fillStyle = INK; ctx.font = '900 34px "Bitter"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(n, dx + 160, 527); }
+    if (i === 1 && o.note) { ctx.save(); ctx.translate(dx + 160, 660); ctx.rotate(0.05); rr(-90, -70, 180, 150, 4, '#fff7c2', 4); for (let k = 0; k < 4; k++) line([[-60, -35 + k * 30], [60, -35 + k * 30]], 4); rect(-30, -84, 60, 22, 'rgba(220,220,210,0.9)', 0); ctx.restore(); }
+  });
+  rect(-300, 1300, 1700, 1000, o.floor || '#9a8c7a'); poly([[300, 1300], [780, 1300], [1100, 2300], [-20, 2300]], '#a8463d', 5);
+  for (let yy = 1380; yy < 2300; yy += 160) line([[300 - (yy - 1300) * 0.32 + 30, yy], [780 + (yy - 1300) * 0.32 - 30, yy]], 4, '#d9b25a');
+};
+BG.bathroom = (tod, o) => {   // tiled bathroom with a shower curtain on a rail and a little steam
+  ctx.fillStyle = o.wall || '#d6eaf0'; ctx.fillRect(-300, -300, 1700, 2600);
+  for (let yy = -200; yy < 1400; yy += 110) line([[-300, yy], [1400, yy]], 3, 'rgba(70,110,130,0.35)');
+  for (let xx = -300; xx < 1400; xx += 110) line([[xx, -200], [xx, 1400]], 3, 'rgba(70,110,130,0.35)');
+  rect(-300, 1400, 1700, 1000, '#c9d4d8', 5); line([[-200, 180], [1300, 180]], 14, '#9aa4aa');
+  const curtain = o.curtain || '#9fc7e0';
+  for (let i = 0; i < 9; i++) { const x0 = -200 + i * 110; ell(x0 + 50, 180, 16, 16, null, 5); }
+  ctx.beginPath(); ctx.moveTo(-200, 190); for (let i = 0; i <= 8; i++) ctx.quadraticCurveTo(-200 + i * 120 + 60, 230, -200 + (i + 1) * 120, 190);
+  ctx.lineTo(760, 1700); for (let i = 8; i >= 0; i--) ctx.quadraticCurveTo(-200 + i * 120 + 60, 1740, -200 + i * 120, 1700); ctx.closePath(); ink(curtain, 6);
+  for (let i = 1; i < 8; i++) line([[-200 + i * 120, 230], [-200 + i * 120, 1690]], 3, shade(curtain, -0.2));
+  if (!o.nosteam) for (let i = 0; i < 4; i++) { blob(820 + i * 90, 300 + i * 60, 60, 8, 120 + i, 0.3); ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fill(); }
+  rr(860, 1100, 300, 300, 20, '#ffffff', 6); rr(880, 1000, 260, 120, 30, '#ffffff', 5);   // sink
+};
+PROP.keys = (p, t) => {   // key ring: n keys; shiny:true = one bright brand-new brass key
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate((p.rot ?? 0.1) + Math.sin(t * 2) * 0.03);
+  const n = p.n ?? 1; if (n > 1) ell(0, -220, 90, 90, null, 12);
+  for (let i = 0; i < n; i++) { const a = n > 1 ? (i - (n - 1) / 2) * 0.35 : 0; ctx.save(); if (n > 1) { ctx.translate(0, -220); ctx.rotate(a); ctx.translate(0, 220); }
+    const col = p.shiny || n === 1 ? '#f2c94c' : ['#c9c9c9', '#d9b25a', '#b0b8c0', '#c99a5a', '#a6a6a6', '#e0c060'][i % 6];
+    ell(0, -120, 80, 80, col, 7); ell(0, -140, 26, 26, '#fdfdfc', 5); rr(-26, -50, 52, 340, 8, col, 7);
+    for (const [ty, w] of [[200, 60], [250, 40], [150, 46]]) rect(20, ty, w, 26, col, 5); ctx.restore(); }
+  if (p.shiny) for (let k = 0; k < 3; k++) { const ph = (t * 2 + k) % 3; ctx.save(); ctx.globalAlpha = Math.max(0, 1 - ph); line([[-110 + k * 120, -260 - k * 20], [-110 + k * 120, -200 - k * 20]], 6, '#e0a83a'); line([[-140 + k * 120, -230 - k * 20], [-80 + k * 120, -230 - k * 20]], 6, '#e0a83a'); ctx.restore(); }
+  ctx.restore(); };
+PROP.smokealarm = (p, t) => {   // ceiling smoke alarm with a steady green "OK" light
+  const { x = 540, y = 900, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rect(-500, -500, 1000, 260, '#f4ede0', 0); line([[-500, -240], [500, -240]], 6);
+  ell(0, -120, 300, 110, '#f7f7f4', 8); ell(0, -150, 300, 80, '#ffffff', 6);
+  for (let i = -4; i <= 4; i++) line([[i * 45, -180], [i * 45, -120]], 6, '#c8c8c0');
+  const on = Math.sin(t * 4) > -0.3; ell(200, -60, 22, 22, on ? '#3ec46d' : '#2a6a3e', 4);
+  ctx.fillStyle = '#3a8a4a'; ctx.font = '900 54px "Bitter"'; ctx.textAlign = 'center'; ctx.fillText(p.label || 'TEST: OK', 0, 110); ctx.restore(); };
+PROP.calendar = (p) => {   // wall calendar page; marks = day numbers circled in red
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? -0.03);
+  rr(-360, -440, 720, 880, 10, '#fffdf6', 7); rect(-360, -440, 720, 150, '#d65a4a', 7); ell(-200, -460, 22, 22, '#ffffff', 5); ell(200, -460, 22, 22, '#ffffff', 5);
+  ctx.fillStyle = '#ffffff'; ctx.font = '900 72px "Bitter"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.month || 'MARCH', 0, -362);
+  const marks = p.marks || [4, 11, 19]; ctx.font = '700 40px "Bitter"';
+  for (let d = 1; d <= 31; d++) { const c = (d - 1) % 7, r = Math.floor((d - 1) / 7); const cx = -300 + c * 100, cy = -230 + r * 120; ctx.fillStyle = INK; ctx.fillText(String(d), cx, cy);
+    if (marks.includes(d)) { ctx.strokeStyle = '#d62f2f'; ctx.lineWidth = 9; ctx.beginPath(); ctx.ellipse(cx, cy, 48, 42, 0.2, 0, Math.PI * 2); ctx.stroke(); } }
+  ctx.restore(); };
