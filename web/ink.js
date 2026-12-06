@@ -1070,3 +1070,27 @@ PROP.calendar = (p) => {   // wall calendar page; marks = day numbers circled in
   for (let d = 1; d <= 31; d++) { const c = (d - 1) % 7, r = Math.floor((d - 1) / 7); const cx = -300 + c * 100, cy = -230 + r * 120; ctx.fillStyle = INK; ctx.fillText(String(d), cx, cy);
     if (marks.includes(d)) { ctx.strokeStyle = '#d62f2f'; ctx.lineWidth = 9; ctx.beginPath(); ctx.ellipse(cx, cy, 48, 42, 0.2, 0, Math.PI * 2); ctx.stroke(); } }
   ctx.restore(); };
+// ── court session 2026-12-06: road-trip gas station + babysitter fridge note ──
+BG.gasstation = (tod, o) => {   // roadside gas station: canopy on posts, two pumps, little shop with a lit sign, empty highway behind
+  sky(tod, -400, -300, 1900, 1600, 77);
+  rect(-400, 1000, 1900, 260, '#9fbf8a'); for (let i = 0; i < 5; i++) { blob(-300 + i * 380, 1010, 110, 8, 160 + i); ink('#6f9a5e'); }
+  rect(-400, 1240, 1900, 1100, '#8a8a90'); rect(-400, 1240, 1900, 30, '#bdb6aa');
+  const shop = o.shop || '#e8d9b8'; rect(640, 640, 640, 620, shop); rect(640, 600, 640, 70, '#c0392b', 6);
+  ctx.fillStyle = '#ffffff'; ctx.font = '900 54px "Bitter"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(o.name || 'FUEL & SNACKS', 960, 637);
+  rect(700, 760, 260, 220, tod.amb < -0.2 ? '#ffe08a' : '#cfe8ff'); line([[830, 760], [830, 980]], 5); rect(1020, 820, 170, 440, '#6d4c41');
+  rect(-360, 420, 960, 90, '#f4ede0', 7); rect(-360, 490, 960, 26, '#c0392b', 4);
+  for (const px of [-260, 460]) rect(px, 516, 50, 760, '#d9d4c8', 6);
+  for (const [px, n] of [[-120, '1'], [240, '2']]) { rr(px, 820, 170, 430, 16, '#f4ede0', 7); rr(px + 25, 860, 120, 90, 6, '#2f3a40', 4);
+    ctx.fillStyle = '#7fe07f'; ctx.font = '900 40px "Bitter"'; ctx.textAlign = 'center'; ctx.fillText(o.price || '3.89', px + 85, 906);
+    rr(px + 55, 990, 60, 60, 30, '#c0392b', 5); ctx.fillStyle = '#ffffff'; ctx.font = '900 36px "Bitter"'; ctx.fillText(n, px + 85, 1022);
+    ctx.beginPath(); ctx.moveTo(px + 170, 960); ctx.quadraticCurveTo(px + 240, 1080, px + 190, 1180); ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.stroke(); }
+  rect(-400, 1250, 1900, 18, '#f2d34a', 0);
+};
+PROP.fridgeNote = (p) => {   // sticky note under a fruit magnet on a white fridge door; lines[] in handwriting, '!' prefix = red
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-460, -560, 920, 1120, 30, '#f7f7f4', 8); rr(330, -300, 50, 300, 20, '#c8c8c0', 5);
+  ctx.save(); ctx.rotate(p.rot ?? -0.04); rr(-300, -330, 600, 600, 6, p.col || '#fff3a6', 6);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  (p.lines || ['Back in', 'ONE hour!', '- Kim']).forEach((l, i) => { const red = l.startsWith('!'); ctx.fillStyle = red ? '#d62f2f' : '#3a3a48'; ctx.font = `700 ${red ? 92 : 80}px "Caveat"`; ctx.fillText(red ? l.slice(1) : l, 0, -200 + i * 120); });
+  ell(0, -330, 56, 56, p.magnet || '#e86a5a', 6); line([[0, -386], [14, -420]], 6, '#4e8a4a');
+  ctx.restore(); ctx.restore(); };
