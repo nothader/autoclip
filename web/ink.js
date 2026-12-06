@@ -611,7 +611,9 @@ function drawStick(c, t) {
     ell(hd[0], hd[1], 20, 20, '#ffffff', 7);
     if (P0.held === 'phone' && side === 'r') { ctx.save(); ctx.translate(hd[0] - 6, hd[1] - 70); ctx.rotate(0.12); rr(-46, -86, 92, 164, 14, '#ffffff', 7); rr(-36, -74, 72, 136, 6, '#e53935', 0); ctx.restore(); }
   }
-  head(Object.assign({}, c, { stick: true }), hx, hy, '#ffffff', INK, blink, talking, t);
+  if (c.scarf) { poly([[14, -440 + breathe], [66, -440 + breathe], [78, -265 + breathe], [26, -258 + breathe]], c.scarf, 6); for (let i = 0; i < 4; i++) line([[32 + i * 13, -260 + breathe], [33 + i * 14, -236 + breathe]], 5, c.scarf); }
+  head(Object.assign({}, c, { stick: true }), hx, hy, '#ffffff', c.stickHair || INK, blink, talking, t);
+  if (c.scarf) rr(hx * 0.5 - 92, -486 + breathe, 184, 58, 28, c.scarf, 6);
   ctx.restore();
 }
 function drawChar(c, t) {
@@ -850,6 +852,56 @@ function drawShot(sh, lt, t) {
   const ox = R() * 512, oy = R() * 512; for (let x = -ox; x < W; x += 512) for (let y = -oy; y < H; y += 512) ctx.drawImage(grain, x, y); ctx.restore();
   const vg = PORTRAIT ? ctx.createRadialGradient(W / 2, H * 0.45, W * 0.35, W / 2, H / 2, H * 0.75) : ctx.createRadialGradient(W / 2, H * 0.48, H * 0.55, W / 2, H / 2, W * 0.62); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, PORTRAIT ? 'rgba(10,5,20,0.55)' : 'rgba(10,5,20,0.38)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
 }
+
+BG.porch = (tod, o) => {   // seen from inside: open front door, snowy night outside, wreath on the door
+  floorWall(o.wall || '#d9c4a0', o.floor || '#8a6246', 1500);
+  rect(220, 330, 640, 1190, '#f4ede0'); rect(260, 370, 560, 1150, '#9fb4d8');
+  ell(700, 520, 50, 50, '#fff3b0', 3);
+  poly([[260, 1180], [380, 1120], [540, 1160], [700, 1110], [820, 1170], [820, 1520], [260, 1520]], '#ffffff', 4);
+  for (const [x, h] of [[330, 260], [440, 180], [780, 300]]) poly([[x - 60, 1150], [x, 1150 - h], [x + 60, 1150]], '#6f9a7a', 4);
+  poly([[860, 330], [1120, 260], [1120, 1640], [860, 1520]], '#a9443a'); ell(890, 980, 12, 16, '#ffd54f', 4);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; ell(990 + Math.cos(a) * 62, 640 + Math.sin(a) * 84, 24, 24, '#4e8a4a', 3); }
+  rr(330, 1530, 420, 70, 10, '#b98a5a');
+};
+BG.hearth = (tod, o) => {   // brick fireplace at Christmas: mantel, stockings, tree
+  floorWall(o.wall || '#e6d2b0', o.floor || '#8a6246', 1350);
+  rect(180, 640, 660, 720, '#c9775f');
+  for (let r = 0; r < 12; r++) for (let c = 0; c < 6; c++) rect(180 + c * 110 - (r % 2 ? 0 : 0), 640 + r * 60, 110, 60, r % 2 ^ c % 2 ? '#c9775f' : '#b8654e', 3);
+  ctx.beginPath(); ctx.moveTo(340, 1360); ctx.lineTo(340, 1060); ctx.quadraticCurveTo(510, 940, 680, 1060); ctx.lineTo(680, 1360); ctx.closePath(); ink('#3a2a26');
+  for (const [x, h] of [[440, 150], [510, 220], [580, 140]]) { ctx.beginPath(); ctx.moveTo(x - 45, 1330); ctx.quadraticCurveTo(x - 40, 1330 - h * 0.6, x, 1330 - h); ctx.quadraticCurveTo(x + 45, 1330 - h * 0.5, x + 45, 1330); ctx.closePath(); ink('#ff9a3d', 4); }
+  rr(140, 590, 740, 56, 8, '#8b5a3c');
+  for (const x of [250, 760]) { ctx.beginPath(); ctx.moveTo(x - 34, 650); ctx.lineTo(x + 34, 650); ctx.lineTo(x + 34, 770); ctx.quadraticCurveTo(x + 90, 800, x + 70, 835); ctx.lineTo(x - 10, 835); ctx.quadraticCurveTo(x - 34, 830, x - 34, 790); ctx.closePath(); ink('#d62f2f', 4); rr(x - 42, 640, 84, 34, 8, '#fff', 4); }
+  for (let i = 0; i < 4; i++) poly([[1020, 560 + i * 170], [1020 - 110 - i * 40, 820 + i * 170], [1020 + 110 + i * 40, 820 + i * 170]], '#5c9a62', 4);
+  for (let i = 0; i < 9; i++) ell(960 + (i * 67) % 150, 790 + i * 62, 17, 17, ['#d62f2f', '#ffd54f', '#64b5f6'][i % 3], 3);
+};
+PROP.snow = (p, t) => {   // drifting snowflakes; clip [x,y,w,h]
+  const [x, y, w, h] = p.clip || [-100, 0, 1280, 2000], R = rng(p.seed || 9); ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  for (let i = 0; i < (p.n || 60); i++) { const sx = x + R() * w, sy = R() * h, v = 90 + R() * 90, r = 5 + R() * 9; ell(sx + Math.sin(t * 1.5 + i) * 18, y + (sy + t * v) % h, r, r, '#7fa8d8', 0); } ctx.restore(); };
+PROP.portrait = (p, t) => {   // framed portrait on the wall: draws cast member p.who as a photo with a name plate
+  const { x = 540, y = 900, s = 1 } = p, k = SK; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); line([[-120, -400], [0, -500], [120, -400]], 5);
+  rr(-310, -400, 620, 800, 10, '#a8742e', 8); rr(-250, -340, 500, 680, 4, '#f3e6c8', 5);
+  ctx.beginPath(); ctx.rect(-247, -337, 494, 674); ctx.save(); ctx.clip(); SK = 0; drawStick(Object.assign({}, S.cast[p.who], { x: 0, y: 790, s: 1.3, expr: p.expr || 'neutral', look: 0 }), 1.5); SK = k; ctx.restore();
+  rr(-190, 345, 380, 84, 8, '#f1cf6a', 5); ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '800 38px "Bitter"'; ctx.fillText(p.text || '', 0, 388); ctx.restore(); };
+PROP.brickwall = (p, t) => {   // close-up brick wall; the loose brick slides out and shows a tin hidden behind it
+  const { x = 540, y = 1000, s = 1 } = p, k = p.open ? 1 : ease((t - (p.at ?? 1)) / 0.7); ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  for (let r = -5; r <= 5; r++) for (let c = -3; c <= 3; c++) { const bx = c * 320 + (r & 1 ? 160 : 0); rr(bx - 152, r * 150 - 68, 304, 136, 10, (r * 3 + c * 5) % 4 ? '#d3806a' : '#bb6650', 5); }
+  rr(-152, -68, 304, 136, 8, '#1a1210', 6);
+  rr(-104, -42, 208, 108, 14, '#e5b83a', 5); line([[-104, -12], [104, -12]], 5); rr(-28, -24, 56, 26, 6, '#d62f2f', 4);
+  ctx.translate(k * 70, k * 235); ctx.rotate(k * 0.16); ctx.scale(1 + k * 0.12, 1 + k * 0.12); rr(-152, -68, 304, 136, 10, '#e0604a', 7); ell(-165, 10, 34, 56, '#ffffff', 7); ell(165, 10, 34, 56, '#ffffff', 7); ctx.restore(); };
+PROP.tin = (p, t) => {   // old cookie tin; open = packed with sealed envelopes addressed to p.name
+  const { x = 540, y = 1100, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  if (p.open) for (let i = 0; i < 7; i++) { ctx.save(); ctx.translate(-132 + i * 44, -150 - (i * 37) % 60); ctx.rotate((i - 3) * 0.07); rr(-160, -130, 320, 300, 6, ['#fdf3d8', '#ffffff', '#f6dcdc'][i % 3], 5); rect(96, -112, 46, 54, '#d62f2f', 3);
+    if (i === 6) { ctx.fillStyle = INK; ctx.font = '700 76px "Caveat"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.name || '', -20, 0); } ctx.restore(); }
+  rr(-330, -20, 660, 300, 34, '#e5b83a', 8); if (!p.open) rr(-350, -80, 700, 100, 26, '#d8a52a', 8);
+  ctx.fillStyle = '#b3261e'; rr(-210, 70, 420, 130, 16, '#d64a3a', 5); ctx.fillStyle = '#ffffff'; ctx.font = '900 64px "Bitter"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('COOKIES', 0, 138);
+  for (const [a, b, r] of [[-285, 225, 26], [270, 40, 20], [290, 235, 30], [-280, 40, 16]]) ell(a, b, r, r * 0.7, '#a0562a', 0);
+  ctx.restore(); if (p.hand !== false) for (const sx of [-1, 1]) ell(x + sx * 345 * s, y + 150 * s, 62 * s, 92 * s, '#ffffff', 7, sx * 0.2); };
+PROP.addressed = (p) => {   // front of one envelope with handwriting (lines[]), stamp and postmark
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? -0.05); rr(-420, -270, 840, 540, 10, '#fdf3d8', 7); rect(290, -235, 96, 116, '#d64a3a', 5); poly([[338, -220], [306, -150], [370, -150]], '#5c9a62', 3);
+  ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; (p.lines || []).forEach((l, i) => { ctx.font = '700 104px "Caveat"'; ctx.fillText(l, -10, -60 + i * 115); }); ctx.restore(); };
+PROP.plates = (p) => {   // two place settings, steam rising
+  const { x = 540, y = 1500, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rr(-760, -60, 1520, 130, 12, '#b98255', 6); rect(-760, 70, 1520, 900, '#a06c45', 6); for (const sx of [-1, 1]) { ell(sx * 260, 0, 190, 46, '#ffffff', 6); ell(sx * 260, -6, 120, 28, '#e6a35c', 4); for (const d of [-30, 30]) curve([sx * 260 + d, -50], [sx * 260 + d + 30, -90], [sx * 260 + d, -140], 5); }
+  rr(-26, -130, 52, 140, 8, '#d62f2f', 5); ell(0, -156, 13, 26, '#ffb43d', 4); ctx.restore(); };
 
 // ───────── overlays ─────────
 const CAP = S.captionColor || '#ffe7a3', ACC = S.accent || '#ff6b5a';

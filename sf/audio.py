@@ -196,9 +196,22 @@ def ambience(kind, d, seed=0):
             ch = np.sin(2 * np.pi * (f + 900 * np.sin(2 * np.pi * 18 * bt)) * bt) * np.exp(-bt * 20) * 0.05
             out[s:s + len(ch)] += ch[: max(0, n - s)]
         return out
+    if kind == "porch":   # winter wind
+        return _lp(_noise(n, 60 + seed), 0.05) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.35 * t)) * 0.8
     if kind == "vault":
         return base * 0.3 + np.sin(2 * np.pi * 60 * t) * 0.015
     return base * 0.2
 
 
 SFX.update(rustle=rustle, flick=flick, clunk=clunk)
+
+
+def knock(d=0.9):   # three knocks on a wooden door
+    y = np.zeros(int(SR * d))
+    for k, at in enumerate((0.0, 0.2, 0.4)):
+        t = _t(0.18); x = (np.sin(2 * np.pi * 120 * t) + 0.6 * np.sin(2 * np.pi * 210 * t) + 0.3 * _noise(len(t), 70 + k)) * np.exp(-t * 38)
+        s = int(SR * at); y[s:s + len(x)] += x * 0.8
+    return y
+
+
+SFX.update(knock=knock)
