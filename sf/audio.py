@@ -215,3 +215,19 @@ def knock(d=0.9):   # three knocks on a wooden door
 
 
 SFX.update(knock=knock)
+
+
+def bell(d=1.6):   # boxing ring bell, two strikes
+    y = np.zeros(int(SR * d))
+    for at in (0.0, 0.22):
+        t = _t(1.3); x = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, a, k in ((880, 0.5, 4), (1410, 0.3, 5), (2350, 0.2, 8)))
+        s = int(SR * at); y[s:s + len(x)] += x[: len(y) - s] * 0.4
+    return y
+
+
+def cheer(d=2.2):   # gym crowd roar
+    n = int(SR * d); t = np.arange(n) / SR
+    return (_lp(_noise(n, 81), 0.25) - _lp(_noise(n, 81), 0.04)) * np.minimum(1, t * 5) * np.exp(-t * 1.1) * 0.8
+
+
+SFX.update(bell=bell, cheer=cheer)

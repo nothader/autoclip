@@ -608,11 +608,12 @@ function drawStick(c, t) {
     const wave = c.pose === 'wave' && side === 'r' ? Math.sin(t * 9) * 30 : 0;
     const el = [pts[1][0] * 0.7, pts[1][1]], hd = [pts[2][0] * 0.75 + wave, pts[2][1]];
     ctx.beginPath(); ctx.moveTo(sh[0], sh[1]); ctx.quadraticCurveTo(el[0], el[1], hd[0], hd[1]); ctx.lineWidth = LWS; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.stroke();
-    ell(hd[0], hd[1], 20, 20, '#ffffff', 7);
+    if (c.gloves) { ell(hd[0], hd[1], 58, 52, c.gloves, 8); ell(hd[0] + (side === 'r' ? -34 : 34), hd[1] + 8, 20, 28, c.gloves, 6); } else ell(hd[0], hd[1], 20, 20, '#ffffff', 7);
     if (P0.held === 'phone' && side === 'r') { ctx.save(); ctx.translate(hd[0] - 6, hd[1] - 70); ctx.rotate(0.12); rr(-46, -86, 92, 164, 14, '#ffffff', 7); rr(-36, -74, 72, 136, 6, '#e53935', 0); ctx.restore(); }
   }
   if (c.scarf) { poly([[14, -440 + breathe], [66, -440 + breathe], [78, -265 + breathe], [26, -258 + breathe]], c.scarf, 6); for (let i = 0; i < 4; i++) line([[32 + i * 13, -260 + breathe], [33 + i * 14, -236 + breathe]], 5, c.scarf); }
   head(Object.assign({}, c, { stick: true }), hx, hy, '#ffffff', c.stickHair || INK, blink, talking, t);
+  if (c.headscarf) { ctx.beginPath(); ctx.moveTo(hx - 118, hy - 48); ctx.bezierCurveTo(hx - 122, hy - 190, hx + 122, hy - 190, hx + 118, hy - 48); ctx.quadraticCurveTo(hx, hy - 98, hx - 118, hy - 48); ctx.closePath(); ink(c.headscarf, 7); poly([[hx + 112, hy - 60], [hx + 185, hy - 20], [hx + 165, hy + 45], [hx + 118, hy - 30]], c.headscarf, 6); for (const k of [-60, 0, 60]) ell(hx + k, hy - 112 + Math.abs(k) * 0.2, 8, 8, '#ffffff', 0); }
   if (c.scarf) rr(hx * 0.5 - 92, -486 + breathe, 184, 58, 28, c.scarf, 6);
   ctx.restore();
 }
@@ -672,6 +673,10 @@ const POSES = {   // [shoulder, elbow, hand] for right arm (x>0); left mirrored 
   hips: { r: [[150, -380], [260, -260], [170, -150]], l: [[-150, -380], [-260, -260], [-170, -150]], layer: 'front' },
   hold: { r: [[150, -380], [180, -200], [70, -190]], l: [[-150, -380], [-180, -200], [-70, -190]], layer: 'front' },
   wave: { r: [[150, -380], [270, -470], [300, -660]], l: null, layer: 'front' },
+  guard: { r: [[150, -380], [260, -240], [190, -420]], l: [[-150, -380], [-230, -240], [-150, -380]], layer: 'front' },
+  punch: { r: [[150, -380], [260, -440], [470, -500]], l: [[-150, -380], [-230, -240], [-110, -380]], layer: 'front' },
+  victory: { r: [[150, -380], [300, -420], [300, -760]], l: null, layer: 'front' },
+  raise: { r: [[150, -380], [230, -560], [250, -860]], l: [[-150, -380], [-190, -190], [-175, -20]], layer: 'front' },
   mouth: { r: [[150, -380], [210, -320], [30, -540]], l: null, layer: 'front' },
 };
 function arms(pose, skin, col, outfit, t, c, layer) {
@@ -1146,3 +1151,37 @@ PROP.fridgeNote = (p) => {   // sticky note under a fruit magnet on a white frid
   (p.lines || ['Back in', 'ONE hour!', '- Kim']).forEach((l, i) => { const red = l.startsWith('!'); ctx.fillStyle = red ? '#d62f2f' : '#3a3a48'; ctx.font = `700 ${red ? 92 : 80}px "Caveat"`; ctx.fillText(red ? l.slice(1) : l, 0, -200 + i * 120); });
   ell(0, -330, 56, 56, p.magnet || '#e86a5a', 6); line([[0, -386], [14, -420]], 6, '#4e8a4a');
   ctx.restore(); ctx.restore(); };
+
+// ── boxing story: school-gym ring, lockers, judge's scorecard, wheelchair, hanging gloves ──
+BG.ring = (tod, o) => {   // school gym boxing ring: banner, crowd, ropes and corner posts
+  rect(-400, -300, 1900, 1500, '#d9c7a8'); for (let x = -300; x < 1500; x += 300) line([[x, -300], [x + 120, 180]], 5);
+  for (let i = 0; i < 4; i++) { poly([[-160 + i * 400, 120], [0 + i * 400, 120], [-80 + i * 400, 300]], i & 1 ? '#c0392b' : '#2f5f9e', 5); }
+  const R = rng(17); for (let r = 0; r < 3; r++) for (let c = 0; c < 15; c++) { const px = -360 + c * 130 + (r & 1 ? 60 : 0), py = 720 + r * 120 + R() * 24; ell(px, py, 40, 46, '#f2d7b5', 5); curve([px - 60, py + 110], [px, py + 20], [px + 60, py + 110], 5); }
+  rect(-400, 1330, 1900, 1100, '#8fb3d9', 6); line([[-400, 1400], [1500, 1400]], 4);
+  for (const y of [960, 1080, 1200]) { rect(-400, y, 1900, 18, y === 1080 ? '#ffffff' : '#d62f2f', 5); }
+  for (const x of [-60, 1080]) { rr(x, 880, 60, 480, 14, '#c0392b', 7); }
+};
+BG.lockers = (tod, o) => {   // locker room: row of lockers and a bench
+  rect(-400, -300, 1900, 1700, '#dfe5e8'); for (let i = 0; i < 9; i++) { const x = -380 + i * 205; rr(x, 420, 195, 900, 8, '#7fa3bf', 6); for (let k = 0; k < 3; k++) line([[x + 50, 500 + k * 28], [x + 145, 500 + k * 28]], 5); rr(x + 150, 850, 18, 70, 6, '#555', 4); }
+  rect(-400, 1330, 1900, 1100, '#b9c3c9', 6); rr(-200, 1480, 1500, 60, 10, '#b98255', 6); for (const x of [40, 1000]) rect(x, 1540, 40, 260, '#8b5a3c', 5);
+};
+PROP.scorecard = (p, t) => {   // judge's card: p.red / p.blue names + totals, p.circle = 0|1 circled winner drawn at p.at
+  const { x = 540, y = 950, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? -0.04);
+  rr(-400, -420, 800, 840, 12, '#fffdf6', 8); rect(-400, -420, 800, 150, '#f2d34a', 7); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK; ctx.font = '900 70px "Bitter"'; ctx.fillText(p.title || 'JUDGE 2', 0, -342);
+  (p.rows || []).forEach(([n, v], i) => { const yy = -130 + i * 230; ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.font = '700 124px "Caveat"'; ctx.fillText(n, -330, yy); ctx.textAlign = 'right'; ctx.font = '900 110px "Bitter"'; ctx.fillText(v, 320, yy); line([[-340, yy + 90], [340, yy + 90]], 3); });
+  if (p.circle != null) { const k = ease((t - (p.at ?? 0.2)) / 0.4); if (k > 0) { const q = SK; SK = 0; ctx.beginPath(); ctx.ellipse(0, -130 + p.circle * 230, 375, 100, -0.03, -2.6, -2.6 + k * 6.5); ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.strokeStyle = '#d62f2f'; ctx.stroke(); SK = q; } }
+  ctx.restore(); };
+PROP.wheelchair = (p) => {   // front view; draw once behind the sitter (default) and once with blanket:true, front:true
+  const { x = 540, y = 2000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  if (p.blanket) { ctx.beginPath(); ctx.moveTo(-150, -70); ctx.quadraticCurveTo(0, -120, 150, -70); ctx.lineTo(180, 260); ctx.quadraticCurveTo(0, 300, -180, 260); ctx.closePath(); ink(p.col || '#e58fb0', 8); for (const k of [-70, 0, 70]) line([[k, -90], [k * 1.2, 270]], 4); for (const k of [30, 140]) line([[-165, k], [165, k]], 4); for (const sx of [-1, 1]) rr(sx * 75 - 45, 300, 90, 34, 10, '#555', 6); }
+  else { rr(-170, -360, 340, 380, 24, '#4f7fae', 8); for (const sx of [-1, 1]) { line([[sx * 170, -340], [sx * 230, -390]], 16); ell(sx * 225, 110, 44, 240, '#ffffff', 14); ell(sx * 225, 110, 12, 40, '#9aa3aa', 5); line([[sx * 170, -130], [sx * 225, -130]], 18); } }
+  ctx.restore(); };
+PROP.hungGloves = (p, t) => {   // pair of boxing gloves hanging by their laces
+  const { x = 540, y = 900, s = 1 } = p, a = Math.sin(t * 1.6) * 0.05; ctx.save(); ctx.translate(x, y - 500 * s); ctx.rotate(a); ctx.scale(s, s); ell(0, 0, 20, 20, '#555', 5);
+  for (const sx of [-1, 1]) { line([[0, 0], [sx * 130, 330]], 8); ctx.save(); ctx.translate(sx * 150, 520); ctx.scale(sx, 1); ctx.rotate(-0.1); rr(-75, -200, 150, 130, 16, '#ffffff', 8); ctx.beginPath(); ctx.moveTo(-90, -80); ctx.bezierCurveTo(-170, 260, 190, 280, 130, -20); ctx.lineTo(90, -80); ctx.closePath(); ink(p.col || '#d62f2f', 9); ell(-100, 30, 46, 90, p.col || '#d62f2f', 8, 0.2); ctx.restore(); }
+  ctx.restore(); };
+BG.gymfront = (tod, o) => {   // school gym entrance: brick wall, double doors, sign, ramp
+  sky(tod, -400, -300, 1900, 900, 88); rect(-300, 420, 1700, 900, '#d08a70', 6); for (let r = 0; r < 12; r++) for (let c = 0; c < 9; c++) rect(-300 + c * 200 + (r & 1 ? 100 : 0), 450 + r * 72, 70, 26, '#b96f58', 2);
+  rr(190, 500, 700, 170, 12, '#2f5f9e', 7); ctx.fillStyle = SK ? '#000000' : '#ffffff'; { const q = SK; SK = q ? 0.6 : 0; ctx.fillStyle = q ? '#000000' : '#ffffff'; ctx.font = '900 84px "Bitter"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('SCHOOL GYM', 540, 588); SK = q; }
+  for (const x of [320, 545]) { rr(x, 780, 215, 540, 6, '#6d7f8f', 7); rr(x + 40, 840, 135, 220, 4, '#cfe8ff', 5); } rect(-400, 1320, 1900, 1100, '#c9c4ba', 6); poly([[320, 1320], [760, 1320], [980, 2300], [100, 2300]], '#ddd8cd', 5);
+};
