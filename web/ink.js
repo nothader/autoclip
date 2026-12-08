@@ -747,6 +747,11 @@ function head(c, hx, hy, skin, hairC, blink, talking, t) {
   if (c.sweat) { ctx.beginPath(); ctx.moveTo(hx + 100, hy - 70); ctx.quadraticCurveTo(hx + 118, hy - 36, hx + 100, hy - 30); ctx.quadraticCurveTo(hx + 82, hy - 36, hx + 100, hy - 70); ink('#9fd8ff', 3); }
   if (old) { curve([hx - 40, hy - 95], [hx, hy - 102], [hx + 40, hy - 95], 3); curve([hx - 30, hy - 82], [hx, hy - 88], [hx + 30, hy - 82], 3); curve([hx - 64, hy + 60], [hx - 56, hy + 90], [hx - 40, hy + 110], 3); curve([hx + 64, hy + 60], [hx + 56, hy + 90], [hx + 40, hy + 110], 3); }
   if (c.beard) { ctx.beginPath(); ctx.moveTo(hx - 105, hy + 30); ctx.quadraticCurveTo(hx - 90, hy + 170, hx, hy + 175); ctx.quadraticCurveTo(hx + 90, hy + 170, hx + 105, hy + 30); ctx.quadraticCurveTo(hx + 60, hy + 80, hx, hy + 75); ctx.quadraticCurveTo(hx - 60, hy + 80, hx - 105, hy + 30); ink(c.beard === true ? hairC : c.beard); }
+  if (c.beard && c.stick) {   // mouth on top of the beard so bearded faces stay readable
+    if (talking || shocked) ell(hx, hy + 106, 28, shocked ? 24 : 10 + open * 16, '#6b2030', 5);
+    else if (ex === 'happy') { ctx.beginPath(); ctx.moveTo(hx - 42, hy + 92); ctx.quadraticCurveTo(hx, hy + 142, hx + 42, hy + 92); ctx.closePath(); ink('#fff', 5); }
+    else { rr(hx - 34, hy + 98, 68, 16, 8, '#fff', 5); }
+  }
   if (c.mustache) { ctx.beginPath(); ctx.ellipse(hx, hy + 66, 40, 13, 0, 0, Math.PI * 2); ink(c.mustache === true ? hairC : c.mustache, 3); }
   // front hair
   hairFront(c.hair || 'short', hx, hy, hairC, c.seed || 1);
@@ -1185,3 +1190,48 @@ BG.gymfront = (tod, o) => {   // school gym entrance: brick wall, double doors, 
   rr(190, 500, 700, 170, 12, '#2f5f9e', 7); ctx.fillStyle = SK ? '#000000' : '#ffffff'; { const q = SK; SK = q ? 0.6 : 0; ctx.fillStyle = q ? '#000000' : '#ffffff'; ctx.font = '900 84px "Bitter"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('SCHOOL GYM', 540, 588); SK = q; }
   for (const x of [320, 545]) { rr(x, 780, 215, 540, 6, '#6d7f8f', 7); rr(x + 40, 840, 135, 220, 4, '#cfe8ff', 5); } rect(-400, 1320, 1900, 1100, '#c9c4ba', 6); poly([[320, 1320], [760, 1320], [980, 2300], [100, 2300]], '#ddd8cd', 5);
 };
+
+// ── motel story: lobby, front desk, motel exterior, key-card note, security mirror, cookies ──
+const inkText = (s, x, y, font, col = INK) => { const q = SK; SK = 0; ctx.fillStyle = col; ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); SK = q; };
+BG.lobby = (tod, o) => {   // motel lobby. o.view 'desk' (behind the clerk: key hooks, office door) or 'door' (guest side: glass doors, vending machine)
+  rect(-400, -300, 1900, 1600, '#e6d8bd', 0); rect(-400, 1300, 1900, 1100, '#a88a6a', 6);
+  if (o.view === 'door') {
+    for (const x of [140, 420]) { rr(x, 420, 270, 880, 6, '#b9cfe0', 8); line([[x + (x < 200 ? 235 : 35), 820], [x + (x < 200 ? 235 : 35), 960]], 14); }
+    rr(760, 520, 360, 780, 16, '#c0504d', 8); rr(800, 570, 210, 520, 8, '#ffffff', 5); for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) rr(818 + c * 62, 600 + r * 120, 44, 80, 8, '#f2b134', 4);
+    inkText('EXIT', 415, 350, '900 64px "Bitter"', 'rgba(200,50,50,0.55)');
+  } else {
+    rr(80, 420, 470, 480, 10, '#b98a5a', 8); for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) { const x = 140 + c * 115, y = 490 + r * 145; ell(x, y, 8, 8, INK, 3); line([[x, y], [x, y + 26]], 4); rr(x - 22, y + 26, 44, 62, 8, '#f2b134', 4); }
+    rect(700, 480, 330, 820, o.office ? '#fff0b8' : '#9b7653', 8); if (!o.office) ell(740, 920, 14, 14, '#c9a54a', 4); inkText('OFFICE', 865, 430, '900 54px "Bitter"', 'rgba(45,42,40,0.5)');
+  }
+};
+PROP.desk = (p) => {   // front desk counter (draw front:true over the clerk) with a brass bell
+  const { x = 540, y = 1600, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-800, 0, 1600, 70, 10, '#8b5a3c', 8); rect(-770, 70, 1540, 900, '#c99a6e', 8); for (const k of [-520, -180, 160, 500]) rr(k - 130, 130, 260, 500, 10, '#b98255', 5);
+  if (p.bell !== false) { const bx = p.bellX ?? 300; ctx.beginPath(); ctx.arc(bx, -14, 62, Math.PI, 0); ctx.closePath(); ink('#f2c53a', 7); rr(bx - 78, -18, 156, 20, 8, '#555', 5); ell(bx, -84, 12, 12, '#555', 4); } ctx.restore(); };
+BG.motel = (tod, o) => {   // roadside motel: long low building with numbered doors, parking lot, big sign
+  rect(-400, -300, 1900, 1600, '#c9d3ea', 0); ell(230, 330, 80, 80, '#fff3b0', 5); for (const [x, y] of [[90, 560], [420, 250], [480, 480], [980, 180]]) ell(x, y, 6, 6, INK, 0);
+  rect(-400, 860, 1900, 430, '#eed2b0', 7); rect(-430, 800, 1960, 70, '#b5534a', 7);
+  for (let i = 0; i < 5; i++) { const x = -330 + i * 370; rect(x, 960, 130, 330, '#4f8a8b', 6); rect(x + 170, 980, 140, 150, '#ffe08a', 6); inkText(String(101 + i), x + 65, 1010, '900 40px "Bitter"', 'rgba(45,42,40,0.5)'); }
+  rect(-400, 1290, 1900, 1100, '#8a8a90', 6); for (let x = -300; x < 1500; x += 330) line([[x, 1300], [x - 90, 1560]], 8);
+};
+PROP.motelSign = (p, t) => { const { x = 760, y = 560, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);   // tall neon sign, flickering
+  rect(-22, 130, 44, 640, '#777', 6); rr(-240, -150, 480, 280, 30, '#d62f2f', 9); rr(-212, -122, 424, 224, 20, null, 4); inkText('MOTEL', 0, -20, '900 120px "Bitter"', Math.sin(t * 23) > 0.93 ? 'rgba(255,255,255,0.35)' : '#ffffff'); inkText('VACANCY', 0, 72, '800 44px "Bitter"', '#ffe08a'); ctx.restore(); };
+PROP.keycard = (p, t) => {   // paper key sleeve with a card peeking out; p.lines = handwriting on the sleeve; p.finger = clerk's hand pinning it
+  const { x = 540, y = 950, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? -0.05);
+  rr(-250, -500, 500, 340, 26, '#3f7fd6', 8); rect(-250, -430, 500, 60, '#2a2a2e', 0); rr(-310, -360, 620, 760, 14, '#fffdf6', 9); ctx.beginPath(); ctx.arc(0, -360, 70, 0, Math.PI); ink('#3f7fd6', 7);
+  if (p.lines) { p.lines.forEach((l, i) => { const red = l.startsWith('!'); inkText(red ? l.slice(1) : l, 0, -175 + i * 150, '700 140px "Caveat"', red ? '#d62f2f' : INK); }); }
+  else { inkText('ROOM', 0, -150, '900 70px "Bitter"'); inkText('114', 0, 10, '900 190px "Bitter"'); }
+  ctx.restore();
+  if (p.finger) { const q = SK; SK = 0; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.beginPath(); ctx.moveTo(520, 760); ctx.quadraticCurveTo(420, 420, 260, 330); ctx.lineWidth = 26; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.stroke(); ell(225, 300, 78, 66, '#ffffff', 11, 0.5); rr(60, 225, 150, 44, 22, '#ffffff', 10); ctx.restore(); SK = q; } };
+PROP.mirror = (p, t) => {   // round convex security mirror showing a cast member (p.who) by the doors
+  const { x = 540, y = 900, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); line([[0, -440], [0, -640]], 26, '#777'); ell(0, 0, 440, 440, '#c0504d', 10); ell(0, 0, 395, 395, '#dfeaf2', 8);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 391, 0, Math.PI * 2); ctx.clip(); for (const k of [-250, 70]) rr(k, -270, 190, 480, 8, '#b9cfe0', 6); curve([-400, 210], [0, 290], [400, 210], 6);
+  const q = SK; SK = 0; drawChar(Object.assign({}, S.cast[p.who], { x: 20, y: 330, s: 0.72, expr: p.expr || 'angry', look: p.look || 0 }), t); SK = q; ctx.restore();
+  ctx.beginPath(); ctx.arc(0, 0, 340, Math.PI * 1.08, Math.PI * 1.35); ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.strokeStyle = '#ffffff'; { const q2 = SK; SK = 0; ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.stroke(); SK = q2; } ctx.restore(); };
+PROP.cookies = (p, t) => {   // gift box of cookies with a tag (p.tag lines)
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  for (const [a, b] of [[-230, -70], [-80, -110], [80, -100], [230, -70], [-150, -20], [0, -40], [150, -20]]) { ell(a, b, 100, 88, '#d9a066', 7); for (const [u, v] of [[-35, -20], [25, -35], [10, 20], [45, 10]]) ell(a + u, b + v, 12, 11, '#4a2a18', 0); }
+  rr(-390, 0, 780, 330, 16, '#d62f2f', 9); rect(-45, 0, 90, 330, '#ffffff', 6);
+  ctx.rotate(-0.05); rr(-290, 70, 580, 220, 16, '#fffdf6', 7); (p.tag || []).forEach((l, i) => inkText(l, 0, 132 + i * 92, '700 92px "Caveat"')); ctx.restore(); };
+PROP.bunnies = (p) => { const { x = 540, y = 2200, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);   // pair of pink bunny slippers at a stick figure's feet (x = figure x, y = foot line)
+  for (const sx of [-1, 1]) { const a = sx * 100; for (const k of [-24, 24]) ell(a + k, -70, 17, 50, '#ff9fc0', 6, k * 0.008); ell(a, 0, 78, 48, '#ff9fc0', 7); ell(a - 24, -8, 6, 7, INK, 0); ell(a + 24, -8, 6, 7, INK, 0); ell(a, 10, 9, 6, '#d62f2f', 0); } ctx.restore(); };
