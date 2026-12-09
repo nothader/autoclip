@@ -1235,3 +1235,57 @@ PROP.cookies = (p, t) => {   // gift box of cookies with a tag (p.tag lines)
   ctx.rotate(-0.05); rr(-290, 70, 580, 220, 16, '#fffdf6', 7); (p.tag || []).forEach((l, i) => inkText(l, 0, 132 + i * 92, '700 92px "Caveat"')); ctx.restore(); };
 PROP.bunnies = (p) => { const { x = 540, y = 2200, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);   // pair of pink bunny slippers at a stick figure's feet (x = figure x, y = foot line)
   for (const sx of [-1, 1]) { const a = sx * 100; for (const k of [-24, 24]) ell(a + k, -70, 17, 50, '#ff9fc0', 6, k * 0.008); ell(a, 0, 78, 48, '#ff9fc0', 7); ell(a - 24, -8, 6, 7, INK, 0); ell(a + 24, -8, 6, 7, INK, 0); ell(a, 10, 9, 6, '#d62f2f', 0); } ctx.restore(); };
+// ── road-trip story: inside the minivan, dashboard, front seats, empty snack bag, minivan pulling away, coffee cup ──
+BG.carinside = (tod, o) => {   // inside a minivan seen from the windshield, looking back: roof lining, dark side windows, rear window with the night road and snow
+  rect(-400, -300, 1900, 2700, '#7d7f86', 0);
+  ctx.beginPath(); ctx.moveTo(-400, -300); ctx.lineTo(1500, -300); ctx.lineTo(1500, 380); ctx.quadraticCurveTo(540, 300, -400, 380); ctx.closePath(); ink('#c9c3b6', 6);
+  for (const sx of [-1, 1]) { rr(sx < 0 ? -380 : 1160, 470, 300, 620, 40, '#22304a', 8); for (let k = 0; k < 3; k++) line([[sx < 0 ? -340 + k * 70 : 1200 + k * 70, 540 + k * 40], [sx < 0 ? -300 + k * 70 : 1240 + k * 70, 620 + k * 40]], 5, 'rgba(255,255,255,0.35)'); }
+  rr(150, 420, 780, 430, 60, o.day ? '#bcd6ee' : '#1f2b45', 9);
+  ctx.save(); ctx.beginPath(); ctx.roundRect(150, 420, 780, 430, 60); ctx.clip();
+  poly([[540, 640], [300, 860], [780, 860]], '#3a3f4a', 0); for (let k = 0; k < 4; k++) line([[540, 660 + k * 50], [540, 690 + k * 50]], 6 + k * 2, '#f2d34a');
+  for (let i = 0; i < 26; i++) ell(170 + (i * 97) % 760, 440 + (i * 61) % 220, 5, 5, '#ffffff', 0); ell(800, 500, 30, 30, '#fff3b0', 0);
+  ctx.restore();
+  rr(-120, 900, 1320, 380, 70, '#b8ab94', 8); for (const k of [130, 540, 950]) rr(k - 120, 720, 240, 200, 50, '#b8ab94', 7);
+  rect(-400, 1270, 1900, 1200, '#6e6a63', 6);
+};
+PROP.carseat = (p) => {   // front seat back + headrest, drawn behind a sitting figure (x = figure x, y = figure foot line)
+  const { x = 540, y = 2000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-230, -780, 460, 820, 90, p.col || '#9c8f78', 9); rr(-140, -1000, 280, 200, 60, p.col || '#9c8f78', 8); line([[-60, -800], [-60, -760]], 14); line([[60, -800], [60, -760]], 14);
+  ctx.restore(); };
+PROP.dash = (p, t) => {   // dashboard across the bottom (front:true), steering wheel on p.wheelX (null = no wheel), glowing gauges, coffee in the cup holder
+  const { y = 1760 } = p; ctx.beginPath(); ctx.moveTo(-400, y + 60); ctx.quadraticCurveTo(540, y - 80, 1500, y + 60); ctx.lineTo(1500, 2600); ctx.lineTo(-400, 2600); ctx.closePath(); ink('#3d3f45', 9);
+  for (let i = 0; i < 5; i++) ell(380 + i * 80, y + 120, 26, 26, '#5be0c8', 4);
+  if (p.wheelX !== null) { const wx = p.wheelX ?? 240; ell(wx, y + 40, 250, 200, null, 34); ctx.lineWidth = 22; ctx.strokeStyle = '#2b2d31'; ctx.beginPath(); ctx.ellipse(wx, y + 40, 250, 200, 0, 0, Math.PI * 2); ctx.stroke(); line([[wx - 230, y + 60], [wx + 230, y + 60]], 26, '#2b2d31'); ell(wx, y + 60, 60, 50, '#2b2d31', 6); }
+  if (p.cup) { rr(860, y - 70, 110, 150, 14, '#ffffff', 7); rect(860, y - 30, 110, 50, '#c0392b', 5); for (let k = 0; k < 3; k++) curve([890 + k * 25, y - 90], [870 + k * 25, y - 130 - Math.sin(t * 3 + k) * 10], [900 + k * 25, y - 170], 5, 'rgba(45,42,40,0.4)'); }
+};
+PROP.chips = (p, t) => {   // crumpled, empty snack bag turned upside down, last crumbs falling; p.text = brand
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? 2.9);
+  poly([[-260, -360], [-120, -330], [10, -370], [140, -330], [260, -360], [300, 320], [150, 360], [0, 330], [-150, 360], [-300, 320]], '#f2b134', 8);
+  rr(-200, -120, 400, 200, 30, '#d62f2f', 6); ctx.save(); ctx.rotate(Math.PI); inkText(p.text || 'CHEESY', 0, 20, '900 84px "Bitter"', '#ffffff'); ctx.restore();
+  for (const [a, b] of [[-120, -200], [130, 210], [-180, 180], [160, -240]]) line([[a, b], [a + 40, b + 30]], 5, 'rgba(45,42,40,0.5)');
+  ctx.restore();
+  for (let i = 0; i < 9; i++) { const ph = (t * 0.9 + i * 0.37) % 1.6; ell(x - 120 * s + (i * 53) % 240 * s, y + (330 + ph * 520) * s, 14 * s, 11 * s, '#f2a024', 4); }
+};
+PROP.minivan = (p, t) => {   // boxy family minivan, side view, glowing red taillights; p.go = pulls away left after p.at seconds, puffing exhaust
+  const k = p.go ? Math.max(0, t - (p.at ?? 0.4)) : 0, dx = -k * k * 260 * (p.speed || 1);
+  const { x = 540, y = 1400, s = 1, col = '#7a8c9e' } = p; ctx.save(); ctx.translate(x + dx, y); ctx.scale(s, s);
+  if (p.go) for (let i = 0; i < 4; i++) { const q = (t * 1.4 + i * 0.25) % 1; ell(430 + q * 220, -60 - q * 60, 30 + q * 50, 26 + q * 40, `rgba(200,200,205,${0.7 - q * 0.6})`, 0); }
+  ctx.beginPath(); ctx.moveTo(-420, -40); ctx.lineTo(-420, -200); ctx.lineTo(-300, -380); ctx.lineTo(380, -390); ctx.quadraticCurveTo(420, -390, 420, -340); ctx.lineTo(420, -40); ctx.closePath(); ink(col);
+  poly([[-290, -350], [-150, -350], [-150, -230], [-380, -220]], '#bfe0f5', 5); rr(-120, -350, 220, 120, 8, '#bfe0f5', 5); rr(130, -350, 240, 120, 8, '#bfe0f5', 5);
+  line([[110, -220], [110, -60]], 5); rr(390, -320, 40, 110, 8, '#ff3b30', 5); { const q = SK; SK = 0; ell(410, -265, 70, 80, 'rgba(255,60,50,0.18)', 0); SK = q; }
+  rect(-430, -80, 870, 40, shade(col, -0.25), 6); for (const wx of [-250, 250]) { ell(wx, -30, 78, 78, '#2a2a2e'); ell(wx, -30, 34, 34, '#b0b0b8', 4); }
+  ctx.restore(); };
+PROP.coffee = (p, t) => {   // two gas-station coffees in hands (or one), steaming
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  for (const [cx, r] of (p.n === 1 ? [[0, 0]] : [[-170, -0.06], [170, 0.06]])) { ctx.save(); ctx.translate(cx, 0); ctx.rotate(r);
+    poly([[-120, -260], [120, -260], [95, 260], [-95, 260]], '#ffffff', 8); rr(-140, -300, 280, 60, 20, '#3d3f45', 7); rect(-112, -80, 224, 150, '#c0392b', 5); inkText('HOT', 0, -5, '900 70px "Bitter"', '#ffffff');
+    for (let k = 0; k < 3; k++) curve([-50 + k * 50, -320], [-80 + k * 50, -400 - Math.sin(t * 3 + k) * 20], [-40 + k * 50, -480], 7, 'rgba(45,42,40,0.35)');
+    ell(-140, 60, 58, 80, '#ffffff', 7); ctx.restore(); }
+  ctx.restore(); };
+PROP.backrow = (p, t) => {   // a kid in the back row: draws cast member p.who sitting, adds pigtails, then the rear bench/console over her lower body
+  const { x = 540, y = 1560, s = 0.62 } = p, q = SK; SK = 0;
+  drawStick(Object.assign({}, S.cast[p.who], { x, y, s, expr: p.expr || 'neutral', look: p.look || 0, blush: p.blush, talk: p.talking ? [[0, 99]] : [], legs: 'sit' }), t);
+  if (p.talking) { /* mouth anim handled by talk */ }
+  const hy = y - 610 * s; for (const sx of [-1, 1]) { ell(x + sx * 150 * s, hy - 10 * s, 34 * s, 58 * s, p.hairCol || '#6b3a20', 7 * s, sx * 0.4); ell(x + sx * 118 * s, hy - 52 * s, 20 * s, 14 * s, '#d62f2f', 5 * s); }
+  SK = q;
+  rr(x - (p.w || 240) * s, y - 150 * s, (p.w || 240) * 2 * s, 2400, 40 * s, p.col || '#6e6a63', 8); };
