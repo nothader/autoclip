@@ -1368,3 +1368,73 @@ PROP.loot = (p, t) => {   // pulled-out locker drawer full of residents' things:
   for (const [rx, ry] of [[160, 170], [310, 20], [-320, 170]]) { ctx.beginPath(); ctx.ellipse(rx, ry, 26, 20, 0, 0, Math.PI * 2); ctx.lineWidth = 9; ctx.strokeStyle = '#e0b040'; ctx.stroke(); }
   ctx.save(); ctx.translate(-120, -170); ctx.rotate(-0.08); rr(-190, -50, 380, 100, 10, '#ffffff', 6); inkText(p.tag || 'DEREK  ·  NIGHTS', 0, 4, '900 44px "Bitter"'); ctx.restore();
   ctx.restore(); };
+// ── HOA Christmas-lights saga: string lights (house outline / close garland), charity box, official notice, paper map ──
+const BULBS = ['#e8453c', '#3fae5a', '#f2c230', '#3d7fe0', '#fff4c8'];
+function bulb(x, y, i, t, off, r = 13) {
+  const c = BULBS[i % 5], on = !off && (0.6 + 0.4 * Math.sin(t * 3 + i * 1.7)) > 0.45;
+  if (on) { const g = ctx.createRadialGradient(x, y, 2, x, y, r * 3.2); g.addColorStop(0, c + 'aa'); g.addColorStop(1, c + '00'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 3.2, 0, Math.PI * 2); ctx.fill(); }
+  ell(x, y, r * 0.8, r, off ? '#8a8a86' : c, 3);
+}
+function strand(pts, t, off, step = 46, sag = 14, i0 = 0) {   // wire + bulbs along a polyline
+  let n = i0; for (let k = 0; k < pts.length - 1; k++) { const [ax, ay] = pts[k], [bx, by] = pts[k + 1], d = Math.hypot(bx - ax, by - ay), m = Math.max(1, Math.round(d / step));
+    for (let j = 0; j < m; j++) { const u0 = j / m, u1 = (j + 1) / m; curve([ax + (bx - ax) * u0, ay + (by - ay) * u0], [ax + (bx - ax) * (u0 + u1) / 2, ay + (by - ay) * (u0 + u1) / 2 + sag], [ax + (bx - ax) * u1, ay + (by - ay) * u1], 3, '#2a3a2a');
+      bulb(ax + (bx - ax) * (u0 + u1) / 2, ay + (by - ay) * (u0 + u1) / 2 + sag * 0.55 + 12, n++, t, off); } }
+  return n; }
+PROP.lights = (p, t) => {   // mode 'house' = covers BG.house (roof, windows, door, bushes, roof star); 'string' = close garland across frame; cut:true = snipped cord
+  const k0 = SK; SK = 0; const off = !!p.off;
+  if ((p.mode || 'house') === 'house') {
+    let n = strand([[90, 660], [540, 330], [990, 660]], t, off, 44, 10);
+    n = strand([[140, 660], [940, 660]], t, off, 44, 18, n);
+    for (const x of [230, 720]) n = strand([[x - 10, 770], [x + 160, 770]], t, off, 40, 12, n);
+    n = strand([[460, 990], [620, 990]], t, off, 40, 12, n);
+    for (let i = 0; i < 4; i++) { const bx = 60 + i * 330; n = strand([[bx - 90, 1260], [bx, 1200], [bx + 90, 1260]], t, off, 34, 8, n); }
+    if (!off) { ctx.save(); ctx.translate(540, 300); const g = ctx.createRadialGradient(0, 0, 4, 0, 0, 110); g.addColorStop(0, 'rgba(255,240,160,0.9)'); g.addColorStop(1, 'rgba(255,240,160,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 110, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+    const st = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 22 : 52; st.push([540 + Math.cos(a) * r, 300 + Math.sin(a) * r]); } poly(st, off ? '#9a9a94' : '#f7d64a', 5);
+    if (p.yard !== false) for (const [rx, ry] of [[-120, 1500], [1180, 1520]]) { line([[rx, ry], [rx, ry - 190]], 6, '#2a3a2a'); for (let i = 0; i < 7; i++) bulb(rx + Math.sin(i * 1.1) * (14 + i * 9), ry - 190 + i * 28, i + 3, t, off, 11); }
+  } else {
+    const { x = 540, y = 900, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    const pts = [[-760, -80], [-380, 60], [0, -20], [380, 60], [760, -60]];
+    if (p.cut) { strand(pts.slice(0, 3).map((q, i) => i === 2 ? [-60, 40] : q), t, true, 120, 30); strand([[60, 40], [380, 60], [760, -60]], t, true, 120, 30, 9);
+      for (const [cx, dir] of [[-60, -1], [60, 1]]) for (let i = 0; i < 4; i++) line([[cx, 40], [cx + dir * (16 + i * 5), 40 + (i - 1.5) * 14]], 3, i % 2 ? '#c98a2a' : '#7a7a7a');
+      line([[-60, 40], [-40, 40]], 10, '#2a3a2a'); line([[60, 40], [40, 40]], 10, '#2a3a2a');
+    } else { const k = SK; strand(pts, t, off, 120, 30); SK = k; }
+    ctx.restore(); }
+  SK = k0; };
+PROP.donbox = (p, t) => {   // wooden charity box with a slot; cash:true bills peeking; tag:true small tracker disc under the lid; empty: open lid nothing inside
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? 0);
+  poly([[-300, -120], [300, -120], [260, 260], [-260, 260]], '#b9824a', 8); poly([[-330, -170], [330, -170], [300, -110], [-300, -110]], '#9a6a3a', 7);
+  rr(-130, -152, 260, 22, 8, '#2a1d14', 3);
+  if (p.cash) for (let i = 0; i < 3; i++) { ctx.save(); ctx.translate(-70 + i * 70, -160); ctx.rotate(-0.2 + i * 0.2); rr(-40, -70, 80, 80, 4, '#8fc58c', 4); ctx.restore(); }
+  rr(-200, -40, 400, 160, 10, '#fbf3e4', 5); inkText(p.label || 'FOR THE KIDS', 0, 10, '900 52px "Bitter"', '#c0392b'); inkText('♥ St. Agnes Children\'s', 0, 80, '700 30px "Bitter"');
+  rr(-40, 170, 80, 70, 10, '#d9b23a', 5); ctx.beginPath(); ctx.arc(0, 170, 28, Math.PI, 0); ctx.lineWidth = 9; ctx.strokeStyle = '#6a6a6a'; ctx.stroke();
+  if (p.tag) { ell(250, 230, 44, 44, '#2b2f36', 5); ell(250, 230, 14, 14, '#e8453c', 0); }
+  ctx.restore(); };
+PROP.notice = (p, t) => {   // official letter: head, title, lines, red amount; stamp (rotated red box); paper colour; seal (gold circle)
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? -0.03);
+  rr(-340, -440, 680, 880, 6, p.paper || '#ffffff', 6); line([[-280, -310], [280, -310]], 4);
+  inkText(p.head || 'JUNIPER COURT HOA', 0, -370, '900 40px "Bitter"', '#2f3e5c');
+  inkText(p.title || 'NOTICE OF VIOLATION', 0, -250, '900 46px "Bitter"');
+  (p.lines || []).forEach((l, i) => inkText(l, 0, -175 + i * 58, '600 38px "Bitter"', '#3a3330'));
+  if (p.amount) inkText(p.amount, 0, 115, '900 104px "Bitter"', '#c0392b');
+  if (p.seal) { ell(210, 330, 80, 80, '#d9b23a', 6); ell(210, 330, 56, 56, null, 3); }
+  if (p.stamp) { const k = ease((t - (p.at ?? 0.3)) / 0.25); if (k > 0) { ctx.save(); ctx.translate(-20, -40); ctx.rotate(-0.25); ctx.scale(2 - k, 2 - k); ctx.globalAlpha = k; const q = SK; SK = 0; rr(-250, -70, 500, 140, 10, null, 0); ctx.lineWidth = 12; ctx.strokeStyle = '#d62f2f'; ctx.stroke(); inkText(p.stamp, 0, 6, '900 86px "Bitter"', '#d62f2f'); SK = q; ctx.restore(); } }
+  ctx.restore(); };
+PROP.map = (p, t) => {   // paper street map of the cul-de-sac; houses as squares, labels; red pin pulses at p.pin index of p.places
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? 0.02);
+  rr(-560, -380, 1120, 760, 8, '#f6efdc', 6);
+  line([[-560, 60], [200, 60]], 70, '#d8d0bf'); ell(300, 60, 150, 150, '#d8d0bf', 0); line([[-560, 60], [200, 60]], 3, '#ffffff');
+  const places = p.places || [[-380, -110, 'LOT 1'], [-130, -110, ''], [120, -110, ''], [-380, 230, ''], [-130, 230, ''], [470, 60, 'CLUBHOUSE']];
+  places.forEach(([px, py, lab], i) => { rr(px - 70, py - 60, 140, 120, 6, i === places.length - 1 ? '#cfd6dd' : '#eadcc0', 5); if (lab) inkText(lab, px, py + 100, '900 34px "Bitter"'); });
+  if (p.pin != null) { const [px, py] = places[p.pin], k = 1 + 0.12 * Math.sin(t * 6); ctx.save(); ctx.translate(px, py - 40); ctx.scale(k, k); const q = SK; SK = 0;
+    ctx.beginPath(); ctx.moveTo(0, 40); ctx.bezierCurveTo(-60, -20, -50, -100, 0, -100); ctx.bezierCurveTo(50, -100, 60, -20, 0, 40); ink('#e8453c', 6); ell(0, -55, 18, 18, '#ffffff', 4); SK = q; ctx.restore(); }
+  inkText(p.title || 'JUNIPER COURT', -330, -320, '900 40px "Bitter"', '#2f3e5c');
+  ctx.restore(); };
+BG.garage = (tod, o) => {   // dad's garage: pegboard with tools, workbench, shelves of light boxes; o.frames = n framed letters on the wall
+  floorWall(o.wall || '#c9c2b4', o.floor || '#8f8a80', 1250);
+  rr(-260, 360, 620, 420, 6, '#d8b98f', 5); for (let i = 0; i < 8; i++) for (let j = 0; j < 5; j++) ell(-220 + i * 76, 400 + j * 80, 5, 5, '#6b5b4b', 0);
+  line([[-150, 450], [-150, 620]], 12, '#6d4c41'); rr(-190, 420, 80, 50, 8, '#7a7f86', 4); curve([-20, 440], [40, 560], [0, 680], 10, '#c0392b'); ell(150, 520, 60, 60, null, 10); ell(260, 480, 26, 70, '#e0a83a', 4);
+  rr(-300, 1040, 760, 50, 6, '#8b5a3c'); rect(-280, 1090, 40, 160, '#6e4630'); rect(400, 1090, 40, 160, '#6e4630');
+  ell(0, 1010, 70, 34, '#3fae5a', 5); ell(160, 1012, 60, 30, '#e8453c', 5);
+  for (let r = 0; r < 3; r++) { rect(820, 420 + r * 280, 460, 16, '#6b5b4b', 4); for (let b = 0; b < 3; b++) rr(840 + b * 140, 420 + r * 280 - 150, 120, 150, 4, '#d9b98a', 4); }
+  const n = o.frames || 0; for (let i = 0; i < n; i++) { const fx = 420 + (i % 4) * 92, fy = 380 + Math.floor(i / 4) * 120; rr(fx, fy, 76, 100, 3, '#3a2a20', 5); rr(fx + 10, fy + 10, 56, 80, 2, '#ffffff', 2); for (let l = 0; l < 4; l++) line([[fx + 18, fy + 26 + l * 16], [fx + 58, fy + 26 + l * 16]], 2, '#9a8f80'); }
+};
