@@ -436,7 +436,8 @@ PROP.xray = (p, t) => { const { x = 540, y = 1000, s = 1 } = p; const k0 = SK; S
   ctx.restore(); SK = k0; };
 PROP.ringbox = (p, t) => { const { x = 540, y = 1300, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);   // open ring box held out
   rr(-70, -40, 140, 90, 12, '#c0392b', 6); rr(-70, -120, 140, 80, 12, '#a93226', 6); rr(-50, -105, 100, 55, 8, '#f4e3e3', 3);
-  ctx.beginPath(); ctx.ellipse(0, -30, 30, 22, 0, 0, Math.PI * 2); ctx.lineWidth = 10; ctx.strokeStyle = '#e8c15a'; ctx.stroke(); poly([[-16, -55], [16, -55], [0, -80]], '#cfefff', 4);
+  if (!p.empty) { ctx.beginPath(); ctx.ellipse(0, -30, 30, 22, 0, 0, Math.PI * 2); ctx.lineWidth = 10; ctx.strokeStyle = '#e8c15a'; ctx.stroke(); poly([[-16, -55], [16, -55], [0, -80]], '#cfefff', 4); } else { rr(-12, -50, 24, 30, 6, '#d9c4c4', 3); }
+  if (p.empty) { ctx.restore(); return; }
   const g = 0.5 + 0.5 * Math.sin(t * 6); ctx.globalAlpha = g; line([[40, -90], [70, -90]], 4); line([[55, -105], [55, -75]], 4); ctx.globalAlpha = 1; ctx.restore(); };
 PROP.dog = (p, t) => {   // beagle: white + tan + dark saddle; lying (sick) or sitting (happy)
   const { x = 540, y = 1300, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s * (p.flip ? -1 : 1), s);
@@ -1289,3 +1290,81 @@ PROP.backrow = (p, t) => {   // a kid in the back row: draws cast member p.who s
   const hy = y - 610 * s; for (const sx of [-1, 1]) { ell(x + sx * 150 * s, hy - 10 * s, 34 * s, 58 * s, p.hairCol || '#6b3a20', 7 * s, sx * 0.4); ell(x + sx * 118 * s, hy - 52 * s, 20 * s, 14 * s, '#d62f2f', 5 * s); }
   SK = q;
   rr(x - (p.w || 240) * s, y - 150 * s, (p.w || 240) * 2 * s, 2400, 40 * s, p.col || '#6e6a63', 8); };
+// ── nursing-home story: care-home room, walker, napkin map, pawn shop, ring tray, engraved ring, subscribe button, locker loot ──
+BG.carehome = (tod, o) => {   // care-home room: sage wall with a hand rail, window, bed with side rail, nightstand (lamp, photo, ring box), door "12"
+  floorWall(o.wall || '#dfe6d6', o.floor || '#bdb3a2', 1250);
+  windowFrame(60, 330, 380, 440, tod, 91);
+  rr(-400, 1010, 1900, 26, 12, '#b98a5a', 5); for (const x of [-200, 380, 1000]) line([[x, 1036], [x, 1070]], 8);
+  if (o.door !== false) { rect(1040, 420, 380, 830, '#f4ede0', 6); rect(1060, 440, 340, 810, '#a9764a', 6); rr(1130, 520, 120, 80, 8, '#f2d34a', 4); inkText(o.room || '12', 1190, 562, '900 54px "Bitter"'); ell(1095, 860, 16, 16, '#c9a54a', 4); }
+  rr(520, 760, 470, 330, 26, '#cfc6b8', 7); rr(540, 1010, 430, 210, 20, '#ffffff', 6); rr(580, 940, 200, 90, 30, '#fffaf2', 5);
+  for (let k = 0; k < 5; k++) line([[560 + k * 100, 1110], [560 + k * 100, 1230]], 5, '#9aa3aa'); line([[540, 1110], [990, 1110]], 7, '#9aa3aa');
+  rr(330, 940, 170, 310, 8, '#b98255', 6); line([[340, 1080], [490, 1080]], 4); ell(470, 1010, 8, 8, INK, 0);
+  line([[380, 940], [380, 820]], 7); poly([[330, 820], [430, 820], [410, 750], [350, 750]], '#f6d27a');
+  rr(420, 860, 70, 80, 6, '#f4ede0', 4); ell(455, 892, 14, 16, '#f2d7b5', 3);
+  if (o.ringbox !== false) { rr(285, 905, 50, 34, 6, '#c0392b', 4); }
+};
+PROP.walker = (p) => {   // aluminium walker with tennis-ball feet, drawn front:true at a standing figure (x,y = figure hip anchor)
+  const { x = 540, y = 2000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  for (const sx of [-1, 1]) { line([[sx * 150, -30], [sx * 120, 330]], 10, '#9aa3aa'); line([[sx * 190, -30], [sx * 215, 370]], 14, '#b8bec6'); rr(sx * 190 - 34, -60, 68, 50, 18, '#3d3f45', 6); ell(sx * 215, 385, 34, 28, '#d4e157', 6); ell(sx * 120, 345, 26, 22, '#d4e157', 5); }
+  line([[-190, 140], [190, 140]], 12, '#b8bec6'); line([[-190, -30], [-150, -30]], 10, '#9aa3aa'); line([[150, -30], [190, -30]], 10, '#9aa3aa');
+  ctx.restore(); };
+PROP.napkin = (p, t) => {   // paper diner napkin with a hand-drawn map: wobbly road, home square, red X; p.labels = [start, end]
+  const { x = 540, y = 960, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? 0.06);
+  ctx.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40, e = Math.sin(a * Math.PI * 20) * 8; if (i < 10) ctx.lineTo(-360 + a * 4 * 720, -360 + e); else if (i < 20) ctx.lineTo(360 + e, -360 + (a - 0.25) * 4 * 720); else if (i < 30) ctx.lineTo(360 - (a - 0.5) * 4 * 720, 360 + e); else ctx.lineTo(-360 + e, 360 - (a - 0.75) * 4 * 720); } ctx.closePath(); ink('#fbf8f1', 7);
+  for (const k of [-300, 300]) line([[k, -340], [k, 340]], 2, 'rgba(45,42,40,0.2)');
+  const k = clamp(t / 1.2); ctx.setLineDash([22, 18]); ctx.beginPath(); ctx.moveTo(-230, 200); ctx.bezierCurveTo(-100, 60, -260, -60, 0, -60); ctx.bezierCurveTo(200, -60, 120, -200, 220, -220); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.lineDashOffset = 0; ctx.globalAlpha = 0.25 + 0.75 * k; ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+  rr(-290, 200, 110, 90, 6, '#cfe3c0', 6); poly([[-300, 205], [-235, 150], [-170, 205]], '#c0504d', 5);
+  const L = p.labels || ['HOME', 'PAWN']; inkText(L[0], -235, 330, '700 64px "Caveat"');
+  line([[190, -260], [250, -190]], 14, '#d62f2f'); line([[250, -260], [190, -190]], 14, '#d62f2f'); inkText(L[1], 180, -300, '700 70px "Caveat"', '#d62f2f');
+  inkText(p.note || 'laundry door!', 40, 160, '700 58px "Caveat"');
+  ctx.restore();
+  if (p.hand !== false) { ell(x + 360 * s, y + 280 * s, 80 * s, 120 * s, '#ffffff', LW, 0.5); ell(x - 360 * s, y + 280 * s, 80 * s, 120 * s, '#ffffff', LW, -0.5); } };
+BG.pawnshop = (tod, o) => {   // small-town pawn shop front: brick, PAWN & GOLD band, big display window (guitar, TV, ring tray), glass door, sidewalk
+  sky(tod, -400, -300, 1900, 900, 93);
+  rect(-400, 300, 1900, 1000, '#c98a70', 6); for (let r = 0; r < 14; r++) for (let c = 0; c < 10; c++) rect(-380 + c * 200 + (r & 1 ? 100 : 0), 330 + r * 70, 70, 24, '#b6735c', 2);
+  rect(-300, 360, 1500, 150, '#2f3e5c', 7); inkText(o.name || 'PAWN & GOLD', 400, 440, '900 96px "Bitter"', '#f3e6c8');
+  for (const [bx, by] of [[1060, 600], [1010, 680], [1110, 680]]) { ell(bx, by, 40, 40, '#e0b040', 6); } line([[1060, 520], [1060, 560]], 6);
+  rect(-120, 580, 900, 660, '#2a3346', 8); rect(-100, 600, 860, 620, '#c9dbe8', 4);
+  ctx.save(); ctx.translate(40, 1000); ctx.rotate(-0.25); ell(0, 120, 90, 100, '#b5713c', 6); ell(0, 0, 70, 80, '#b5713c', 6); ell(0, 60, 26, 26, '#3a2a20', 3); rr(-16, -360, 32, 300, 8, '#7a5236', 5); ctx.restore();
+  rr(230, 700, 240, 180, 12, '#3d3f45', 6); rr(250, 718, 200, 140, 6, '#7f9a86', 3);
+  rr(500, 1060, 220, 110, 10, '#5a2a3a', 6); ctx.beginPath(); ctx.ellipse(610, 1105, 26, 20, 0, 0, Math.PI * 2); ctx.lineWidth = 9; ctx.strokeStyle = '#e0b040'; ctx.stroke();
+  rr(640, 980, 80, 50, 6, '#fffdf6', 4); inkText(o.price || '$300', 680, 1005, '900 30px "Bitter"', '#d62f2f'); line([[640, 1005], [622, 1090]], 3);
+  rr(-100, 1170, 860, 50, 4, '#8b5a3c', 5);
+  rect(880, 760, 300, 540, '#2a3346', 7); rect(900, 780, 260, 500, '#c9dbe8', 4); ell(1130, 1040, 12, 12, '#c9a54a', 3); rr(940, 840, 180, 70, 6, '#ffffff', 3); inkText('OPEN', 1030, 876, '900 40px "Bitter"', '#d62f2f');
+  rect(-400, 1300, 1900, 1100, '#bdb6aa', 6); for (let x = -350; x < 1500; x += 260) line([[x, 1300], [x - 60, 2400]], 4, 'rgba(45,42,40,0.3)');
+};
+PROP.ringtray = (p, t) => {   // insert through the shop glass: velvet tray, one gold ring with a little diamond, string price tag; glare streak
+  const { x = 540, y = 980, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-440, -260, 880, 520, 30, '#5a2a3a', 8); rr(-400, -220, 800, 440, 20, '#6e3448', 4); for (let k = -1; k <= 1; k++) line([[-380, k * 120], [380, k * 120]], 3, 'rgba(0,0,0,0.25)');
+  ctx.beginPath(); ctx.ellipse(-60, 20, 120, 92, 0, 0, Math.PI * 2); ctx.lineWidth = 34; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 24; ctx.strokeStyle = '#e0b040'; ctx.stroke();
+  poly([[-100, -80], [-20, -80], [-60, -140]], '#e8f6ff', 5); poly([[-100, -80], [-20, -80], [-60, -40]], '#cfefff', 5);
+  const g = 0.5 + 0.5 * Math.sin(t * 5); ctx.globalAlpha = g; line([[-140, -170], [-140, -120]], 6); line([[-165, -145], [-115, -145]], 6); ctx.globalAlpha = 1;
+  line([[50, -10], [180, -70]], 4); ctx.save(); ctx.translate(250, -90); ctx.rotate(-0.12); rr(-90, -60, 180, 120, 10, '#fffdf6', 6); ell(-60, 0, 10, 10, '#5a2a3a', 3); inkText(p.price || '$300', 15, 4, '900 62px "Bitter"', '#d62f2f'); ctx.restore();
+  ctx.restore();
+  const q = SK; SK = 0; ctx.save(); ctx.globalAlpha = 0.35; poly([[x - 520 * s, y + 300 * s], [x - 380 * s, y + 300 * s], [x + 60 * s, y - 360 * s], [x - 80 * s, y - 360 * s]], '#ffffff', 0); ctx.restore(); SK = q; };
+PROP.engraved = (p, t) => {   // huge close-up of a gold band held between two fingertips, engraving inside the band appears letter by letter from p.at
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ell(0, 0, 420, 300, '#e0b040', 9); ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, 420, 300, 0, 0, Math.PI * 2); ctx.clip(); ell(0, -40, 380, 250, '#f2d27a', 0); ctx.restore();
+  ell(0, 90, 330, 185, '#fdfaf3', 8); ctx.beginPath(); ctx.ellipse(0, 90, 330, 185, 0, Math.PI * 1.1, Math.PI * 1.9); ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(160,110,20,0.5)'; ctx.stroke();
+  const lines = p.lines || ['STOLEN FROM WALTER', 'ROOM 12']; let n = 0; const tot = lines.join('').length; const shown = Math.floor(clamp((t - (p.at ?? 0.2)) / (p.dur ?? 1.1)) * tot + 0.001);
+  lines.forEach((l, i) => { const yy = -205 + i * 72, f = i ? '900 64px "Bitter"' : '900 48px "Bitter"'; ctx.font = f; const w = ctx.measureText(l).width; let cx = -w / 2;
+    for (const ch of l) { const cw = ctx.measureText(ch).width; if (n < shown) inkText(ch, cx + cw / 2, yy + Math.pow((cx + cw / 2) / 300, 2) * 26, f, '#6b4a10'); cx += cw; n++; } });
+  const g = 0.5 + 0.5 * Math.sin(t * 4); ctx.globalAlpha = g; line([[300, -230], [300, -170]], 6, '#ffffff'); line([[270, -200], [330, -200]], 6, '#ffffff'); ctx.globalAlpha = 1;
+  ctx.restore();
+  if (p.hand !== false) { ell(x - 440 * s, y + 40 * s, 90 * s, 130 * s, '#ffffff', LW, -0.3); ell(x + 440 * s, y + 40 * s, 90 * s, 130 * s, '#ffffff', LW, 0.3); } };
+PROP.subscribe = (p, t) => {   // pill button "SUBSCRIBE" with a bell; a stick hand cursor taps it at p.at and it flips to "SUBSCRIBED"
+  const { x = 540, y = 1000, s = 1 } = p; const at = p.at ?? 0.7, done = t > at + 0.15, k = t < at ? ease(t / at) : 1, press = Math.abs(t - at - 0.07) < 0.1 ? 0.94 : 1;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * press, s * press);
+  rr(-360, -100, 720, 200, 100, done ? '#d9d4c8' : '#d62f2f', 9); inkText(done ? 'SUBSCRIBED' : 'SUBSCRIBE', -20, 4, '900 76px "Bitter"', done ? INK : '#ffffff');
+  ctx.save(); ctx.translate(470, 0); ctx.rotate(done ? Math.sin(t * 18) * 0.25 * Math.max(0, 1 - (t - at) * 0.8) : 0); ctx.beginPath(); ctx.moveTo(-60, 50); ctx.quadraticCurveTo(-60, -80, 0, -80); ctx.quadraticCurveTo(60, -80, 60, 50); ctx.closePath(); ink('#f2d34a', 8); ell(0, 70, 18, 14, INK, 0); ctx.restore();
+  ctx.restore();
+  const hx = x + lerp(520, 250, k) * s, hy = y + lerp(560, 70, k) * s; ctx.save(); ctx.translate(hx, hy); ctx.scale(s, s); line([[60, 360], [10, 40]], 22); rr(-40, -10, 90, 150, 40, '#ffffff', 9); rr(-24, -120, 44, 140, 22, '#ffffff', 9); ctx.restore(); };
+PROP.loot = (p, t) => {   // pulled-out locker drawer full of residents' things: watches, brooch, pearls, rings, a name tag
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  poly([[-430, -120], [430, -120], [380, 230], [-380, 230]], '#9aa3aa', 9); poly([[-400, -100], [400, -100], [360, 200], [-360, 200]], '#5a6068', 5);
+  for (let i = 0; i < 12; i++) ell(-260 + i * 46, -20 + Math.sin(i) * 10, 18, 18, '#f4f1ea', 4);
+  for (const [wx, wy, c] of [[-230, 90, '#e0b040'], [60, 60, '#c9ccd2'], [250, 110, '#e0b040']]) { rr(wx - 70, wy - 14, 140, 28, 10, '#6d4c41', 4); ell(wx, wy, 46, 46, c, 6); ell(wx, wy, 30, 30, '#ffffff', 3); line([[wx, wy], [wx, wy - 18]], 4); line([[wx, wy], [wx + 14, wy]], 4); }
+  ell(-60, 140, 50, 36, '#4f7fae', 6); for (const a of [0, 1.3, 2.6, 3.9, 5.2]) ell(-60 + Math.cos(a) * 52, 140 + Math.sin(a) * 38, 14, 14, '#e0b040', 3);
+  for (const [rx, ry] of [[160, 170], [310, 20], [-320, 170]]) { ctx.beginPath(); ctx.ellipse(rx, ry, 26, 20, 0, 0, Math.PI * 2); ctx.lineWidth = 9; ctx.strokeStyle = '#e0b040'; ctx.stroke(); }
+  ctx.save(); ctx.translate(-120, -170); ctx.rotate(-0.08); rr(-190, -50, 380, 100, 10, '#ffffff', 6); inkText(p.tag || 'DEREK  ·  NIGHTS', 0, 4, '900 44px "Bitter"'); ctx.restore();
+  ctx.restore(); };
