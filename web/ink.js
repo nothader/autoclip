@@ -1438,3 +1438,60 @@ BG.garage = (tod, o) => {   // dad's garage: pegboard with tools, workbench, she
   for (let r = 0; r < 3; r++) { rect(820, 420 + r * 280, 460, 16, '#6b5b4b', 4); for (let b = 0; b < 3; b++) rr(840 + b * 140, 420 + r * 280 - 150, 120, 150, 4, '#d9b98a', 4); }
   const n = o.frames || 0; for (let i = 0; i < n; i++) { const fx = 420 + (i % 4) * 92, fy = 380 + Math.floor(i / 4) * 120; rr(fx, fy, 76, 100, 3, '#3a2a20', 5); rr(fx + 10, fy + 10, 56, 80, 2, '#ffffff', 2); for (let l = 0; l < 4; l++) line([[fx + 18, fy + 26 + l * 16], [fx + 58, fy + 26 + l * 16]], 2, '#9a8f80'); }
 };
+// ── college roommate story: dorm room, a stranger asleep in her bed, the roommate's booking notebook, a stack of towels ──
+BG.dorm = (tod, o) => {   // dorm double: painted cinder-block wall, window, string lights, pennant + poster, two narrow beds along the sides, desk; o.bare = right bed stripped
+  const wall = o.wall || '#e4dccb'; ctx.fillStyle = wall; ctx.fillRect(-400, -200, 1900, 1450);
+  ctx.strokeStyle = shade(wall, -0.12); ctx.lineWidth = 3; for (let r = 0; r < 16; r++) { const y = -160 + r * 90; ctx.beginPath(); ctx.moveTo(-400, y); ctx.lineTo(1500, y); ctx.stroke(); for (let x = -400 + (r % 2) * 90; x < 1500; x += 180) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 90); ctx.stroke(); } }
+  ctx.fillStyle = o.floor || '#b9a58a'; ctx.fillRect(-400, 1250, 1900, 1000); line([[-400, 1250], [1500, 1250]], 6); rect(-400, 1210, 1900, 40, shade(wall, -0.2), 4);
+  windowFrame(390, 330, 300, 400, tod, 141);
+  curve([-300, 230], [100, 330], [380, 240], 4); curve([700, 240], [1000, 330], [1400, 230], 4);
+  const bulbs = ['#ffd54a', '#ff8a65', '#81c784', '#64b5f6']; for (let i = 0; i < 14; i++) { const k = i / 13, x = -300 + k * 680; const y = 230 + Math.sin(k * Math.PI) * 70; ell(x < 380 ? x : x, y + 18, 11, 15, bulbs[i % 4], 3); }
+  for (let i = 0; i < 12; i++) { const k = i / 11, x = 700 + k * 700, y = 240 + Math.sin(k * Math.PI) * 70; ell(x, y + 18, 11, 15, bulbs[(i + 2) % 4], 3); }
+  poly([[40, 420], [300, 470], [40, 520]], '#c0392b', 5); inkText('GO OWLS', 140, 472, '900 30px "Bitter"', '#ffffff');
+  rr(800, 380, 240, 320, 6, '#2f3e5c', 5); ell(920, 500, 70, 70, '#f2d34a', 0); poly([[820, 680], [900, 560], [960, 620], [1020, 540], [1020, 680]], '#7fb2a8', 0);
+  // left bed (Jess) — messy, purple comforter
+  rr(-360, 1010, 560, 120, 14, '#8a8f96', 5); rr(-360, 1030, 560, 170, 20, o.leftBed || '#9b7fc0', 6); rr(-330, 960, 170, 80, 30, '#fffaf2', 5);
+  // right bed (Maya) — tidy teal blanket, or bare mattress
+  rr(880, 1010, 560, 120, 14, '#8a8f96', 5);
+  if (o.bare) { rr(880, 1040, 560, 150, 20, '#e9e1cf', 6); for (let i = 0; i < 5; i++) ell(960 + i * 100, 1110, 10, 10, '#c9bfa9', 0); }
+  else { rr(880, 1030, 560, 170, 20, o.rightBed || '#5fa8a0', 6); rr(1220, 960, 170, 80, 30, '#fffaf2', 5); }
+  // desk under the window
+  rr(330, 900, 420, 40, 6, '#b98255', 5); rect(350, 940, 30, 300, '#8b5a3c', 4); rect(700, 940, 30, 300, '#8b5a3c', 4);
+  rr(400, 830, 120, 70, 6, '#3a3f4a', 4); rr(560, 840, 70, 60, 6, '#f4ede0', 4); line([[600, 840], [600, 800]], 5); ell(600, 790, 30, 14, '#f6d27a', 4);
+};
+PROP.sleeper = (p, t) => {   // big man asleep in a narrow dorm bed: frame, teal blanket lump, head on pillow, closed eyes, mustache, snoring; Zzz rise
+  const { x = 540, y = 1500, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s * (p.flip ? -1 : 1), s);
+  rr(-560, -40, 1120, 200, 16, '#8a8f96', 6); rect(-540, 160, 30, 160, '#6b6f76', 5); rect(510, 160, 30, 160, '#6b6f76', 5);
+  rr(-560, -220, 60, 260, 12, '#8a8f96', 6);
+  rr(-500, -150, 260, 120, 50, '#fffaf2', 6);
+  const br = 1 + 0.03 * Math.sin(t * 2.4);
+  ctx.save(); ctx.translate(80, 0); ctx.scale(1, br); ctx.beginPath(); ctx.moveTo(-380, 20); ctx.bezierCurveTo(-300, -170, 120, -200, 480, -60); ctx.lineTo(500, 60); ctx.lineTo(-380, 60); ctx.closePath(); ink(p.blanket || '#5fa8a0', 7);
+  for (let i = 0; i < 4; i++) curve([-260 + i * 170, -110 + i * 15], [-200 + i * 170, -60], [-250 + i * 170, 30], 4, shade(p.blanket || '#5fa8a0', -0.25)); ctx.restore();
+  // head on the pillow, tilted
+  ctx.save(); ctx.translate(-360, -140); ctx.rotate(-0.25);
+  ell(0, 0, 105, 115, '#ffffff', 7);
+  ctx.beginPath(); ctx.ellipse(0, -60, 98, 60, 0, Math.PI, 0); ink(p.hair || '#6b5a4a', 0);
+  for (const sx of [-1, 1]) curve([sx * 40 - 22, -5], [sx * 40, 10], [sx * 40 + 22, -5], 6);
+  curve([-6, 18], [10, 44], [-10, 46], 4);
+  rr(-42, 52, 84, 22, 11, p.stache || '#6b5a4a', 0);
+  const m = 0.5 + 0.5 * Math.sin(t * 2.4); ell(0, 92, 16, 8 + m * 12, '#6b2030', 4);
+  ctx.restore();
+  // Zzz
+  for (let i = 0; i < 3; i++) { const k = ((t * 0.6 + i / 3) % 1); ctx.save(); ctx.globalAlpha = Math.sin(k * Math.PI); inkText('Z', -300 + k * 160 + i * 10, -300 - k * 260, `900 ${50 + i * 18}px "Bitter"`, '#2f3e5c'); ctx.restore(); }
+  ctx.restore(); };
+const inkTextA = (s, x, y, font, col, align) => { const q = SK; SK = 0; ctx.fillStyle = col; ctx.font = font; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); SK = q; };
+PROP.ledger = (p, t) => {   // spiral notebook page: booking rows appear one by one (rows: [date, name, amount]); total circled in red at the end
+  const { x = 540, y = 1000, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(p.rot ?? -0.04);
+  rr(-380, -500, 760, 1000, 10, '#fbf8ee', 7); for (let i = 0; i < 16; i++) line([[-340, -390 + i * 56], [360, -390 + i * 56]], 2, 'rgba(90,140,200,0.35)'); line([[-260, -480], [-260, 480]], 3, 'rgba(214,47,47,0.45)');
+  for (let i = 0; i < 9; i++) { ell(-380, -440 + i * 110, 20, 20, '#d8d0bf', 5); }
+  inkText(p.title || 'BED B — weekends', 40, -440, '700 62px "Caveat"', '#2f3e5c');
+  const rows = p.rows || []; const per = p.every ?? 0.22;
+  rows.forEach((r, i) => { const a = clamp((t - i * per) / 0.18); if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; const yy = -350 + i * 56 + 40;
+    inkTextA(r[0], -230, yy, '700 46px "Caveat"', '#2d2a28', 'left'); inkTextA(r[1], -60, yy, '700 46px "Caveat"', '#2d2a28', 'left'); inkTextA(r[2], 340, yy, '700 50px "Caveat"', '#2d6a3a', 'right'); ctx.restore(); });
+  if (p.total) { const k = clamp((t - (p.at ?? rows.length * per + 0.2)) / 0.4); if (k > 0) { const yy = -350 + rows.length * 56 + 120; inkText(p.total, 160, yy, '900 92px "Caveat"', '#d62f2f');
+    ctx.beginPath(); ctx.ellipse(160, yy - 10, 190, 80, -0.05, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); ctx.lineWidth = 8; ctx.strokeStyle = '#d62f2f'; ctx.stroke(); } }
+  ctx.restore(); };
+PROP.towels = (p) => {   // folded stack of towels held out
+  const { x = 540, y = 1300, s = 1 } = p; ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const cols = ['#f4ede0', '#8fc1e3', '#f4ede0', '#e8a0a0']; cols.forEach((c, i) => rr(-150, -i * 55, 300, 60, 22, c, 6));
+  ctx.restore(); };
